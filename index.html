@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -40,7 +41,7 @@
       padding-right: var(--safe-right);
       overflow: hidden;
       background: #091326;
-      box-shadow: 0 0 36px rgba(0,0,0,0.85);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.85);
     }
     canvas#gameCanvas {
       display: block;
@@ -138,41 +139,56 @@
     .overlay.hidden { display: none !important; }
     .card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       max-height: 92dvh;
       overflow-y: auto;
       background: linear-gradient(180deg, #142444 0%, #0b1428 100%);
       border: 2px solid rgba(255, 209, 102, 0.75);
       border-radius: 24px;
-      padding: 16px;
+      padding: 15px;
       color: #f8fafc;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
     }
     h1.game-title {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 800;
-      font-size: 1.58rem;
+      font-size: 1.52rem;
       line-height: 1.15;
       margin: 2px 0 8px;
       color: #fff;
       text-shadow: 0 2px 10px rgba(239, 68, 68, 0.6);
     }
     .portrait-ring {
-      width: 124px;
-      height: 124px;
+      width: 118px;
+      height: 118px;
       margin: 4px auto 8px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 35%, #274478 0%, #091326 100%);
       border: 3px solid #ffd166;
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
     #heroPortraitCanvas { width: 100%; height: 100%; display: block; }
     .subtitle {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #e2e8f0;
       line-height: 1.38;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
+    }
+    .powerup-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 6px;
+      margin: 0 0 9px;
+      font-size: 0.69rem;
+      color: #fde68a;
+    }
+    .powerup-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      border-radius: 999px;
+      padding: 2px 8px;
     }
     .primary-btn {
       width: 100%;
@@ -193,8 +209,8 @@
       margin-top: 8px;
       padding: 11px 14px;
       border-radius: 14px;
-      background: rgba(255,255,255,0.1);
-      border: 1.5px solid rgba(255,209,102,0.45);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
       color: #fef3c7;
       font-size: 0.95rem;
       font-weight: 600;
@@ -206,7 +222,7 @@
       border: 1px solid rgba(255, 209, 102, 0.35);
       border-radius: 16px;
       padding: 8px 10px;
-      margin: 8px 0 11px;
+      margin: 8px 0 10px;
       text-align: left;
     }
     .leaderboard-title {
@@ -230,7 +246,7 @@
       justify-content: space-between;
       padding: 2px 6px;
       border-radius: 6px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
     }
     .leaderboard-list li.highlight-entry {
       background: rgba(250, 204, 21, 0.25);
@@ -277,8 +293,8 @@
     .stats-box {
       display: flex;
       justify-content: space-around;
-      background: rgba(0,0,0,0.32);
-      border: 1px solid rgba(255,209,102,0.3);
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 209, 102, 0.3);
       border-radius: 14px;
       padding: 8px;
       margin: 8px 0;
@@ -291,7 +307,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: rgba(11, 22, 43, 0.9);
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #e2e8f0;
       font-size: 0.76rem;
       padding: 6px 14px;
@@ -320,8 +336,8 @@
           <span id="lives-display">🎁🎁🎁</span>
         </div>
         <div class="hud-controls">
-          <button type="button" class="icon-btn" id="soundBtn" onclick="window.toggleGameSound()" aria-label="Ton">🔊</button>
-          <button type="button" class="icon-btn" id="pauseBtn" onclick="window.toggleGamePause()" aria-label="Pause">⏸️</button>
+          <button type="button" class="icon-btn" id="soundBtn" aria-label="Ton">🔊</button>
+          <button type="button" class="icon-btn" id="pauseBtn" aria-label="Pause">⏸️</button>
         </div>
       </div>
       <div class="stage-banner" id="stage-banner">Stufe 1: Adventsabend vor St. Clemens</div>
@@ -341,16 +357,23 @@
       <div class="card">
         <h1 class="game-title">Eulenbaby und der Geschenke-Regen</h1>
         <div class="portrait-ring">
-          <canvas id="heroPortraitCanvas" width="248" height="248"></canvas>
+          <canvas id="heroPortraitCanvas" width="236" height="236"></canvas>
         </div>
         <p class="subtitle">
           Hilf dem Weihnachtsmädchen Eulenbaby vor der St.-Clemens-Kirche in Kaldenkirchen beim Geschenke-Fangen! Weiche Bomben aus, schnapp dir Power-Ups und pass auf, dass dir kein Geschenk herunterfällt – sonst lacht dich Frechdachs Casi gnadenlos aus!
         </p>
+        <div class="powerup-strip">
+          <span class="powerup-chip">⚡ Blitz (7s)</span>
+          <span class="powerup-chip">👯‍♀️ Klon (9s)</span>
+          <span class="powerup-chip">⏳ Zeitlupe (5s)</span>
+          <span class="powerup-chip">🛡️ Schutz (3s)</span>
+          <span class="powerup-chip">💣 Bombe</span>
+        </div>
         <div class="leaderboard-box">
           <div class="leaderboard-title">🏆 Top 10 Bestenliste</div>
           <ol class="leaderboard-list" id="start-leaderboard"></ol>
         </div>
-        <button type="button" class="primary-btn" id="startBtn" onclick="window.startNewGame()">🎄 Spiel starten</button>
+        <button type="button" class="primary-btn" id="startBtn">🎄 Spiel starten</button>
       </div>
     </div>
 
@@ -359,8 +382,8 @@
       <div class="card">
         <h1 class="game-title">⏸️ Kurze Pause</h1>
         <p class="subtitle">In Kaldenkirchen rieselt leise der Schnee...</p>
-        <button type="button" class="primary-btn" id="resumeBtn" onclick="window.resumeGame()">▶️ Weiterspielen</button>
-        <button type="button" class="secondary-btn" id="restartPauseBtn" onclick="window.startNewGame()">🔄 Neu starten</button>
+        <button type="button" class="primary-btn" id="resumeBtn">▶️ Weiterspielen</button>
+        <button type="button" class="secondary-btn" id="restartPauseBtn">🔄 Neu starten</button>
       </div>
     </div>
 
@@ -376,14 +399,14 @@
           <div style="font-size:0.8rem;font-weight:700;color:#fef08a;">🎉 TOP 10 REKORD! Dein Kürzel (max. 4 Buchstaben):</div>
           <div class="name-input-row">
             <input type="text" id="player-name-input" class="arcade-name-input" maxlength="4" placeholder="NAME" autocomplete="off" />
-            <button type="button" class="save-name-btn" id="saveNameBtn" onclick="window.saveTop10Score()">✅ OK</button>
+            <button type="button" class="save-name-btn" id="saveNameBtn">✅ OK</button>
           </div>
         </div>
         <div class="leaderboard-box">
           <div class="leaderboard-title">🏆 Top 10 Bestenliste</div>
           <ol class="leaderboard-list" id="gameover-leaderboard"></ol>
         </div>
-        <button type="button" class="primary-btn" id="restartBtn" onclick="window.startNewGame()">🔄 Nochmal spielen</button>
+        <button type="button" class="primary-btn" id="restartBtn">🔄 Nochmal spielen</button>
       </div>
     </div>
   </div>
@@ -435,210 +458,208 @@
       // 2. START SCREEN PORTRAIT (OPEN BROWN HAIR, NO BRAIDS, VELVET SANTA DRESS)
       // =========================================================================
       function renderStartPortrait() {
-        var pc = document.getElementById('heroPortraitCanvas');
-        if (!pc) return;
-        var c = pc.getContext('2d');
-        if (!c) return;
-        var pw = pc.width;
-        var ph = pc.height;
-        c.clearRect(0, 0, pw, ph);
+        try {
+          var pc = document.getElementById('heroPortraitCanvas');
+          if (!pc) return;
+          var c = pc.getContext('2d');
+          if (!c) return;
+          var pw = pc.width;
+          var ph = pc.height;
+          c.clearRect(0, 0, pw, ph);
 
-        var glow = c.createRadialGradient(pw * 0.5, ph * 0.45, 14, pw * 0.5, ph * 0.5, pw * 0.5);
-        glow.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
-        glow.addColorStop(1, 'rgba(9, 19, 38, 0)');
-        c.fillStyle = glow;
-        c.fillRect(0, 0, pw, ph);
+          var glow = c.createRadialGradient(pw * 0.5, ph * 0.45, 14, pw * 0.5, ph * 0.5, pw * 0.5);
+          glow.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+          glow.addColorStop(1, 'rgba(9, 19, 38, 0)');
+          c.fillStyle = glow;
+          c.fillRect(0, 0, pw, ph);
 
-        drawStar(c, 38, 44, 4, 5.5, 2.2, '#fef08a');
-        drawStar(c, 208, 54, 4, 5.5, 2.2, '#fef08a');
-        drawStar(c, 34, 182, 4, 4.5, 1.8, '#fef08a');
-        drawStar(c, 212, 186, 4, 5, 2, '#fef08a');
+          drawStar(c, 36, 42, 4, 5, 2, '#fef08a');
+          drawStar(c, 198, 52, 4, 5, 2, '#fef08a');
+          drawStar(c, 32, 175, 4, 4.5, 1.8, '#fef08a');
+          drawStar(c, 202, 178, 4, 5, 2, '#fef08a');
 
-        c.save();
-        c.translate(pw * 0.5, ph * 0.93);
-        c.scale(0.9, 0.9);
+          c.save();
+          c.translate(pw * 0.5, ph * 0.93);
+          c.scale(0.86, 0.86);
 
-        // White tights & red velvet shoes
-        c.fillStyle = '#f8fafc';
-        c.fillRect(-23, -29, 12, 25);
-        c.fillRect(11, -29, 12, 25);
+          // White tights & red velvet shoes
+          c.fillStyle = '#f8fafc';
+          c.fillRect(-23, -29, 12, 25);
+          c.fillRect(11, -29, 12, 25);
 
-        c.fillStyle = '#991b1b';
-        c.beginPath();
-        c.ellipse(-17, -4, 16.5, 9.5, -0.1, 0, Math.PI * 2);
-        c.ellipse(17, -4, 16.5, 9.5, 0.1, 0, Math.PI * 2);
-        c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.28)';
-        c.lineWidth = 1.6;
-        c.beginPath();
-        c.ellipse(-18, -6, 9, 4, -0.15, 0, Math.PI * 2);
-        c.ellipse(16, -6, 9, 4, 0.15, 0, Math.PI * 2);
-        c.stroke();
-
-        // Open flowing long wavy brown hair (NO braids)
-        var hairGrad = c.createLinearGradient(0, -165, 0, -28);
-        hairGrad.addColorStop(0, '#5c341f');
-        hairGrad.addColorStop(0.55, '#422313');
-        hairGrad.addColorStop(1, '#2b160c');
-        c.fillStyle = hairGrad;
-        c.beginPath();
-        c.moveTo(-41, -160);
-        c.bezierCurveTo(-76, -132, -78, -76, -58, -34);
-        c.bezierCurveTo(-44, -26, -28, -32, -22, -42);
-        c.lineTo(22, -42);
-        c.bezierCurveTo(28, -32, 44, -26, 58, -34);
-        c.bezierCurveTo(78, -76, 76, -132, 41, -160);
-        c.closePath();
-        c.fill();
-
-        // Wavy hair highlights
-        c.strokeStyle = '#7c482c';
-        c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(-50, -132);
-        c.bezierCurveTo(-64, -104, -46, -78, -53, -45);
-        c.moveTo(-40, -124);
-        c.bezierCurveTo(-50, -96, -38, -72, -42, -42);
-        c.moveTo(50, -132);
-        c.bezierCurveTo(64, -104, 46, -78, 53, -45);
-        c.moveTo(40, -124);
-        c.bezierCurveTo(50, -96, 38, -72, 42, -42);
-        c.stroke();
-
-        // Red velvet Santa dress
-        var dressGrad = c.createLinearGradient(-56, -115, 56, -22);
-        dressGrad.addColorStop(0, '#dc2626');
-        dressGrad.addColorStop(0.5, '#b91c1c');
-        dressGrad.addColorStop(1, '#7f1d1d');
-        c.fillStyle = dressGrad;
-        c.beginPath();
-        c.moveTo(-25, -92);
-        c.lineTo(25, -92);
-        c.lineTo(56, -23);
-        c.quadraticCurveTo(0, -13, -56, -23);
-        c.closePath();
-        c.fill();
-        drawRoundRect(c, -25, -116, 50, 36, 11);
-        c.fill();
-
-        // Plush sleeves
-        c.fillStyle = '#b91c1c';
-        c.beginPath();
-        c.ellipse(-34, -84, 12, 17, 0.38, 0, Math.PI * 2);
-        c.ellipse(34, -84, 12, 17, -0.38, 0, Math.PI * 2);
-        c.fill();
-
-        // White plush fur trim, vertical placket, collar, black buttons & gold belt
-        c.fillStyle = '#ffffff';
-        drawRoundRect(c, -60, -30, 120, 14.5, 7.2);
-        c.fill();
-        drawRoundRect(c, -8.5, -112, 17, 83, 5);
-        c.fill();
-        c.beginPath();
-        c.ellipse(0, -113, 29, 9.5, 0, 0, Math.PI * 2);
-        c.fill();
-        c.beginPath();
-        c.ellipse(-43, -72, 9, 6.5, 0.3, 0, Math.PI * 2);
-        c.ellipse(43, -72, 9, 6.5, -0.3, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = '#1e293b';
-        [-99, -85, -56, -41].forEach(function (by) {
+          c.fillStyle = '#991b1b';
           c.beginPath();
-          c.arc(0, by, 3.2, 0, Math.PI * 2);
+          c.ellipse(-17, -4, 16.5, 9.5, -0.1, 0, Math.PI * 2);
+          c.ellipse(17, -4, 16.5, 9.5, 0.1, 0, Math.PI * 2);
           c.fill();
-        });
+          c.strokeStyle = 'rgba(255,255,255,0.28)';
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.ellipse(-18, -6, 9, 4, -0.15, 0, Math.PI * 2);
+          c.ellipse(16, -6, 9, 4, 0.15, 0, Math.PI * 2);
+          c.stroke();
 
-        c.fillStyle = '#0f172a';
-        c.fillRect(-27, -77, 54, 9.5);
-        c.strokeStyle = '#fbbf24';
-        c.lineWidth = 2.8;
-        c.strokeRect(-7.5, -79.5, 15, 13);
+          // Open flowing long wavy brown hair (NO braids)
+          var hairGrad = c.createLinearGradient(0, -165, 0, -28);
+          hairGrad.addColorStop(0, '#5c341f');
+          hairGrad.addColorStop(0.55, '#422313');
+          hairGrad.addColorStop(1, '#2b160c');
+          c.fillStyle = hairGrad;
+          c.beginPath();
+          c.moveTo(-41, -160);
+          c.bezierCurveTo(-76, -132, -78, -76, -58, -34);
+          c.bezierCurveTo(-44, -26, -28, -32, -22, -42);
+          c.lineTo(22, -42);
+          c.bezierCurveTo(28, -32, 44, -26, 58, -34);
+          c.bezierCurveTo(78, -76, 76, -132, 41, -160);
+          c.closePath();
+          c.fill();
 
-        // Head
-        var hy = -153;
-        c.fillStyle = '#fed7aa';
-        c.beginPath();
-        c.arc(0, hy, 39, 0, Math.PI * 2);
-        c.fill();
+          c.strokeStyle = '#7c482c';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(-50, -132);
+          c.bezierCurveTo(-64, -104, -46, -78, -53, -45);
+          c.moveTo(-40, -124);
+          c.bezierCurveTo(-50, -96, -38, -72, -42, -42);
+          c.moveTo(50, -132);
+          c.bezierCurveTo(64, -104, 46, -78, 53, -45);
+          c.moveTo(40, -124);
+          c.bezierCurveTo(50, -96, 38, -72, 42, -42);
+          c.stroke();
 
-        // Rosy cheeks
-        c.fillStyle = 'rgba(244, 63, 94, 0.32)';
-        c.beginPath();
-        c.ellipse(-20, hy + 8, 9, 5.8, 0, 0, Math.PI * 2);
-        c.ellipse(20, hy + 8, 9, 5.8, 0, 0, Math.PI * 2);
-        c.fill();
+          // Red velvet Santa dress
+          var dressGrad = c.createLinearGradient(-56, -115, 56, -22);
+          dressGrad.addColorStop(0, '#dc2626');
+          dressGrad.addColorStop(0.5, '#b91c1c');
+          dressGrad.addColorStop(1, '#7f1d1d');
+          c.fillStyle = dressGrad;
+          c.beginPath();
+          c.moveTo(-25, -92);
+          c.lineTo(25, -92);
+          c.lineTo(56, -23);
+          c.quadraticCurveTo(0, -13, -56, -23);
+          c.closePath();
+          c.fill();
+          drawRoundRect(c, -25, -116, 50, 36, 11);
+          c.fill();
 
-        // Expressive eyes
-        [-14, 14].forEach(function (ex) {
+          // Plush sleeves
+          c.fillStyle = '#b91c1c';
+          c.beginPath();
+          c.ellipse(-34, -84, 12, 17, 0.38, 0, Math.PI * 2);
+          c.ellipse(34, -84, 12, 17, -0.38, 0, Math.PI * 2);
+          c.fill();
+
+          // White plush fur trim, vertical placket, collar, black buttons & gold belt
           c.fillStyle = '#ffffff';
-          c.beginPath();
-          c.ellipse(ex, hy - 3, 8.8, 10.2, 0, 0, Math.PI * 2);
+          drawRoundRect(c, -60, -30, 120, 14.5, 7.2);
           c.fill();
-          c.fillStyle = '#475569';
-          c.beginPath();
-          c.arc(ex + 1, hy - 4, 6, 0, Math.PI * 2);
+          drawRoundRect(c, -8.5, -112, 17, 83, 5);
           c.fill();
+          c.beginPath();
+          c.ellipse(0, -113, 29, 9.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.beginPath();
+          c.ellipse(-43, -72, 9, 6.5, 0.3, 0, Math.PI * 2);
+          c.ellipse(43, -72, 9, 6.5, -0.3, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = '#1e293b';
+          [-99, -85, -56, -41].forEach(function (by) {
+            c.beginPath();
+            c.arc(0, by, 3.2, 0, Math.PI * 2);
+            c.fill();
+          });
+
           c.fillStyle = '#0f172a';
+          c.fillRect(-27, -77, 54, 9.5);
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 2.8;
+          c.strokeRect(-7.5, -79.5, 15, 13);
+
+          // Head
+          var hy = -153;
+          c.fillStyle = '#fed7aa';
           c.beginPath();
-          c.arc(ex + 1, hy - 4.2, 3.1, 0, Math.PI * 2);
+          c.arc(0, hy, 39, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = 'rgba(244, 63, 94, 0.32)';
+          c.beginPath();
+          c.ellipse(-20, hy + 8, 9, 5.8, 0, 0, Math.PI * 2);
+          c.ellipse(20, hy + 8, 9, 5.8, 0, 0, Math.PI * 2);
+          c.fill();
+
+          [-14, 14].forEach(function (ex) {
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.ellipse(ex, hy - 3, 8.8, 10.2, 0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#475569';
+            c.beginPath();
+            c.arc(ex + 1, hy - 4, 6, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#0f172a';
+            c.beginPath();
+            c.arc(ex + 1, hy - 4.2, 3.1, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(ex - 1.5, hy - 6.6, 2.2, 0, Math.PI * 2);
+            c.fill();
+          });
+
+          c.fillStyle = '#be123c';
+          c.beginPath();
+          c.arc(0, hy + 14, 9.8, 0.05 * Math.PI, 0.95 * Math.PI);
+          c.closePath();
           c.fill();
           c.fillStyle = '#ffffff';
+          c.fillRect(-5.2, hy + 14.3, 10.4, 3);
+
+          // Bangs
+          c.fillStyle = '#4a2918';
           c.beginPath();
-          c.arc(ex - 1.5, hy - 6.6, 2.2, 0, Math.PI * 2);
+          c.moveTo(-38, hy - 10);
+          c.quadraticCurveTo(0, hy - 45, 38, hy - 10);
+          c.lineTo(28, hy - 15);
+          c.lineTo(18, hy - 22);
+          c.lineTo(9, hy - 13);
+          c.lineTo(0, hy - 22);
+          c.lineTo(-9, hy - 13);
+          c.lineTo(-18, hy - 22);
+          c.lineTo(-28, hy - 15);
+          c.closePath();
           c.fill();
-        });
 
-        // Happy smile
-        c.fillStyle = '#be123c';
-        c.beginPath();
-        c.arc(0, hy + 14, 9.8, 0.05 * Math.PI, 0.95 * Math.PI);
-        c.closePath();
-        c.fill();
-        c.fillStyle = '#ffffff';
-        c.fillRect(-5.2, hy + 14.3, 10.4, 3);
+          // Red velvet Santa hat with fluffy fur & pom-pom
+          var hatGrad = c.createLinearGradient(-35, hy - 72, 56, hy - 20);
+          hatGrad.addColorStop(0, '#dc2626');
+          hatGrad.addColorStop(1, '#7f1d1d');
+          c.fillStyle = hatGrad;
+          c.beginPath();
+          c.moveTo(-36, hy - 24);
+          c.bezierCurveTo(-22, hy - 75, 46, hy - 71, 56, hy - 19);
+          c.bezierCurveTo(35, hy - 30, 22, hy - 35, 36, hy - 24);
+          c.closePath();
+          c.fill();
 
-        // Bangs
-        c.fillStyle = '#4a2918';
-        c.beginPath();
-        c.moveTo(-38, hy - 10);
-        c.quadraticCurveTo(0, hy - 45, 38, hy - 10);
-        c.lineTo(28, hy - 15);
-        c.lineTo(18, hy - 22);
-        c.lineTo(9, hy - 13);
-        c.lineTo(0, hy - 22);
-        c.lineTo(-9, hy - 13);
-        c.lineTo(-18, hy - 22);
-        c.lineTo(-28, hy - 15);
-        c.closePath();
-        c.fill();
+          c.fillStyle = '#ffffff';
+          drawRoundRect(c, -41, hy - 35, 82, 15.5, 7.8);
+          c.fill();
+          c.beginPath();
+          c.arc(57, hy - 15, 12.5, 0, Math.PI * 2);
+          c.fill();
 
-        // Red velvet Santa hat with fluffy fur & pom-pom
-        var hatGrad = c.createLinearGradient(-35, hy - 72, 56, hy - 20);
-        hatGrad.addColorStop(0, '#dc2626');
-        hatGrad.addColorStop(1, '#7f1d1d');
-        c.fillStyle = hatGrad;
-        c.beginPath();
-        c.moveTo(-36, hy - 24);
-        c.bezierCurveTo(-22, hy - 75, 46, hy - 71, 56, hy - 19);
-        c.bezierCurveTo(35, hy - 30, 22, hy - 35, 36, hy - 24);
-        c.closePath();
-        c.fill();
-
-        c.fillStyle = '#ffffff';
-        drawRoundRect(c, -41, hy - 35, 82, 15.5, 7.8);
-        c.fill();
-        c.beginPath();
-        c.arc(57, hy - 15, 12.5, 0, Math.PI * 2);
-        c.fill();
-
-        c.restore();
+          c.restore();
+        } catch (e) {}
       }
 
       // =========================================================================
       // 3. SAFE TOP-10 HIGHSCORE STORAGE
       // =========================================================================
-      var STORAGE_KEY = 'eulenbaby_top10_v1';
+      var STORAGE_KEY = 'eulenbaby_top10_v2';
       var DEFAULT_SCORES = [
         { name: 'KALD', score: 1400 },
         { name: 'NETT', score: 1150 },
@@ -692,16 +713,18 @@
       var lastSavedIndex = -1;
 
       function renderLeaderboard(elId, highlightIdx) {
-        var el = document.getElementById(elId);
-        if (!el) return;
-        el.innerHTML = '';
-        top10Scores.slice(0, 10).forEach(function (entry, idx) {
-          var li = document.createElement('li');
-          if (idx === highlightIdx) li.className = 'highlight-entry';
-          var rank = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1) + '.';
-          li.innerHTML = '<span class="lb-rank">' + rank + '</span><span class="lb-name">' + entry.name + '</span><span class="lb-score">' + entry.score + '</span>';
-          el.appendChild(li);
-        });
+        try {
+          var el = document.getElementById(elId);
+          if (!el) return;
+          el.innerHTML = '';
+          top10Scores.slice(0, 10).forEach(function (entry, idx) {
+            var li = document.createElement('li');
+            if (idx === highlightIdx) li.className = 'highlight-entry';
+            var rank = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1) + '.';
+            li.innerHTML = '<span class="lb-rank">' + rank + '</span><span class="lb-name">' + entry.name + '</span><span class="lb-score">' + entry.score + '</span>';
+            el.appendChild(li);
+          });
+        } catch (e) {}
       }
 
       // =========================================================================
@@ -774,7 +797,7 @@
       // =========================================================================
       var wrapper = document.getElementById('game-wrapper');
       var canvas = document.getElementById('gameCanvas');
-      var ctx = canvas.getContext('2d');
+      var ctx = canvas ? canvas.getContext('2d') : null;
       var bgCanvas = document.createElement('canvas');
       var bgCtx = bgCanvas.getContext('2d');
 
@@ -787,6 +810,7 @@
       }
 
       function renderKaldenkirchenBg(c, w, h) {
+        if (!c) return;
         c.clearRect(0, 0, w, h);
         var sky = c.createLinearGradient(0, 0, 0, h * 0.78);
         sky.addColorStop(0, '#070f21');
@@ -837,13 +861,11 @@
         c.fillStyle = brickGrad;
         c.fillRect(naveLeft, naveTop + 22, naveW, plazaY - (naveTop + 22));
 
-        // Buttresses along nave
         [0.1, 0.25, 0.75, 0.9].forEach(function (bp) {
           c.fillStyle = '#581c18';
           c.fillRect(naveLeft + naveW * bp - 3, naveTop + 24, 6, plazaY - (naveTop + 24));
         });
 
-        // Glowing Gothic Nave Windows
         [0.17, 0.33, 0.67, 0.83].forEach(function (p) {
           var wx = naveLeft + naveW * p - 6;
           var wy = naveTop + 36;
@@ -865,7 +887,6 @@
         c.fillStyle = tGrad;
         c.fillRect(tx, towerTop, towerW, plazaY - towerTop);
 
-        // Corner buttresses & stepped gables
         c.fillStyle = '#4c1814';
         c.fillRect(tx - 5, towerTop + 10, 8, plazaY - towerTop - 10);
         c.fillRect(tx + towerW - 3, towerTop + 10, 8, plazaY - towerTop - 10);
@@ -878,7 +899,6 @@
         c.closePath();
         c.fill();
 
-        // Spire Cross
         c.strokeStyle = '#ffd166';
         c.lineWidth = 2.2;
         c.beginPath();
@@ -888,7 +908,6 @@
         c.lineTo(cx + 5, spireTip - 8);
         c.stroke();
 
-        // Pointed Sound Louvers
         var belfryTop = towerTop + (h * 0.44 - towerTop) * 0.56;
         [-towerW * 0.24, towerW * 0.24].forEach(function (ox) {
           c.fillStyle = '#1e293b';
@@ -901,7 +920,6 @@
           c.fill();
         });
 
-        // Illuminated Tower Clock
         var clockY = towerTop + 16;
         c.fillStyle = '#fef3c7';
         c.beginPath();
@@ -916,7 +934,6 @@
         c.lineTo(cx + towerW * 0.07, clockY + 3);
         c.stroke();
 
-        // Main Portal with Advent Wreath
         var pw = towerW * 0.46;
         var py = h * 0.655;
         c.fillStyle = '#cbbba0';
@@ -941,7 +958,6 @@
         c.arc(cx, py + 22, 6.5, 0, Math.PI * 2);
         c.stroke();
 
-        // Lower Rhine Gabled Townhouses
         [
           { x: -4, w: w * 0.21, h: h * 0.2, col: '#6b2c26' },
           { x: w * 0.80, w: w * 0.22, h: h * 0.21, col: '#5c4b3e' }
@@ -961,7 +977,6 @@
           c.fillRect(hs.x + hs.w * 0.58, topY + 18, 10, 14);
         });
 
-        // Cobblestone Kirchplatz
         var gGrad = c.createLinearGradient(0, plazaY, 0, h);
         gGrad.addColorStop(0, '#334155');
         gGrad.addColorStop(1, '#111827');
@@ -970,7 +985,6 @@
         c.fillStyle = '#e2e8f0';
         c.fillRect(0, plazaY, w, 7);
 
-        // Cobblestone lines
         c.strokeStyle = 'rgba(15,23,42,0.35)';
         c.lineWidth = 1.2;
         for (var row = 0; row < 4; row++) {
@@ -1021,7 +1035,7 @@
         c.fillStyle = '#ffffff';
         c.fillRect(sx - sw / 2 + 2, sTop - 2, sw - 4, 3.5);
 
-        // Christmas Market Stall (Right-Back)
+        // Christmas Market Stall
         var mkX = w * 0.72;
         var mkY = plazaY - 28;
         c.fillStyle = '#78350f';
@@ -1056,6 +1070,7 @@
       // 6. VIEWPORT-CLAMPED AUTO-WRAPPING SPEECH BUBBLE
       // =========================================================================
       function drawSpeechBubble(c, lines, anchorX, anchorY, opts) {
+        if (!c) return;
         var o = opts || {};
         var maxW = o.maxWidth || Math.min(W - 24, 300);
         var padX = o.padX || 12;
@@ -1157,19 +1172,18 @@
       };
 
       Player.prototype.draw = function (c, time, isClone) {
+        if (!c) return;
         var bob = Math.abs(Math.sin(this.walkPhase)) * 3;
         var jump = Math.sin(this.bounce * Math.PI) * 8;
         c.save();
         c.translate(this.x, this.y - bob - jump);
         if (isClone) c.globalAlpha = 0.92;
 
-        // Ground shadow
         c.fillStyle = 'rgba(0,0,0,0.38)';
         c.beginPath();
         c.ellipse(0, bob + jump + 2, 25, 6.5, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Tights & red velvet shoes
         c.fillStyle = '#f8fafc';
         c.fillRect(-8, -14, 5, 11);
         c.fillRect(3, -14, 5, 11);
@@ -1179,7 +1193,6 @@
         c.ellipse(8.5, -3, 9.5, 5, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Open flowing wavy brown hair (NO braids)
         var sway = Math.sin(time * 2.5) * 2.6;
         c.fillStyle = '#4a2918';
         c.beginPath();
@@ -1199,7 +1212,6 @@
         c.quadraticCurveTo(33 + sway, -42, 26 + sway, -24);
         c.stroke();
 
-        // Red velvet Santa dress
         c.fillStyle = '#dc2626';
         c.beginPath();
         c.moveTo(-13.5, -46);
@@ -1211,7 +1223,6 @@
         drawRoundRect(c, -13.5, -60, 27, 17, 6);
         c.fill();
 
-        // White plush fur trim, buttons & gold belt
         c.fillStyle = '#ffffff';
         drawRoundRect(c, -30, -17.5, 60, 7.8, 3.8);
         c.fill();
@@ -1234,7 +1245,6 @@
         c.lineWidth = 1.7;
         c.strokeRect(-3.8, -41.5, 7.6, 6.8);
 
-        // Head
         var hy = -78;
         c.fillStyle = '#fed7aa';
         c.beginPath();
@@ -1247,7 +1257,6 @@
         c.ellipse(10, hy + 4, 4.5, 2.8, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Eyes & smile
         var fDir = this.facing;
         [-7, 7].forEach(function (ex) {
           c.fillStyle = '#ffffff';
@@ -1283,7 +1292,6 @@
           c.fill();
         }
 
-        // Bangs & Santa hat
         c.fillStyle = '#4a2918';
         c.beginPath();
         c.moveTo(-18.5, hy - 5);
@@ -1337,7 +1345,7 @@
         this.duration = 2.4;
         this.side = Math.random() < 0.5 ? -1 : 1;
         this.x = this.side === -1 ? -40 : W + 40;
-        this.y = H * 0.79;
+        this.y = getGroundY() - 25;
         this.text = n === 1 ? 'HAHAHA! Daneben! 😂 (1/3)' : 'Schon wieder daneben! 🤣 (2/3)';
         sound.laugh(false);
       };
@@ -1348,10 +1356,9 @@
         this.duration = type === 'CHASED' ? 3.2 : 2.8;
         this.side = pObj.x > W * 0.5 ? -1 : 1;
         this.x = this.side === -1 ? -45 : W + 45;
-        this.y = H * 0.79;
+        this.y = getGroundY() - 25;
         this.snowball = null;
         if (type === 'SNOWBALL') this.text = 'Volltreffer! Kicher! ❄️😜';
-        else if (type === 'MOONWALK') this.text = 'Hee-hee! Barfuß-Moonwalk! 🕺❄️';
         else if (type === 'CHASED') this.text = 'Fang mich doch, Frosty! 😜';
       };
 
@@ -1380,7 +1387,10 @@
         if (this.mode === 'CHASED') {
           var p = this.timer / this.duration;
           this.x = this.side === -1 ? -50 + (W + 100) * p : W + 50 - (W + 100) * p;
-          if (this.timer >= this.duration) this.mode = 'IDLE';
+          if (this.timer >= this.duration) {
+            this.mode = 'IDLE';
+            setAllSoloCooldowns(5.0);
+          }
           return;
         }
 
@@ -1391,7 +1401,7 @@
         } else if (this.timer > this.duration - 0.5) {
           this.x = spotX + (exitX - spotX) * ((this.timer - (this.duration - 0.5)) / 0.5);
         } else {
-          this.x = spotX + (this.mode === 'MOONWALK' ? Math.sin(this.timer * 5) * 14 : 0);
+          this.x = spotX;
         }
 
         if (this.mode === 'SNOWBALL') {
@@ -1418,18 +1428,18 @@
         if (this.timer >= this.duration) {
           this.mode = 'IDLE';
           this.snowball = null;
+          setAllSoloCooldowns(5.0);
         }
       };
 
       FrechdachsCasi.prototype.drawBody = function (c, time) {
-        if (this.mode === 'IDLE' || this.mode === 'CLOSEUP') return;
+        if (!c || this.mode === 'IDLE' || this.mode === 'CLOSEUP') return;
         var bounce = Math.abs(Math.sin(time * 15)) * 4.5;
         var dir = this.side === -1 ? 1 : -1;
 
         c.save();
         c.translate(this.x, this.y - bounce);
 
-        // Barefoot legs & toes
         c.fillStyle = '#18181b';
         c.fillRect(-9, -22, 7, 15);
         c.fillRect(2, -22, 7, 15);
@@ -1439,7 +1449,6 @@
         c.ellipse(6, -4, 7.5, 3.8, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Black zip-hoodie with pocket & zipper
         c.fillStyle = '#18181b';
         drawRoundRect(c, -13.5, -47, 27, 26, 6.5);
         c.fill();
@@ -1452,7 +1461,6 @@
         c.strokeStyle = '#3f3f46';
         c.strokeRect(-9, -31, 18, 7);
 
-        // Head + salt-and-pepper beard + black cap
         var hy = -65;
         c.fillStyle = '#fed7aa';
         c.beginPath();
@@ -1470,7 +1478,6 @@
         c.fillStyle = '#ffffff';
         c.fillRect(-5, hy + 6, 10, 1.8);
 
-        // Eyes & black cap
         [-6, 6].forEach(function (ex) {
           c.fillStyle = '#ffffff';
           c.beginPath();
@@ -1506,7 +1513,7 @@
       };
 
       FrechdachsCasi.prototype.drawCloseup = function (c, time, remSec) {
-        if (this.mode !== 'CLOSEUP') return;
+        if (!c || this.mode !== 'CLOSEUP') return;
         var headR = Math.min(W * 0.29, 118);
         var cx = W * 0.5 + Math.sin(time * 22) * 5;
         var cy = Math.max(H * 0.57, 235 + headR) + Math.abs(Math.sin(time * 15)) * 9;
@@ -1517,13 +1524,11 @@
         c.translate(cx, cy);
         c.scale(this.scale, this.scale);
 
-        // Hoodie shoulders
         c.fillStyle = '#18181b';
         c.beginPath();
         c.ellipse(0, headR, headR * 1.1, headR * 0.5, 0, Math.PI, 0);
         c.fill();
 
-        // Face & salt-and-pepper beard
         c.fillStyle = '#fed7aa';
         c.beginPath();
         c.arc(0, 0, headR, 0, Math.PI * 2);
@@ -1536,7 +1541,6 @@
         c.closePath();
         c.fill();
 
-        // Laughing mouth
         var mOpen = 0.8 + Math.abs(Math.sin(time * 18)) * 0.28;
         c.fillStyle = '#881337';
         c.beginPath();
@@ -1545,7 +1549,6 @@
         c.fillStyle = '#ffffff';
         c.fillRect(-headR * 0.32, headR * 0.31, headR * 0.64, headR * 0.1);
 
-        // Eyes + laugh tears
         [-headR * 0.33, headR * 0.33].forEach(function (ex, idx) {
           var ey = -headR * 0.16;
           c.fillStyle = '#ffffff';
@@ -1563,7 +1566,6 @@
           c.fill();
         });
 
-        // Black Cap
         c.fillStyle = '#09090b';
         c.beginPath();
         c.arc(0, -headR * 0.32, headR * 1.02, Math.PI * 0.96, Math.PI * 0.04);
@@ -1630,12 +1632,12 @@
       ];
 
       function drawFluffyBabyOwl(c, owlObj, time) {
+        if (!c) return;
         c.save();
         c.translate(owlObj.x, owlObj.y);
         if (owlObj.state === 'LOOP') c.rotate(owlObj.loop);
         else if (owlObj.state === 'FLUFF') c.rotate(Math.sin(time * 35) * 0.22);
 
-        // Fluffy feather tufts & plush wings
         var wingWave = owlObj.state === 'WINK' ? Math.sin(time * 18) * 0.45 : Math.sin(time * 7) * 0.18;
         c.fillStyle = '#92400e';
         c.save();
@@ -1654,7 +1656,6 @@
         c.fill();
         c.restore();
 
-        // Ear tufts
         c.fillStyle = '#78350f';
         c.beginPath();
         c.moveTo(-11, -11);
@@ -1669,7 +1670,6 @@
         c.closePath();
         c.fill();
 
-        // Plush round body
         var bGrad = c.createRadialGradient(-3, -4, 3, 0, 0, 18);
         bGrad.addColorStop(0, '#d97706');
         bGrad.addColorStop(1, '#78350f');
@@ -1678,7 +1678,6 @@
         c.arc(0, 0, 16.5, 0, Math.PI * 2);
         c.fill();
 
-        // Fluffy cream belly & feather scallops
         c.fillStyle = '#fef3c7';
         c.beginPath();
         c.ellipse(0, 5.5, 10.5, 9, 0, 0, Math.PI * 2);
@@ -1693,7 +1692,6 @@
           }
         }
 
-        // Big expressive owl eyes
         [-6.5, 6.5].forEach(function (ex, idx) {
           var isWinking = owlObj.state === 'WINK' && idx === 1 && Math.sin(time * 8) > 0;
           c.fillStyle = '#fef9c3';
@@ -1723,7 +1721,6 @@
           }
         });
 
-        // Cute orange beak
         c.fillStyle = '#f59e0b';
         c.beginPath();
         c.moveTo(-3.5, -1);
@@ -1744,7 +1741,8 @@
       }
 
       function drawRolandKaiserGuest(c, kObj, time) {
-        var ky = H * 0.79;
+        if (!c) return;
+        var ky = getGroundY() - 25;
         var slipped = kObj.slip && kObj.timer > 1.2 && kObj.timer < 5.3;
         var sway = slipped ? 0 : Math.sin(time * 5) * 3;
 
@@ -1752,7 +1750,6 @@
         c.translate(kObj.x, ky + (slipped ? 5 : 0));
         if (slipped) c.rotate(-0.48);
 
-        // Trousers & shoes
         c.fillStyle = '#1e293b';
         c.fillRect(-9, -22, 7, 20);
         c.fillRect(2, -22, 7, 20);
@@ -1762,7 +1759,6 @@
         c.ellipse(6, -2, 7, 3.5, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Stylish dark jacket & white shirt
         c.fillStyle = '#0f172a';
         drawRoundRect(c, -13, -52, 26, 32, 6);
         c.fill();
@@ -1774,7 +1770,6 @@
         c.closePath();
         c.fill();
 
-        // Microphone in right hand
         c.strokeStyle = '#334155';
         c.lineWidth = 2.5;
         c.beginPath();
@@ -1786,7 +1781,6 @@
         c.arc(18.5, -50, 3.5, 0, Math.PI * 2);
         c.fill();
 
-        // Head, charismatic smile & silver-streaked hair
         c.save();
         c.translate(sway, -65);
         c.fillStyle = '#fed7aa';
@@ -1794,14 +1788,12 @@
         c.arc(0, 0, 12.5, 0, Math.PI * 2);
         c.fill();
 
-        // Friendly smile
         c.strokeStyle = '#9f1239';
         c.lineWidth = 1.8;
         c.beginPath();
         c.arc(0, 3, 5.5, 0.1 * Math.PI, 0.9 * Math.PI);
         c.stroke();
 
-        // Eyes
         [-4.2, 4.2].forEach(function (ex) {
           c.fillStyle = '#0f172a';
           c.beginPath();
@@ -1809,7 +1801,6 @@
           c.fill();
         });
 
-        // Signature styled hair
         c.fillStyle = '#cbd5e1';
         c.beginPath();
         c.arc(0, -4, 13, Math.PI * 0.95, Math.PI * 2.05);
@@ -1820,7 +1811,6 @@
 
         c.restore();
 
-        // Floating musical notes
         c.save();
         c.fillStyle = '#fde047';
         c.font = '700 17px ' + FONT_FAMILY;
@@ -1841,7 +1831,8 @@
       }
 
       function drawJollySnowman(c, smObj, time) {
-        var smY = H * 0.79;
+        if (!c) return;
+        var smY = getGroundY() - 25;
         var smHop = Math.abs(Math.sin(time * (smObj.chasing ? 15 : 3))) * (smObj.chasing ? 7 : 2.5);
         var tilt = smObj.chasing ? Math.sin(time * 12) * 0.08 : Math.sin(time * 2.2) * 0.04;
 
@@ -1849,7 +1840,6 @@
         c.translate(smObj.x, smY - smHop);
         c.rotate(tilt);
 
-        // Three snowballs
         c.fillStyle = '#ffffff';
         c.beginPath();
         c.arc(0, -15, 17.5, 0, Math.PI * 2);
@@ -1857,7 +1847,6 @@
         c.arc(0, -59, 10.5, 0, Math.PI * 2);
         c.fill();
 
-        // Stick arms
         c.strokeStyle = '#5c341f';
         c.lineWidth = 2.5;
         c.beginPath();
@@ -1867,13 +1856,11 @@
         c.lineTo(24, -49);
         c.stroke();
 
-        // Red & gold scarf
         c.fillStyle = '#dc2626';
         drawRoundRect(c, -12, -50, 24, 6, 3);
         c.fill();
         c.fillRect(4, -46, 6, 13);
 
-        // Eyes, buttons & carrot nose
         c.fillStyle = '#0f172a';
         [-3.8, 3.8].forEach(function (ex) {
           c.beginPath();
@@ -1893,7 +1880,6 @@
         c.closePath();
         c.fill();
 
-        // Top hat
         c.fillStyle = '#1e293b';
         c.fillRect(-13, -70, 26, 3.5);
         c.fillRect(-8.5, -83, 17, 13);
@@ -1908,55 +1894,290 @@
       }
 
       function drawKaulitzBrothers(c, btObj, time) {
-        var bty = H * 0.79;
-        var bounce = Math.abs(Math.sin(time * 5.5)) * 3.5;
+        if (!c) return;
+        var bty = getGroundY() - 25;
+        var t = (btObj && typeof btObj.timer === 'number') ? btObj.timer : time;
+        var beat = Math.sin(time * 5.2);
+        var beatFast = Math.sin(time * 8.4);
+        var grooveY = Math.abs(beat) * 3.2;
+        var twinBump = Math.sin(time * 2.6) * 2.8;
+        var tomNod = Math.sin(time * 6.4) * 0.11;
+        var billTilt = Math.sin(time * 4.3 + 0.6) * 0.08;
+        var billGesture = Math.sin(time * 5.8);
+        var tomGesture = Math.cos(time * 5.2);
+        var tomBlink = Math.sin(time * 2.3) > 0.965;
+        var billBlink = Math.sin(time * 2.9 + 1.1) > 0.965;
+        var twinPose = Math.sin(time * 1.45) > 0.35;
 
         c.save();
-        c.translate(btObj.x, bty - bounce);
+        c.translate(btObj.x, bty - grooveY);
 
-        // Tom Kaulitz (Left)
+        c.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        c.beginPath();
+        c.ellipse(0, grooveY + 2, 34, 6.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // TOM KAULITZ (Left twin)
+        c.save();
+        c.translate(-17 - twinBump * 0.7, 0);
+        c.rotate(tomNod * 0.35);
+
+        var tomStep = beat * 2.2;
+        c.fillStyle = '#1e293b';
+        drawRoundRect(c, -8.5, -21 + tomStep * 0.3, 6.8, 17, 3);
+        c.fill();
+        drawRoundRect(c, 1.7, -21 - tomStep * 0.3, 6.8, 17, 3);
+        c.fill();
+        c.fillStyle = '#f8fafc';
+        drawRoundRect(c, -9.8, -5 + tomStep * 0.5, 8.8, 4.5, 2);
+        c.fill();
+        drawRoundRect(c, 1.2, -5 - tomStep * 0.5, 8.8, 4.5, 2);
+        c.fill();
+
+        c.strokeStyle = '#271a14';
+        c.lineWidth = 3.2;
+        c.lineCap = 'round';
+        [-11, -7, 8, 12].forEach(function (dx, idx) {
+          var swayDread = Math.sin(time * 4.5 + idx) * 2.4;
+          c.beginPath();
+          c.moveTo(dx, -60);
+          c.quadraticCurveTo(dx + swayDread, -47, dx - swayDread * 0.6, -34);
+          c.stroke();
+        });
+
+        var tomHoodieGrad = c.createLinearGradient(-13, -49, 13, -18);
+        tomHoodieGrad.addColorStop(0, '#475569');
+        tomHoodieGrad.addColorStop(1, '#1e293b');
+        c.fillStyle = tomHoodieGrad;
+        drawRoundRect(c, -12.5, -49, 25, 31, 7.5);
+        c.fill();
+
+        c.strokeStyle = '#fde68a';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(-7, -47);
+        c.lineTo(0, -40);
+        c.lineTo(7, -47);
+        c.stroke();
+
+        var tomArmAngle = twinPose ? -0.55 + tomGesture * 0.22 : -0.2 + tomGesture * 0.32;
+        c.save();
+        c.translate(-12, -43);
+        c.rotate(tomArmAngle);
         c.fillStyle = '#334155';
-        drawRoundRect(c, -28, -48, 22, 30, 6);
+        drawRoundRect(c, -5, 0, 6.5, 13, 3);
         c.fill();
         c.fillStyle = '#fed7aa';
         c.beginPath();
-        c.arc(-17, -60, 11, 0, Math.PI * 2);
+        c.arc(-1.8, 14, 3.6, 0, Math.PI * 2);
         c.fill();
-        c.strokeStyle = '#1e293b';
-        c.lineWidth = 1.6;
-        c.strokeRect(-23, -63, 5, 4);
-        c.strokeRect(-16, -63, 5, 4);
-        c.fillStyle = '#b91c1c';
-        c.beginPath();
-        c.arc(-17, -64, 11.5, Math.PI, 0);
-        c.fill();
-        c.fillRect(-27, -65, 20, 3);
+        c.restore();
 
-        // Bill Kaulitz (Right)
-        c.fillStyle = '#18181b';
-        drawRoundRect(c, 6, -50, 22, 32, 6);
+        c.save();
+        c.translate(12, -43);
+        c.rotate(0.25 - beatFast * 0.25);
+        c.fillStyle = '#334155';
+        drawRoundRect(c, -1.5, 0, 6.5, 13, 3);
         c.fill();
-        c.fillStyle = '#f472b6';
+        c.fillStyle = '#fed7aa';
         c.beginPath();
-        c.ellipse(17, -49, 13, 4.5, 0, 0, Math.PI * 2);
+        c.arc(1.8, 14, 3.6, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        c.save();
+        c.translate(0, -60);
+        c.rotate(tomNod);
+
+        c.fillStyle = '#fed7aa';
+        c.beginPath();
+        c.arc(0, 0, 10.8, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.22)';
+        c.beginPath();
+        c.ellipse(-5.5, 2.8, 2.8, 1.8, 0, 0, Math.PI * 2);
+        c.ellipse(5.5, 2.8, 2.8, 1.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        [-4.2, 4.2].forEach(function (ex) {
+          if (tomBlink) {
+            c.strokeStyle = '#0f172a';
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(ex - 2.2, -2);
+            c.lineTo(ex + 2.2, -2);
+            c.stroke();
+          } else {
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(ex, -2, 2.4, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#0f172a';
+            c.beginPath();
+            c.arc(ex + 0.4, -2, 1.35, 0, Math.PI * 2);
+            c.fill();
+          }
+        });
+
+        c.strokeStyle = '#7f1d1d';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(0.8, 3.2, 4.2, 0.12 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+
+        c.fillStyle = '#271a14';
+        c.beginPath();
+        c.ellipse(-10.5, -1, 3, 7.5, 0.15, 0, Math.PI * 2);
+        c.ellipse(10.5, -1, 3, 7.5, -0.15, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#991b1b';
+        c.beginPath();
+        c.arc(0, -3.5, 11.2, Math.PI * 0.96, Math.PI * 2.04);
+        c.fill();
+        c.fillStyle = '#7f1d1d';
+        drawRoundRect(c, -17.5, -5.5, 11, 3.6, 1.8);
+        c.fill();
+
+        c.restore();
+        c.restore();
+
+        // BILL KAULITZ (Right twin)
+        c.save();
+        c.translate(17 + twinBump * 0.7, 0);
+        c.rotate(billTilt * 0.35);
+
+        var billStep = -beat * 2.2;
+        c.fillStyle = '#0f172a';
+        drawRoundRect(c, -8.2, -21 + billStep * 0.3, 6.4, 17, 3);
+        c.fill();
+        drawRoundRect(c, 1.8, -21 - billStep * 0.3, 6.4, 17, 3);
+        c.fill();
+        c.fillStyle = '#18181b';
+        drawRoundRect(c, -9.2, -5 + billStep * 0.5, 8.2, 4.5, 2);
+        c.fill();
+        drawRoundRect(c, 1.2, -5 - billStep * 0.5, 8.2, 4.5, 2);
+        c.fill();
+
+        var billJacketGrad = c.createLinearGradient(-13, -51, 13, -19);
+        billJacketGrad.addColorStop(0, '#1e1b4b');
+        billJacketGrad.addColorStop(1, '#090d16');
+        c.fillStyle = billJacketGrad;
+        drawRoundRect(c, -12, -51, 24, 32, 7);
+        c.fill();
+
+        c.strokeStyle = '#f472b6';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(-8, -50);
+        c.lineTo(0, -41);
+        c.lineTo(8, -50);
+        c.stroke();
+
+        var billLeftArm = twinPose ? -0.75 + billGesture * 0.25 : -0.3 + billGesture * 0.35;
+        var billRightArm = twinPose ? 0.65 - billGesture * 0.25 : 0.25 - billGesture * 0.3;
+
+        c.save();
+        c.translate(-11.5, -45);
+        c.rotate(billLeftArm);
+        c.fillStyle = '#111827';
+        drawRoundRect(c, -4.5, 0, 5.8, 13, 2.8);
         c.fill();
         c.fillStyle = '#ffedd5';
         c.beginPath();
-        c.arc(17, -62, 11, 0, Math.PI * 2);
+        c.arc(-1.6, 14, 3.4, 0, Math.PI * 2);
         c.fill();
-        c.fillStyle = '#09090b';
+        c.restore();
+
+        c.save();
+        c.translate(11.5, -45);
+        c.rotate(billRightArm);
+        c.fillStyle = '#111827';
+        drawRoundRect(c, -1.3, 0, 5.8, 13, 2.8);
+        c.fill();
+        c.fillStyle = '#ffedd5';
         c.beginPath();
-        c.moveTo(6, -66);
-        c.lineTo(12, -83);
-        c.lineTo(18, -75);
-        c.lineTo(25, -82);
-        c.lineTo(28, -66);
+        c.arc(1.6, 14, 3.4, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        c.save();
+        c.translate(0, -62);
+        c.rotate(billTilt);
+
+        c.fillStyle = '#ffedd5';
+        c.beginPath();
+        c.arc(0, 0, 10.6, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = 'rgba(244, 114, 182, 0.26)';
+        c.beginPath();
+        c.ellipse(-5.4, 2.5, 2.8, 1.7, 0, 0, Math.PI * 2);
+        c.ellipse(5.4, 2.5, 2.8, 1.7, 0, 0, Math.PI * 2);
+        c.fill();
+
+        [-4.1, 4.1].forEach(function (ex) {
+          if (billBlink) {
+            c.strokeStyle = '#090d16';
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(ex - 2.2, -2);
+            c.lineTo(ex + 2.2, -2);
+            c.stroke();
+          } else {
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(ex, -2, 2.4, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#1e293b';
+            c.beginPath();
+            c.arc(ex - 0.3, -2, 1.35, 0, Math.PI * 2);
+            c.fill();
+          }
+        });
+
+        c.strokeStyle = '#9d174d';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(0, 2.8, 4.4, 0.12 * Math.PI, 0.88 * Math.PI);
+        c.stroke();
+
+        var hairShift = Math.sin(time * 5.0) * 1.4;
+        c.fillStyle = '#090d16';
+        c.beginPath();
+        c.moveTo(-11.2, -3);
+        c.lineTo(-12.5 + hairShift, -14);
+        c.lineTo(-6.5, -10.5);
+        c.lineTo(-3 + hairShift * 1.2, -19.5);
+        c.lineTo(2.5, -11.5);
+        c.lineTo(8 + hairShift, -18.5);
+        c.lineTo(11.5, -9.5);
+        c.lineTo(11.2, -3);
+        c.quadraticCurveTo(0, -10.5, -11.2, -3);
         c.closePath();
         c.fill();
 
         c.restore();
+        c.restore();
 
-        drawSpeechBubble(c, ['🎤 Bill & Tom Kaulitz:', btObj.quote], btObj.x, bty - 95, {
+        if (Math.sin(t * 3.1) > -0.6) {
+          c.fillStyle = '#f9a8d4';
+          c.font = '700 13px ' + FONT_FAMILY;
+          c.textAlign = 'center';
+          c.fillText('♪', -28 + beat * 4, -84 - ((time * 18) % 14));
+          c.fillStyle = '#fde68a';
+          c.fillText('♫', 28 - beat * 4, -86 - (((time * 18) + 7) % 14));
+        }
+
+        c.restore();
+
+        var wettenText = (btObj && btObj.quote) ? btObj.quote : KAULITZ_QUOTES[0];
+        if (wettenText.indexOf('Wetten, dass') !== 0) {
+          wettenText = 'Wetten, dass ' + wettenText;
+        }
+
+        drawSpeechBubble(c, ['🎤 Bill & Tom Kaulitz:', wettenText], btObj.x, bty - 96 - grooveY, {
           maxWidth: Math.min(W - 24, 295),
           hasHeader: true,
           headerColor: '#db2777',
@@ -1966,7 +2187,8 @@
       }
 
       function drawCameoGuest(c, cmObj, time) {
-        var cy = H * 0.79;
+        if (!c) return;
+        var cy = getGroundY() - 25;
         var hop = Math.abs(Math.sin(time * 8)) * 5.5;
 
         c.save();
@@ -1984,7 +2206,6 @@
         c.fill();
         c.stroke();
 
-        // Ears / accents per character
         if (cmObj.data.id === 'mickey') {
           c.fillStyle = '#0f172a';
           c.beginPath();
@@ -2037,6 +2258,7 @@
       var elapsed = 0;
       var lastTs = 0;
       var gameoverTimer = 0;
+      var pendingScore = 0;
 
       var player = new Player(W * 0.5, getGroundY());
       var clonePlayer = new Player(W * 0.5 + 65, getGroundY());
@@ -2054,339 +2276,433 @@
       var cameo = { active: false, timer: 0, cd: 4, x: -50, side: 1, data: CAMEO_LIST[0] };
       var gagCycle = 0;
 
+      function isAnySoloActActive() {
+        return (
+          kaiser.active ||
+          kaulitz.active ||
+          cameo.active ||
+          snowman.chasing ||
+          (casi.mode !== 'IDLE' && casi.mode !== 'CLOSEUP')
+        );
+      }
+
+      function setAllSoloCooldowns(cdVal) {
+        var nextCd = typeof cdVal === 'number' ? cdVal : 5.5;
+        if (!kaiser.active) kaiser.cd = Math.max(kaiser.cd, nextCd);
+        if (!kaulitz.active) kaulitz.cd = Math.max(kaulitz.cd, nextCd);
+        if (!cameo.active) cameo.cd = Math.max(cameo.cd, nextCd);
+      }
+
       function initSnow() {
         snowflakes = [];
-        for (var i = 0; i < 60; i++) {
+        for (var i = 0; i < 42; i++) {
           snowflakes.push({
-            x: Math.random() * 560,
-            y: Math.random() * 900,
-            r: 1.3 + Math.random() * 2.4,
-            vy: 25 + Math.random() * 35,
-            d: Math.random() * 6
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 1.5 + Math.random() * 2.5,
+            sp: 22 + Math.random() * 38,
+            dr: (Math.random() - 0.5) * 18
           });
         }
       }
 
-      function spawnBurst(x, y, cols, n) {
-        for (var i = 0; i < n; i++) {
-          var a = Math.random() * Math.PI * 2;
-          var s = 45 + Math.random() * 110;
+      function FloatingText(x, y, txt, col) {
+        this.x = x;
+        this.y = y;
+        this.txt = txt;
+        this.col = col || '#fde047';
+        this.life = 1.0;
+      }
+
+      function spawnBurst(x, y, cols, cnt) {
+        for (var i = 0; i < cnt; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var spd = 45 + Math.random() * 145;
           particles.push({
             x: x,
             y: y,
-            vx: Math.cos(a) * s,
-            vy: Math.sin(a) * s - 40,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 40,
+            r: 2.5 + Math.random() * 3.5,
             col: cols[i % cols.length],
-            life: 1
+            life: 0.65 + Math.random() * 0.35
           });
         }
       }
 
-      function FloatingText(x, y, text, col) {
-        this.x = x;
-        this.y = y;
-        this.text = text;
-        this.col = col;
-        this.life = 1;
-      }
-
-      function createItem(mult, forcedId) {
-        var id = forcedId;
-        if (!id) {
-          var r = Math.random() * 100;
-          if (r < 32) id = 'gift_red';
-          else if (r < 56) id = 'gift_green';
-          else if (r < 72) id = 'gift_blue';
-          else if (r < 81) id = 'slowmo';
-          else if (r < 88) id = 'speed';
-          else if (r < 94) id = 'clone';
-          else id = 'bomb';
-        }
-        var bx = 34 + Math.random() * Math.max(40, W - 68);
+      function createItem(kind, xPos, yPos, vxVal, vyVal) {
+        var palettes = [
+          { box: '#dc2626', rib: '#fde047' },
+          { box: '#16a34a', rib: '#ffffff' },
+          { box: '#2563eb', rib: '#fde047' },
+          { box: '#9333ea', rib: '#f9a8d4' }
+        ];
+        var pal = palettes[Math.floor(Math.random() * palettes.length)];
+        var isSpecial = kind && kind !== 'gift';
         return {
-          id: id,
-          x: bx,
-          baseX: bx,
-          y: -28,
-          vx: 0,
-          vy: (145 + Math.random() * 75) * mult,
-          r: 18,
-          phase: Math.random() * 6,
+          kind: kind || 'gift',
+          x: typeof xPos === 'number' ? xPos : (36 + Math.random() * Math.max(40, W - 72)),
+          y: typeof yPos === 'number' ? yPos : -28,
+          vx: typeof vxVal === 'number' ? vxVal : (Math.random() - 0.5) * 24,
+          vy: typeof vyVal === 'number' ? vyVal : ((isSpecial ? 145 : 165) + Math.random() * 65) * STAGES[stageIdx].mult,
+          r: isSpecial ? 18 : 17,
           rot: 0,
-          owlCd: 0
+          vRot: (Math.random() - 0.5) * 3,
+          boxCol: pal.box,
+          ribCol: pal.rib,
+          deflected: false
         };
       }
 
+      function spawnRandomItem() {
+        var r = Math.random();
+        if (r < 0.05) items.push(createItem('bomb'));
+        else if (r < 0.095) items.push(createItem('lightning'));
+        else if (r < 0.14) items.push(createItem('clone'));
+        else if (r < 0.185) items.push(createItem('slowmo'));
+        else items.push(createItem('gift'));
+      }
+
       function resetFallingWave() {
-        var mult = STAGES[stageIdx].mult;
-        for (var i = items.length - 1; i >= 0; i--) {
-          items[i].y = -45 - i * 75;
-          items[i].baseX = 34 + Math.random() * Math.max(40, W - 68);
-          items[i].x = items[i].baseX;
-          items[i].vx = 0;
-          items[i].vy = (145 + Math.random() * 75) * mult;
-        }
-        spawnTimer = 0.6;
-      }
-
-      // =========================================================================
-      // 11. HUD, CONTROLS & GLOBAL GAME FUNCTIONS
-      // =========================================================================
-      function repeatStr(s, n) {
-        var r = '';
-        for (var i = 0; i < n; i++) r += s;
-        return r;
-      }
-
-      function updateHUD() {
-        var best = Math.max(score, top10Scores[0] ? top10Scores[0].score : 0);
-        document.getElementById('score-display').textContent = score;
-        document.getElementById('highscore-hud').textContent = 'Best: ' + best;
-        document.getElementById('lives-display').textContent = repeatStr('🎁', Math.max(0, 3 - missed)) + repeatStr('❌', Math.min(3, missed));
-        document.getElementById('stage-banner').textContent = STAGES[stageIdx].name;
-
-        var cb = document.getElementById('combo-badge');
-        cb.style.display = combo >= 2 ? 'inline-block' : 'none';
-        if (combo >= 2) cb.textContent = 'Combo x' + Math.min(5, Math.floor(combo / 2) + 1) + '!';
-
-        var sb = document.getElementById('shield-badge');
-        sb.style.display = shieldTimer > 0 ? 'inline-block' : 'none';
-        if (shieldTimer > 0) sb.textContent = '🛡️ Schutz: ' + shieldTimer.toFixed(1) + 's';
-
-        var spb = document.getElementById('speed-badge');
-        spb.style.display = speedTimer > 0 ? 'inline-block' : 'none';
-        if (speedTimer > 0) spb.textContent = '⚡ Blitz: ' + speedTimer.toFixed(1) + 's';
-
-        var clb = document.getElementById('clone-badge');
-        clb.style.display = cloneTimer > 0 ? 'inline-block' : 'none';
-        if (cloneTimer > 0) clb.textContent = '👯‍♀️ Klon: ' + cloneTimer.toFixed(1) + 's';
-
-        var slb = document.getElementById('slowmo-badge');
-        slb.style.display = slowMoTimer > 0 ? 'inline-block' : 'none';
-        if (slowMoTimer > 0) slb.textContent = '⏳ Zeitlupe: ' + slowMoTimer.toFixed(1) + 's';
-      }
-
-      function resizeCanvas() {
-        var rect = wrapper.getBoundingClientRect();
-        W = Math.max(300, rect.width || window.innerWidth || 390);
-        H = Math.max(480, rect.height || window.innerHeight || 844);
-        DPR = Math.min(Math.max(1, window.devicePixelRatio || 1), 2.5);
-        canvas.width = Math.floor(W * DPR);
-        canvas.height = Math.floor(H * DPR);
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        bgCanvas.width = Math.floor(W * DPR);
-        bgCanvas.height = Math.floor(H * DPR);
-        bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        renderKaldenkirchenBg(bgCtx, W, H);
-        player.y = getGroundY();
-        clonePlayer.y = getGroundY();
-        snowman.x = W * 0.86;
-      }
-
-      var lastStartAt = 0;
-      function startNewGame() {
-        var now = Date.now();
-        if (now - lastStartAt < 250) return;
-        lastStartAt = now;
-
-        sound.init();
-        resizeCanvas();
-        score = 0;
-        missed = 0;
-        combo = 0;
-        shieldTimer = 0;
-        speedTimer = 0;
-        cloneTimer = 0;
-        slowMoTimer = 0;
-        shakeTimer = 0;
-        stageIdx = 0;
-        spawnTimer = 0.2;
-        lastSavedIndex = -1;
         items = [];
-        particles = [];
-        floatingTexts = [];
-        player = new Player(W * 0.5, getGroundY());
-        clonePlayer = new Player(W * 0.5 + 65, getGroundY());
-        casi = new FrechdachsCasi();
-        owl = { x: W * 0.25, y: H * 0.24, vx: 72, timer: 0, state: 'CRUISE', loop: 0, huhu: 0 };
-        sleigh = { active: false, timer: 10, x: -100, y: H * 0.135, dir: 1, dropped: false, dropX: W * 0.5 };
-        snowman = { x: W * 0.86, chasing: false, timer: 0, side: -1 };
-        kaiser = { active: false, timer: 0, cd: 5.5, x: -50, side: 1, song: KAISER_SONGS[0], slip: false };
-        kaulitz = { active: false, timer: 0, cd: 9.5, x: -60, side: 1, quote: KAULITZ_QUOTES[0] };
-        cameo = { active: false, timer: 0, cd: 3.5, x: -50, side: 1, data: CAMEO_LIST[0] };
-
-        gameState = 'PLAYING';
-        lastTs = performance.now();
-        document.getElementById('startScreen').classList.add('hidden');
-        document.getElementById('pauseScreen').classList.add('hidden');
-        document.getElementById('gameOverScreen').classList.add('hidden');
-        updateHUD();
-
-        var tg = document.getElementById('touch-guide');
-        tg.classList.add('visible');
-        setTimeout(function () {
-          tg.classList.remove('visible');
-        }, 3600);
+        spawnTimer = 0.25;
+        items.push(createItem('gift', W * 0.32, -24));
+        items.push(createItem('gift', W * 0.68, -72));
       }
 
-      function resumeGame() {
-        if (gameState !== 'PAUSED') return;
-        gameState = 'PLAYING';
-        lastTs = performance.now();
-        document.getElementById('pauseScreen').classList.add('hidden');
+      function updateHud() {
+        try {
+          var sEl = document.getElementById('score-display');
+          var hEl = document.getElementById('highscore-hud');
+          var lEl = document.getElementById('lives-display');
+          var stEl = document.getElementById('stage-banner');
+          if (sEl) sEl.textContent = String(score);
+          var best = (top10Scores.length > 0 && typeof top10Scores[0].score === 'number') ? top10Scores[0].score : 0;
+          if (hEl) hEl.textContent = 'Best: ' + best;
+          if (lEl) {
+            var left = Math.max(0, 3 - missed);
+            var hStr = '';
+            for (var i = 0; i < left; i++) hStr += '🎁';
+            for (var j = 0; j < missed; j++) hStr += '🖤';
+            lEl.textContent = hStr;
+          }
+          if (stEl) stEl.textContent = STAGES[stageIdx].name;
+
+          var cBadge = document.getElementById('combo-badge');
+          if (cBadge) {
+            cBadge.style.display = combo >= 2 ? 'inline-block' : 'none';
+            cBadge.textContent = 'Combo x' + combo + '!';
+          }
+          var shBadge = document.getElementById('shield-badge');
+          if (shBadge) {
+            shBadge.style.display = shieldTimer > 0 ? 'inline-block' : 'none';
+            shBadge.textContent = '🛡️ Schutz: ' + shieldTimer.toFixed(1) + 's';
+          }
+          var spBadge = document.getElementById('speed-badge');
+          if (spBadge) {
+            spBadge.style.display = speedTimer > 0 ? 'inline-block' : 'none';
+            spBadge.textContent = '⚡ Blitz: ' + speedTimer.toFixed(1) + 's';
+          }
+          var clBadge = document.getElementById('clone-badge');
+          if (clBadge) {
+            clBadge.style.display = cloneTimer > 0 ? 'inline-block' : 'none';
+            clBadge.textContent = '👯‍♀️ Klon: ' + cloneTimer.toFixed(1) + 's';
+          }
+          var slBadge = document.getElementById('slowmo-badge');
+          if (slBadge) {
+            slBadge.style.display = slowMoTimer > 0 ? 'inline-block' : 'none';
+            slBadge.textContent = '⏳ Zeitlupe: ' + slowMoTimer.toFixed(1) + 's';
+          }
+        } catch (e) {}
       }
 
-      function toggleGamePause() {
-        if (gameState === 'PLAYING') {
-          gameState = 'PAUSED';
-          document.getElementById('pauseScreen').classList.remove('hidden');
-        } else if (gameState === 'PAUSED') {
-          resumeGame();
-        }
-      }
-
-      function toggleGameSound() {
-        sound.muted = !sound.muted;
-        document.getElementById('soundBtn').textContent = sound.muted ? '🔇' : '🔊';
-      }
-
-      function showGameOverScreen() {
-        gameState = 'GAMEOVER';
-        var best = Math.max(score, top10Scores[0] ? top10Scores[0].score : 0);
-        document.getElementById('final-score').textContent = score;
-        document.getElementById('final-highscore').textContent = best;
-        var qualifies = score > 0 && (top10Scores.length < 10 || score > top10Scores[top10Scores.length - 1].score);
-        var box = document.getElementById('name-entry-box');
-        if (qualifies) {
-          document.getElementById('gameover-title').textContent = '🏆 Top 10 Rekord!';
-          box.style.display = 'block';
-          document.getElementById('player-name-input').value = '';
-        } else {
-          document.getElementById('gameover-title').textContent = '😂 3 Geschenke verpasst!';
-          box.style.display = 'none';
-        }
-        renderLeaderboard('gameover-leaderboard', lastSavedIndex);
-        renderLeaderboard('start-leaderboard', -1);
-        document.getElementById('gameOverScreen').classList.remove('hidden');
-      }
-
-      function saveTop10Score() {
-        var box = document.getElementById('name-entry-box');
-        if (box.style.display === 'none') return;
-        var inp = document.getElementById('player-name-input');
-        var clean = (inp.value || '').toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, '').slice(0, 4) || 'GAST';
-        var entry = { name: clean, score: score };
-        top10Scores.push(entry);
-        top10Scores = saveHighscores(top10Scores);
-        lastSavedIndex = top10Scores.indexOf(entry);
-        box.style.display = 'none';
-        renderLeaderboard('gameover-leaderboard', lastSavedIndex);
-        renderLeaderboard('start-leaderboard', -1);
-        updateHUD();
-      }
-
-      window.startNewGame = startNewGame;
-      window.resumeGame = resumeGame;
-      window.toggleGamePause = toggleGamePause;
-      window.toggleGameSound = toggleGameSound;
-      window.saveTop10Score = saveTop10Score;
-
-      // =========================================================================
-      // 12. UPDATE & RENDER LOOP
-      // =========================================================================
-      function update(dt) {
-        elapsed += dt;
-
-        snowflakes.forEach(function (s) {
-          s.y += s.vy * dt;
-          s.d += dt * 1.4;
-          s.x += Math.sin(s.d) * 14 * dt;
-          if (s.y > H) {
-            s.y = -5;
-            s.x = Math.random() * W;
+      function showOverlay(id) {
+        ['startScreen', 'pauseScreen', 'gameOverScreen'].forEach(function (oid) {
+          var el = document.getElementById(oid);
+          if (el) {
+            if (oid === id) el.classList.remove('hidden');
+            else el.classList.add('hidden');
           }
         });
+      }
 
-        if (gameState === 'GAMEOVER_SHOW') {
-          casi.update(dt, player);
-          gameoverTimer -= dt;
-          if (gameoverTimer <= 0) showGameOverScreen();
+      function qualifiesForTop10(val) {
+        if (val <= 0) return false;
+        if (top10Scores.length < 10) return true;
+        return val > top10Scores[top10Scores.length - 1].score;
+      }
+
+      function finishGameOverScreen() {
+        gameState = 'GAMEOVER';
+        pendingScore = score;
+        lastSavedIndex = -1;
+        var fScore = document.getElementById('final-score');
+        var fHigh = document.getElementById('final-highscore');
+        var nameBox = document.getElementById('name-entry-box');
+        var nameInput = document.getElementById('player-name-input');
+        if (fScore) fScore.textContent = String(score);
+        var best = (top10Scores.length > 0 && typeof top10Scores[0].score === 'number') ? top10Scores[0].score : 0;
+        if (fHigh) fHigh.textContent = String(Math.max(score, best));
+
+        if (qualifiesForTop10(score)) {
+          if (nameBox) nameBox.style.display = 'block';
+          if (nameInput) {
+            nameInput.value = '';
+            try { nameInput.focus(); } catch (e) {}
+          }
+        } else if (nameBox) {
+          nameBox.style.display = 'none';
+        }
+        renderLeaderboard('gameover-leaderboard', -1);
+        showOverlay('gameOverScreen');
+      }
+
+      window.saveTop10Score = function () {
+        try {
+          var inp = document.getElementById('player-name-input');
+          var raw = inp ? inp.value : '';
+          var clean = String(raw || 'CASI').toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, '').slice(0, 4) || 'CASI';
+          top10Scores.push({ name: clean, score: pendingScore });
+          top10Scores.sort(function (a, b) { return b.score - a.score; });
+          var idx = -1;
+          for (var i = 0; i < top10Scores.length; i++) {
+            if (top10Scores[i].name === clean && top10Scores[i].score === pendingScore) {
+              idx = i;
+              break;
+            }
+          }
+          top10Scores = saveHighscores(top10Scores);
+          lastSavedIndex = idx;
+          var nameBox = document.getElementById('name-entry-box');
+          if (nameBox) nameBox.style.display = 'none';
+          var fHigh = document.getElementById('final-highscore');
+          if (fHigh && top10Scores[0]) fHigh.textContent = String(top10Scores[0].score);
+          renderLeaderboard('gameover-leaderboard', lastSavedIndex);
+          renderLeaderboard('start-leaderboard', lastSavedIndex);
+          updateHud();
+        } catch (e) {}
+      };
+
+      window.startNewGame = function () {
+        try {
+          sound.init();
+          score = 0;
+          missed = 0;
+          combo = 0;
+          shieldTimer = 0;
+          speedTimer = 0;
+          cloneTimer = 0;
+          slowMoTimer = 0;
+          shakeTimer = 0;
+          stageIdx = 0;
+          spawnTimer = 0.25;
+          gameoverTimer = 0;
+          pendingScore = 0;
+          items = [];
+          particles = [];
+          floatingTexts = [];
+          player = new Player(W * 0.5, getGroundY());
+          clonePlayer = new Player(Math.min(W - 40, W * 0.5 + 68), getGroundY());
+          casi = new FrechdachsCasi();
+
+          owl = { x: W * 0.25, y: H * 0.21, vx: 74, timer: 0, state: 'CRUISE', loop: 0, huhu: 0 };
+          sleigh = { active: false, timer: 10, x: -100, y: H * 0.14, dir: 1, dropped: false, dropX: W * 0.5 };
+          snowman = { x: W * 0.86, chasing: false, timer: 0, side: -1 };
+          kaiser = { active: false, timer: 0, cd: 5.5, x: -50, side: 1, song: KAISER_SONGS[0], slip: false };
+          kaulitz = { active: false, timer: 0, cd: 9.5, x: -60, side: 1, quote: KAULITZ_QUOTES[0] };
+          cameo = { active: false, timer: 0, cd: 3.5, x: -50, side: 1, data: CAMEO_LIST[0] };
+          gagCycle = 0;
+
+          gameState = 'PLAYING';
+          showOverlay(null);
+          updateHud();
+
+          var tg = document.getElementById('touch-guide');
+          if (tg) {
+            tg.classList.add('visible');
+            setTimeout(function () { tg.classList.remove('visible'); }, 2600);
+          }
+          items.push(createItem('gift', W * 0.5, -24));
+        } catch (e) {}
+      };
+
+      window.toggleGamePause = function () {
+        if (gameState === 'PLAYING') {
+          gameState = 'PAUSED';
+          showOverlay('pauseScreen');
+        } else if (gameState === 'PAUSED') {
+          gameState = 'PLAYING';
+          showOverlay(null);
+        }
+      };
+
+      window.resumeGame = function () {
+        if (gameState === 'PAUSED') {
+          gameState = 'PLAYING';
+          showOverlay(null);
+        }
+      };
+
+      window.toggleGameSound = function () {
+        sound.muted = !sound.muted;
+        var b = document.getElementById('soundBtn');
+        if (b) b.textContent = sound.muted ? '🔇' : '🔊';
+      };
+
+      function handleMissedGift(itemObj) {
+        if (shieldTimer > 0) {
+          floatingTexts.push(new FloatingText(itemObj.x, getGroundY() - 28, '🛡️ Geschützt!', '#fde047'));
           return;
         }
-        if (gameState !== 'PLAYING') return;
-
-        for (var i = STAGES.length - 1; i >= 0; i--) {
-          if (score >= STAGES[i].min) {
-            stageIdx = i;
-            break;
-          }
+        missed++;
+        combo = 0;
+        shakeTimer = 0.35;
+        updateHud();
+        if (missed >= 3) {
+          gameState = 'GAMEOVER_ANIM';
+          gameoverTimer = 5.0;
+          items = [];
+          casi.triggerCloseup();
+        } else {
+          casi.triggerMiss(missed);
+          resetFallingWave();
         }
+      }
+
+      function applyCatch(itemObj) {
+        var k = itemObj.kind;
+        if (k === 'bomb') {
+          score += 50;
+          sound.powerup();
+          spawnBurst(itemObj.x, itemObj.y, ['#fef08a', '#38bdf8'], 16);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 12, '💣 Entschärft! +50', '#fef08a'));
+          updateHud();
+          return;
+        }
+        combo++;
+        var pts = (k === 'shield' ? 80 : 50) * Math.min(combo, 5);
+        score += pts;
+        player.bounce = 1;
+        if (cloneTimer > 0) clonePlayer.bounce = 1;
+
+        if (k === 'shield') {
+          shieldTimer = 3.0;
+          sound.powerup();
+          spawnBurst(itemObj.x, itemObj.y, ['#fde047', '#ffffff'], 18);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 15, '🛡️ 3s Schutzschild!', '#fde047'));
+        } else if (k === 'lightning') {
+          speedTimer = 7.0;
+          sound.powerup();
+          spawnBurst(itemObj.x, itemObj.y, ['#38bdf8', '#fde047'], 16);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 15, '⚡ Blitz-Tempo!', '#fde047'));
+        } else if (k === 'clone') {
+          cloneTimer = 9.0;
+          clonePlayer.x = Math.min(W - 40, player.x + 64);
+          clonePlayer.targetX = clonePlayer.x;
+          sound.powerup();
+          spawnBurst(itemObj.x, itemObj.y, ['#f472b6', '#fde047'], 18);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 15, '👯‍♀️ Doppel-Mädchen!', '#f9a8d4'));
+        } else if (k === 'slowmo') {
+          slowMoTimer = 5.0;
+          sound.powerup();
+          spawnBurst(itemObj.x, itemObj.y, ['#67e8f9', '#bae6fd'], 16);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 15, '⏳ 5s Zeitlupe!', '#67e8f9'));
+        } else {
+          sound.catchGift(combo);
+          spawnBurst(itemObj.x, itemObj.y, [itemObj.boxCol, itemObj.ribCol, '#ffffff'], 12);
+          floatingTexts.push(new FloatingText(itemObj.x, itemObj.y - 12, '+' + pts, '#fde047'));
+        }
+
+        for (var i = 0; i < STAGES.length; i++) {
+          if (score >= STAGES[i].min) stageIdx = i;
+        }
+        updateHud();
+      }
+
+      function updateGame(dt) {
+        if (gameState === 'PAUSED' || gameState === 'GAMEOVER') return;
+
+        elapsed += dt;
+        snowflakes.forEach(function (sf) {
+          sf.y += sf.sp * dt;
+          sf.x += sf.dr * dt;
+          if (sf.y > H) { sf.y = -6; sf.x = Math.random() * W; }
+          if (sf.x < -6) sf.x = W + 6;
+          if (sf.x > W + 6) sf.x = -6;
+        });
+
+        if (gameState === 'GAMEOVER_ANIM') {
+          gameoverTimer -= dt;
+          casi.update(dt, player);
+          if (gameoverTimer <= 0) finishGameOverScreen();
+          return;
+        }
+
+        if (gameState !== 'PLAYING') return;
 
         if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - dt);
         if (speedTimer > 0) speedTimer = Math.max(0, speedTimer - dt);
         if (cloneTimer > 0) cloneTimer = Math.max(0, cloneTimer - dt);
         if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - dt);
         if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+        if (owl.huhu > 0) owl.huhu = Math.max(0, owl.huhu - dt);
 
+        var gY = getGroundY();
+        player.y = gY;
+        clonePlayer.y = gY;
         player.update(dt, speedTimer > 0);
         if (cloneTimer > 0) {
-          var off = player.x > W * 0.65 ? -66 : 66;
-          clonePlayer.targetX = Math.max(32, Math.min(W - 32, player.targetX + off));
-          clonePlayer.y = player.y;
+          clonePlayer.targetX = Math.max(36, Math.min(W - 36, player.x + (player.x < W * 0.5 ? 64 : -64)));
           clonePlayer.update(dt, speedTimer > 0);
         }
 
-        casi.update(dt, player);
+        // Fluffy Baby Owl flight & alternating animations
+        owl.x += owl.vx * dt;
+        owl.y = H * 0.2 + Math.sin(elapsed * 2.4) * 18;
+        if (owl.x < 36) { owl.x = 36; owl.vx = Math.abs(owl.vx); }
+        if (owl.x > W - 36) { owl.x = W - 36; owl.vx = -Math.abs(owl.vx); }
 
-        // Santa Sleigh every 10s
+        owl.timer += dt;
+        if (owl.state === 'CRUISE' && owl.timer > 3.2) {
+          owl.timer = 0;
+          var modes = ['LOOP', 'WINK', 'FLUFF'];
+          owl.state = modes[Math.floor(elapsed) % modes.length];
+          owl.loop = 0;
+        } else if (owl.state === 'LOOP') {
+          owl.loop += dt * 5.2;
+          if (owl.loop >= Math.PI * 2) { owl.state = 'CRUISE'; owl.timer = 0; }
+        } else if ((owl.state === 'WINK' || owl.state === 'FLUFF') && owl.timer > 1.5) {
+          owl.state = 'CRUISE';
+          owl.timer = 0;
+        }
+
+        // Santa's Sleigh every 10 seconds
         if (!sleigh.active) {
           sleigh.timer -= dt;
           if (sleigh.timer <= 0) {
             sleigh.active = true;
+            sleigh.timer = 10.0;
             sleigh.dir = Math.random() < 0.5 ? 1 : -1;
-            sleigh.x = sleigh.dir === 1 ? -100 : W + 100;
-            sleigh.y = H * 0.135;
+            sleigh.x = sleigh.dir === 1 ? -95 : W + 95;
+            sleigh.y = H * 0.13;
             sleigh.dropped = false;
-            sleigh.dropX = 48 + Math.random() * Math.max(40, W - 96);
-            sleigh.timer = 10;
+            sleigh.dropX = W * (0.25 + Math.random() * 0.5);
           }
         } else {
           sleigh.x += sleigh.dir * 165 * dt;
           if (!sleigh.dropped && ((sleigh.dir === 1 && sleigh.x >= sleigh.dropX) || (sleigh.dir === -1 && sleigh.x <= sleigh.dropX))) {
             sleigh.dropped = true;
-            var sg = createItem(1.0, 'shield_gift');
-            sg.x = sleigh.x;
-            sg.baseX = sleigh.x;
-            sg.y = sleigh.y + 15;
-            items.push(sg);
+            items.push(createItem('shield', sleigh.x, sleigh.y + 18, 0, 155));
           }
-          if ((sleigh.dir === 1 && sleigh.x > W + 120) || (sleigh.dir === -1 && sleigh.x < -120)) {
+          if ((sleigh.dir === 1 && sleigh.x > W + 110) || (sleigh.dir === -1 && sleigh.x < -110)) {
             sleigh.active = false;
           }
         }
 
-        // Baby Owl in sky
-        owl.timer += dt;
-        if (owl.huhu > 0) owl.huhu = Math.max(0, owl.huhu - dt);
-        if (owl.timer > 3.2) {
-          owl.timer = 0;
-          var st = ['CRUISE', 'LOOP', 'WINK', 'FLUFF'];
-          owl.state = st[Math.floor(Math.random() * st.length)];
-          owl.loop = 0;
-        }
-        if (owl.state === 'LOOP') owl.loop += dt * 4.5;
-        owl.x += owl.vx * dt;
-        owl.y = H * 0.24 + Math.sin(elapsed * 3.5) * 10 - (owl.state === 'LOOP' ? Math.sin(owl.loop) * 22 : 0);
-        if (owl.x < 34) {
-          owl.x = 34;
-          owl.vx = Math.abs(owl.vx);
-        }
-        if (owl.x > W - 34) {
-          owl.x = W - 34;
-          owl.vx = -Math.abs(owl.vx);
-        }
+        // Casi
+        casi.update(dt, player);
 
-        // Snowman chase
+        // Snowman chase (strictly solo act)
         if (snowman.chasing) {
           snowman.timer += dt;
           var p = snowman.timer / 3.2;
@@ -2394,199 +2710,144 @@
           if (snowman.timer >= 3.2) {
             snowman.chasing = false;
             snowman.x = W * 0.86;
+            setAllSoloCooldowns(5.0);
           }
         } else {
           snowman.x = W * 0.86;
         }
 
-        // Roland Kaiser (slips only ~20%)
+        // Roland Kaiser (strictly alone when active)
         if (!kaiser.active) {
           kaiser.cd -= dt;
-          if (kaiser.cd <= 0) {
+          if (kaiser.cd <= 0 && !isAnySoloActActive()) {
             kaiser.active = true;
             kaiser.timer = 0;
             kaiser.side = Math.random() < 0.5 ? -1 : 1;
             kaiser.song = KAISER_SONGS[Math.floor(Math.random() * KAISER_SONGS.length)];
             kaiser.slip = Math.random() < 0.20;
-            kaiser.cd = 17;
+            kaiser.cd = 16;
+            setAllSoloCooldowns(7.5);
+          } else if (kaiser.cd <= 0) {
+            kaiser.cd = 1.5;
           }
         } else {
           kaiser.timer += dt;
           kaiser.x = kaiser.side === -1 ? Math.min(105, W * 0.28) : Math.max(W - 105, W * 0.72);
-          if (kaiser.timer >= 6.5) kaiser.active = false;
+          if (kaiser.timer >= 6.5) {
+            kaiser.active = false;
+            setAllSoloCooldowns(5.2);
+          }
         }
 
-        // Kaulitz Brothers ("Wetten, dass...")
+        // Kaulitz Brothers ("Wetten, dass..." - strictly solo duo act)
         if (!kaulitz.active) {
           kaulitz.cd -= dt;
-          if (kaulitz.cd <= 0) {
+          if (kaulitz.cd <= 0 && !isAnySoloActActive()) {
             kaulitz.active = true;
             kaulitz.timer = 0;
             kaulitz.side = Math.random() < 0.5 ? -1 : 1;
             kaulitz.quote = KAULITZ_QUOTES[Math.floor(Math.random() * KAULITZ_QUOTES.length)];
-            kaulitz.cd = 18;
+            kaulitz.cd = 17;
+            setAllSoloCooldowns(7.5);
+          } else if (kaulitz.cd <= 0) {
+            kaulitz.cd = 1.5;
           }
         } else {
           kaulitz.timer += dt;
           kaulitz.x = kaulitz.side === -1 ? Math.min(115, W * 0.3) : Math.max(W - 115, W * 0.7);
-          if (kaulitz.timer >= 6.0) kaulitz.active = false;
+          if (kaulitz.timer >= 6.0) {
+            kaulitz.active = false;
+            setAllSoloCooldowns(5.2);
+          }
         }
 
-        // Random Cameo & Casi Gags
+        // Random Cameo & Casi Gags (strictly one at a time with zero overlap)
         if (!cameo.active) {
           cameo.cd -= dt;
-          if (cameo.cd <= 0) {
+          if (cameo.cd <= 0 && !isAnySoloActActive()) {
             gagCycle++;
-            if (gagCycle % 3 === 1 && casi.mode === 'IDLE') {
+            if (gagCycle % 3 === 1) {
               casi.triggerPrank('SNOWBALL', player);
-            } else if (gagCycle % 3 === 2 && casi.mode === 'IDLE' && !snowman.chasing) {
+              setAllSoloCooldowns(6.0);
+            } else if (gagCycle % 3 === 2) {
               casi.triggerPrank('CHASED', player);
               snowman.chasing = true;
               snowman.timer = 0;
               snowman.side = casi.side;
+              setAllSoloCooldowns(6.5);
             } else {
               cameo.active = true;
               cameo.timer = 0;
               cameo.side = Math.random() < 0.5 ? -1 : 1;
               cameo.data = CAMEO_LIST[Math.floor(Math.random() * CAMEO_LIST.length)];
+              setAllSoloCooldowns(7.0);
             }
-            cameo.cd = 6.5;
+            cameo.cd = 7.5;
+          } else if (cameo.cd <= 0) {
+            cameo.cd = 1.5;
           }
         } else {
           cameo.timer += dt;
           cameo.x = cameo.side === -1 ? Math.min(110, W * 0.29) : Math.max(W - 110, W * 0.71);
-          if (cameo.timer >= 5.0) cameo.active = false;
+          if (cameo.timer >= 5.0) {
+            cameo.active = false;
+            setAllSoloCooldowns(5.0);
+          }
         }
 
         // Spawn Falling Items
-        var stg = STAGES[stageIdx];
-        spawnTimer -= dt * (slowMoTimer > 0 ? 0.65 : 1.0);
+        spawnTimer -= dt;
         if (spawnTimer <= 0) {
-          items.push(createItem(stg.mult));
-          spawnTimer = stg.interval * (0.85 + Math.random() * 0.3);
+          spawnRandomItem();
+          spawnTimer = STAGES[stageIdx].interval;
         }
 
-        var catchers = cloneTimer > 0 ? [player, clonePlayer] : [player];
-        var slowFactor = slowMoTimer > 0 ? 0.42 : 1.0;
+        var fallFactor = slowMoTimer > 0 ? 0.42 : 1.0;
 
-        for (var idx = items.length - 1; idx >= 0; idx--) {
-          var it = items[idx];
-          if (it.owlCd > 0) it.owlCd = Math.max(0, it.owlCd - dt);
-          it.phase += dt * 2.5 * slowFactor;
-          it.y += it.vy * slowFactor * dt;
-          it.baseX += it.vx * slowFactor * dt;
-          it.vx *= 0.96;
-          if (it.baseX < 28) {
-            it.baseX = 28;
-            it.vx = Math.abs(it.vx);
-          }
-          if (it.baseX > W - 28) {
-            it.baseX = W - 28;
-            it.vx = -Math.abs(it.vx);
-          }
-          it.x = it.baseX + Math.sin(it.phase) * 12;
+        for (var i = items.length - 1; i >= 0; i--) {
+          var it = items[i];
+          it.x += it.vx * fallFactor * dt;
+          it.y += it.vy * fallFactor * dt;
+          it.rot += it.vRot * fallFactor * dt;
 
-          // Owl collision deflection
-          if (it.owlCd <= 0 && Math.hypot(it.x - owl.x, it.y - owl.y) < 30 + it.r) {
-            it.owlCd = 0.9;
-            it.vx = (it.x >= owl.x ? 1 : -1) * 150;
-            owl.huhu = 1.2;
-            spawnBurst(owl.x, owl.y, ['#fde047', '#ffffff'], 8);
+          if (it.x < 22) { it.x = 22; it.vx = Math.abs(it.vx); }
+          if (it.x > W - 22) { it.x = W - 22; it.vx = -Math.abs(it.vx); }
+
+          // Fluffy Baby Owl deflects falling gifts
+          if (!it.deflected && it.kind === 'gift' && Math.hypot(it.x - owl.x, it.y - owl.y) < 32) {
+            it.deflected = true;
+            it.vx = (it.x < owl.x ? -1 : 1) * (135 + Math.random() * 65);
+            it.vy = Math.max(125, it.vy * 0.85);
+            owl.huhu = 1.1;
+            floatingTexts.push(new FloatingText(owl.x, owl.y - 28, 'Huhu! 🦉✨', '#fef08a'));
           }
 
           // Catch check
-          var caught = null;
-          for (var c = 0; c < catchers.length; c++) {
-            if (Math.hypot(it.x - catchers[c].x, it.y - (catchers[c].y - 46)) < 38 + it.r * 0.7) {
-              caught = catchers[c];
-              break;
-            }
-          }
+          var caught = (Math.abs(it.x - player.x) < 34 && Math.abs(it.y - (gY - 52)) < 42) ||
+            (cloneTimer > 0 && Math.abs(it.x - clonePlayer.x) < 34 && Math.abs(it.y - (gY - 52)) < 42);
 
           if (caught) {
-            combo++;
-            caught.bounce = 1;
-            if (it.id === 'bomb') {
-              score += 50;
-              sound.powerup();
-              spawnBurst(it.x, it.y, ['#4ade80', '#fde047'], 14);
-              floatingTexts.push(new FloatingText(it.x, it.y - 12, 'Entschärft! +50 💣✅', '#4ade80'));
-            } else if (it.id === 'slowmo') {
-              score += 120;
-              slowMoTimer = 5.0;
-              sound.powerup();
-              spawnBurst(it.x, it.y, ['#22d3ee', '#ffffff'], 16);
-              floatingTexts.push(new FloatingText(it.x, it.y - 12, '⏳ 5s Zeitlupe! +120', '#67e8f9'));
-            } else if (it.id === 'speed') {
-              score += 120;
-              speedTimer = 7.0;
-              sound.powerup();
-              spawnBurst(it.x, it.y, ['#fde047', '#38bdf8'], 16);
-              floatingTexts.push(new FloatingText(it.x, it.y - 12, '⚡ 7s Blitz! +120', '#38bdf8'));
-            } else if (it.id === 'clone') {
-              score += 150;
-              cloneTimer = 9.0;
-              clonePlayer.x = Math.max(32, Math.min(W - 32, player.x + (player.x > W * 0.65 ? -66 : 66)));
-              clonePlayer.targetX = clonePlayer.x;
-              sound.powerup();
-              spawnBurst(it.x, it.y, ['#f472b6', '#fde047'], 16);
-              floatingTexts.push(new FloatingText(it.x, it.y - 12, '👯‍♀️ 9s Klon! +150', '#f472b6'));
-            } else if (it.id === 'shield_gift') {
-              score += 100;
-              shieldTimer = 3.0;
-              sound.powerup();
-              spawnBurst(it.x, it.y, ['#fde047', '#ffffff'], 16);
-              floatingTexts.push(new FloatingText(it.x, it.y - 12, '🛡️ 3s Schutz! +100', '#fde047'));
-            } else {
-              var basePts = it.id === 'gift_blue' ? 250 : 100;
-              var mult = Math.min(5, Math.floor(combo / 3) + 1);
-              var pts = basePts * mult;
-              score += pts;
-              sound.catchGift(combo);
-              spawnBurst(it.x, it.y, ['#fde047', '#ef4444', '#4ade80'], 10);
-              floatingTexts.push(new FloatingText(it.x, it.y - 10, '+' + pts, '#fef08a'));
-            }
-            items.splice(idx, 1);
-            updateHUD();
+            items.splice(i, 1);
+            applyCatch(it);
             continue;
           }
 
           // Ground hit check
-          if (it.y > getGroundY() + 10) {
-            if (it.id === 'bomb') {
-              if (shieldTimer <= 0) {
-                score = Math.max(0, score - 150);
-                combo = 0;
-                shakeTimer = 0.45;
-                sound.boom();
-                spawnBurst(it.x, getGroundY(), ['#ef4444', '#f97316', '#fde047'], 24);
-                floatingTexts.push(new FloatingText(it.x, getGroundY() - 24, '💥 KABOOM! -150', '#f87171'));
-                updateHUD();
-              }
-              items.splice(idx, 1);
-              continue;
-            }
-
-            var isGift = it.id === 'gift_red' || it.id === 'gift_green' || it.id === 'gift_blue';
-            if (isGift && shieldTimer <= 0) {
-              missed++;
+          if (it.y + it.r >= gY) {
+            items.splice(i, 1);
+            if (it.kind === 'bomb') {
+              score = Math.max(0, score - 150);
               combo = 0;
-              spawnBurst(it.x, getGroundY(), ['#ef4444', '#ffffff'], 14);
-              updateHUD();
-              if (missed >= 3) {
-                items = [];
-                gameState = 'GAMEOVER_SHOW';
-                gameoverTimer = 5.0;
-                casi.triggerCloseup();
-                return;
-              } else {
-                casi.triggerMiss(missed);
-                floatingTexts.push(new FloatingText(it.x, getGroundY() - 20, 'Verpasst! (' + missed + '/3)', '#fca5a5'));
-                resetFallingWave();
-                break;
-              }
+              shakeTimer = 0.5;
+              sound.boom();
+              spawnBurst(it.x, gY - 8, ['#ef4444', '#f97316', '#fde047'], 24);
+              floatingTexts.push(new FloatingText(it.x, gY - 34, '💥 BUMM! -150', '#fca5a5'));
+              updateHud();
+            } else if (it.kind === 'gift') {
+              handleMissedGift(it);
+            } else {
+              floatingTexts.push(new FloatingText(it.x, gY - 24, 'Verpasst!', '#cbd5e1'));
             }
-            items.splice(idx, 1);
           }
         }
 
@@ -2594,258 +2855,40 @@
           var pt = particles[pIdx];
           pt.x += pt.vx * dt;
           pt.y += pt.vy * dt;
-          pt.vy += 200 * dt;
-          pt.life -= dt * 1.8;
+          pt.vy += 220 * dt;
+          pt.life -= dt;
           if (pt.life <= 0) particles.splice(pIdx, 1);
         }
+
         for (var fIdx = floatingTexts.length - 1; fIdx >= 0; fIdx--) {
           var ft = floatingTexts[fIdx];
-          ft.y -= 40 * dt;
-          ft.life -= dt * 1.1;
+          ft.y -= 36 * dt;
+          ft.life -= dt;
           if (ft.life <= 0) floatingTexts.splice(fIdx, 1);
         }
-        if (shieldTimer > 0 || speedTimer > 0 || cloneTimer > 0 || slowMoTimer > 0) updateHUD();
+
+        updateHud();
       }
 
-      function render() {
-        ctx.save();
-        if (shakeTimer > 0) {
-          ctx.translate((Math.random() - 0.5) * shakeTimer * 18, (Math.random() - 0.5) * shakeTimer * 18);
-        }
+      function drawItem(c, it) {
+        if (!c) return;
+        c.save();
+        c.translate(it.x, it.y);
+        c.rotate(it.rot);
 
-        ctx.drawImage(bgCanvas, 0, 0, W, H);
-
-        if (slowMoTimer > 0 && gameState === 'PLAYING') {
-          ctx.fillStyle = 'rgba(34, 211, 238, 0.16)';
-          ctx.fillRect(0, 0, W, H);
-        }
-
-        // Santa Sleigh
-        if (sleigh.active) {
-          ctx.save();
-          ctx.translate(sleigh.x, sleigh.y + Math.sin(elapsed * 5) * 4);
-          if (sleigh.dir === -1) ctx.scale(-1, 1);
-          ctx.fillStyle = '#92400e';
-          drawRoundRect(ctx, 24, -4, 22, 11, 5);
-          ctx.fill();
-          ctx.fillStyle = '#ef4444';
-          ctx.beginPath();
-          ctx.arc(48, -8, 3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#dc2626';
-          drawRoundRect(ctx, -26, -8, 34, 15, 6);
-          ctx.fill();
-          ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(-28, 10);
-          ctx.lineTo(12, 10);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Jolly Snowman
-        drawJollySnowman(ctx, snowman, elapsed);
-
-        // Cameo Guest
-        if (cameo.active) {
-          drawCameoGuest(ctx, cameo, elapsed);
-        }
-
-        // Roland Kaiser
-        if (kaiser.active) {
-          drawRolandKaiserGuest(ctx, kaiser, elapsed);
-        }
-
-        // Kaulitz Brothers ("Wetten, dass...")
-        if (kaulitz.active) {
-          drawKaulitzBrothers(ctx, kaulitz, elapsed);
-        }
-
-        // Casi Full Body
-        casi.drawBody(ctx, elapsed);
-
-        // Fluffy Baby Owl
-        drawFluffyBabyOwl(ctx, owl, elapsed);
-
-        // Active Power-Up Auras & Players
-        if (shieldTimer > 0 && gameState === 'PLAYING') {
-          ctx.strokeStyle = 'rgba(250, 204, 21, 0.8)';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(player.x, player.y - 44, 54, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        if (cloneTimer > 0 && gameState === 'PLAYING') clonePlayer.draw(ctx, elapsed, true);
-        player.draw(ctx, elapsed, false);
-
-        // Falling Items
-        items.forEach(function (it) {
-          ctx.save();
-          ctx.translate(it.x, it.y);
-          if (it.id === 'gift_red' || it.id === 'gift_green' || it.id === 'gift_blue' || it.id === 'shield_gift') {
-            var col = it.id === 'gift_red' ? '#dc2626' : it.id === 'gift_green' ? '#16a34a' : it.id === 'gift_blue' ? '#2563eb' : '#eab308';
-            var rib = it.id === 'gift_blue' ? '#ffffff' : '#fde047';
-            ctx.fillStyle = col;
-            drawRoundRect(ctx, -14, -14, 28, 28, 5);
-            ctx.fill();
-            ctx.fillStyle = rib;
-            ctx.fillRect(-3, -14, 6, 28);
-            ctx.fillRect(-14, -3, 28, 6);
-          } else {
-            var bgCol = it.id === 'bomb' ? '#1e293b' : it.id === 'slowmo' ? '#0891b2' : it.id === 'speed' ? '#0284c7' : '#db2777';
-            var ico = it.id === 'bomb' ? '💣' : it.id === 'slowmo' ? '⏳' : it.id === 'speed' ? '⚡' : '👯‍♀️';
-            ctx.fillStyle = bgCol;
-            ctx.beginPath();
-            ctx.arc(0, 0, 16, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.font = '700 16px ' + FONT_FAMILY;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(ico, 0, 1);
-          }
-          ctx.restore();
-        });
-
-        // Particles, Floating Texts & Snow
-        particles.forEach(function (pt) {
-          ctx.globalAlpha = Math.max(0, pt.life);
-          ctx.fillStyle = pt.col;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        });
-
-        floatingTexts.forEach(function (ft) {
-          ctx.globalAlpha = Math.max(0, ft.life);
-          ctx.font = '700 14px ' + FONT_FAMILY;
-          ctx.textAlign = 'center';
-          ctx.strokeStyle = '#091326';
-          ctx.lineWidth = 3;
-          ctx.strokeText(ft.text, ft.x, ft.y);
-          ctx.fillStyle = ft.col;
-          ctx.fillText(ft.text, ft.x, ft.y);
-          ctx.globalAlpha = 1;
-        });
-
-        ctx.fillStyle = 'rgba(255,255,255,0.82)';
-        snowflakes.forEach(function (s) {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        ctx.restore();
-
-        // 5-second Game Over Closeup
-        casi.drawCloseup(ctx, elapsed, gameoverTimer);
-      }
-
-      function loop(ts) {
-        if (!lastTs) lastTs = ts;
-        var dt = Math.max(0.001, Math.min(0.05, (ts - lastTs) / 1000));
-        lastTs = ts;
-        try {
-          update(dt);
-          render();
-        } catch (err) {}
-        requestAnimationFrame(loop);
-      }
-
-      // =========================================================================
-      // 13. TOUCH, CLICK & KEYBOARD BINDINGS
-      // =========================================================================
-      var dragging = false;
-      function movePlayerTo(clientX) {
-        if (gameState !== 'PLAYING') return;
-        var rect = canvas.getBoundingClientRect();
-        player.targetX = Math.max(32, Math.min(W - 32, clientX - rect.left));
-      }
-
-      canvas.addEventListener('pointerdown', function (e) {
-        if (gameState === 'GAMEOVER_SHOW' && casi.timer > 1.5) {
-          gameoverTimer = 0;
-          showGameOverScreen();
-          return;
-        }
-        dragging = true;
-        sound.init();
-        movePlayerTo(e.clientX);
-      });
-      canvas.addEventListener('pointermove', function (e) {
-        if (dragging) movePlayerTo(e.clientX);
-      });
-      window.addEventListener('pointerup', function () {
-        dragging = false;
-      });
-
-      canvas.addEventListener('touchstart', function (e) {
-        if (e.touches && e.touches[0]) {
-          if (gameState === 'GAMEOVER_SHOW' && casi.timer > 1.5) {
-            gameoverTimer = 0;
-            showGameOverScreen();
-            return;
-          }
-          dragging = true;
-          sound.init();
-          movePlayerTo(e.touches[0].clientX);
-        }
-      }, { passive: true });
-      canvas.addEventListener('touchmove', function (e) {
-        if (e.touches && e.touches[0]) movePlayerTo(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener('touchend', function () {
-        dragging = false;
-      }, { passive: true });
-
-      window.addEventListener('keydown', function (e) {
-        if (gameState !== 'PLAYING') return;
-        var step = speedTimer > 0 ? 50 : 34;
-        if (e.key === 'ArrowLeft' || e.key === 'a') player.targetX = Math.max(32, player.targetX - step);
-        if (e.key === 'ArrowRight' || e.key === 'd') player.targetX = Math.min(W - 32, player.targetX + step);
-      });
-
-      function bindButton(id, fn) {
-        var btn = document.getElementById(id);
-        if (!btn) return;
-        btn.addEventListener('touchend', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          fn();
-        }, { passive: false });
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          fn();
-        });
-      }
-
-      bindButton('startBtn', startNewGame);
-      bindButton('restartBtn', startNewGame);
-      bindButton('restartPauseBtn', startNewGame);
-      bindButton('resumeBtn', resumeGame);
-      bindButton('saveNameBtn', saveTop10Score);
-      bindButton('soundBtn', toggleGameSound);
-      bindButton('pauseBtn', toggleGamePause);
-
-      window.addEventListener('resize', resizeCanvas);
-
-      function init() {
-        renderStartPortrait();
-        initSnow();
-        resizeCanvas();
-        renderLeaderboard('start-leaderboard', -1);
-        updateHUD();
-        requestAnimationFrame(loop);
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html>
+        if (it.kind === 'bomb') {
+          c.fillStyle = '#1e293b';
+          c.beginPath();
+          c.arc(0, 2, 16, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(8, -11);
+          c.quadraticCurveTo(16, -20, 12, -24);
+          c.stroke();
+          c.fillStyle = '#ef4444';
+          c.beginPath();
+          c.arc(12, -24, 4.5, 0, Math.PI * 2);
+          c.fill();
+        } else if (it.kind ===
