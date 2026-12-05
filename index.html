@@ -152,7 +152,7 @@
     h1.game-title {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 800;
-      font-size: 1.52rem;
+      font-size: 1.5rem;
       line-height: 1.15;
       margin: 2px 0 8px;
       color: #fff;
@@ -168,7 +168,7 @@
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
-    #heroPortraitCanvas { width: 100%; height: 100%; display: block; }
+    #portraitCanvas { width: 100%; height: 100%; display: block; }
     .subtitle {
       font-size: 0.79rem;
       color: #e2e8f0;
@@ -289,6 +289,7 @@
       color: #fff;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .stats-box {
       display: flex;
@@ -336,8 +337,8 @@
           <span id="lives-display">🎁🎁🎁</span>
         </div>
         <div class="hud-controls">
-          <button type="button" class="icon-btn" id="soundBtn" aria-label="Ton">🔊</button>
-          <button type="button" class="icon-btn" id="pauseBtn" aria-label="Pause">⏸️</button>
+          <button type="button" class="icon-btn" id="soundBtn" onclick="if(window.toggleGameSound)window.toggleGameSound();" aria-label="Ton">🔊</button>
+          <button type="button" class="icon-btn" id="pauseBtn" onclick="if(window.toggleGamePause)window.toggleGamePause();" aria-label="Pause">⏸️</button>
         </div>
       </div>
       <div class="stage-banner" id="stage-banner">Stufe 1: Adventsabend vor St. Clemens</div>
@@ -357,23 +358,23 @@
       <div class="card">
         <h1 class="game-title">Eulenbaby und der Geschenke-Regen</h1>
         <div class="portrait-ring">
-          <canvas id="heroPortraitCanvas" width="236" height="236"></canvas>
+          <canvas id="portraitCanvas" width="236" height="236"></canvas>
         </div>
         <p class="subtitle">
           Hilf dem Weihnachtsmädchen Eulenbaby vor der St.-Clemens-Kirche in Kaldenkirchen beim Geschenke-Fangen! Weiche Bomben aus, schnapp dir Power-Ups und pass auf, dass dir kein Geschenk herunterfällt – sonst lacht dich Frechdachs Casi gnadenlos aus!
         </p>
         <div class="powerup-strip">
+          <span class="powerup-chip">⏳ Zeitlupe (5s)</span>
           <span class="powerup-chip">⚡ Blitz (7s)</span>
           <span class="powerup-chip">👯‍♀️ Klon (9s)</span>
-          <span class="powerup-chip">⏳ Zeitlupe (5s)</span>
           <span class="powerup-chip">🛡️ Schutz (3s)</span>
           <span class="powerup-chip">💣 Bombe</span>
         </div>
         <div class="leaderboard-box">
-          <div class="leaderboard-title">🏆 Top 10 Bestenliste</div>
+          <div class="leaderboard-title">Top 10 Bestenliste</div>
           <ol class="leaderboard-list" id="start-leaderboard"></ol>
         </div>
-        <button type="button" class="primary-btn" id="startBtn">🎄 Spiel starten</button>
+        <button type="button" class="primary-btn" id="startBtn" onclick="if(window.startNewGame)window.startNewGame();">🎄 Spiel starten</button>
       </div>
     </div>
 
@@ -382,8 +383,8 @@
       <div class="card">
         <h1 class="game-title">⏸️ Kurze Pause</h1>
         <p class="subtitle">In Kaldenkirchen rieselt leise der Schnee...</p>
-        <button type="button" class="primary-btn" id="resumeBtn">▶️ Weiterspielen</button>
-        <button type="button" class="secondary-btn" id="restartPauseBtn">🔄 Neu starten</button>
+        <button type="button" class="primary-btn" id="resumeBtn" onclick="if(window.resumeGame)window.resumeGame();">▶️ Weiterspielen</button>
+        <button type="button" class="secondary-btn" id="restartPauseBtn" onclick="if(window.startNewGame)window.startNewGame();">🔄 Neu starten</button>
       </div>
     </div>
 
@@ -399,14 +400,14 @@
           <div style="font-size:0.8rem;font-weight:700;color:#fef08a;">🎉 TOP 10 REKORD! Dein Kürzel (max. 4 Buchstaben):</div>
           <div class="name-input-row">
             <input type="text" id="player-name-input" class="arcade-name-input" maxlength="4" placeholder="NAME" autocomplete="off" />
-            <button type="button" class="save-name-btn" id="saveNameBtn">✅ OK</button>
+            <button type="button" class="save-name-btn" id="saveNameBtn" onclick="if(window.saveTop10Score)window.saveTop10Score();">✅ OK</button>
           </div>
         </div>
         <div class="leaderboard-box">
-          <div class="leaderboard-title">🏆 Top 10 Bestenliste</div>
+          <div class="leaderboard-title">Top 10 Bestenliste</div>
           <ol class="leaderboard-list" id="gameover-leaderboard"></ol>
         </div>
-        <button type="button" class="primary-btn" id="restartBtn">🔄 Nochmal spielen</button>
+        <button type="button" class="primary-btn" id="restartBtn" onclick="if(window.startNewGame)window.startNewGame();">🔄 Nochmal spielen</button>
       </div>
     </div>
   </div>
@@ -459,7 +460,7 @@
       // =========================================================================
       function renderStartPortrait() {
         try {
-          var pc = document.getElementById('heroPortraitCanvas');
+          var pc = document.getElementById('portraitCanvas');
           if (!pc) return;
           var c = pc.getContext('2d');
           if (!c) return;
@@ -659,7 +660,7 @@
       // =========================================================================
       // 3. SAFE TOP-10 HIGHSCORE STORAGE
       // =========================================================================
-      var STORAGE_KEY = 'eulenbaby_top10_v2';
+      var STORAGE_KEY = 'eulenbaby_top10_v3';
       var DEFAULT_SCORES = [
         { name: 'KALD', score: 1400 },
         { name: 'NETT', score: 1150 },
@@ -861,11 +862,13 @@
         c.fillStyle = brickGrad;
         c.fillRect(naveLeft, naveTop + 22, naveW, plazaY - (naveTop + 22));
 
+        // Buttresses along nave
         [0.1, 0.25, 0.75, 0.9].forEach(function (bp) {
           c.fillStyle = '#581c18';
           c.fillRect(naveLeft + naveW * bp - 3, naveTop + 24, 6, plazaY - (naveTop + 24));
         });
 
+        // Pointed Gothic windows
         [0.17, 0.33, 0.67, 0.83].forEach(function (p) {
           var wx = naveLeft + naveW * p - 6;
           var wy = naveTop + 36;
@@ -887,6 +890,7 @@
         c.fillStyle = tGrad;
         c.fillRect(tx, towerTop, towerW, plazaY - towerTop);
 
+        // Tower buttresses
         c.fillStyle = '#4c1814';
         c.fillRect(tx - 5, towerTop + 10, 8, plazaY - towerTop - 10);
         c.fillRect(tx + towerW - 3, towerTop + 10, 8, plazaY - towerTop - 10);
@@ -2506,7 +2510,7 @@
           casi = new FrechdachsCasi();
 
           owl = { x: W * 0.25, y: H * 0.21, vx: 74, timer: 0, state: 'CRUISE', loop: 0, huhu: 0 };
-          sleigh = { active: false, timer: 10, x: -100, y: H * 0.14, dir: 1, dropped: false, dropX: W * 0.5 };
+          sleigh = { active: false, timer: 10, x: -100, y: H * 0.13, dir: 1, dropped: false, dropX: W * 0.5 };
           snowman = { x: W * 0.86, chasing: false, timer: 0, side: -1 };
           kaiser = { active: false, timer: 0, cd: 5.5, x: -50, side: 1, song: KAISER_SONGS[0], slip: false };
           kaulitz = { active: false, timer: 0, cd: 9.5, x: -60, side: 1, quote: KAULITZ_QUOTES[0] };
@@ -2874,21 +2878,4 @@
         if (!c) return;
         c.save();
         c.translate(it.x, it.y);
-        c.rotate(it.rot);
-
-        if (it.kind === 'bomb') {
-          c.fillStyle = '#1e293b';
-          c.beginPath();
-          c.arc(0, 2, 16, 0, Math.PI * 2);
-          c.fill();
-          c.strokeStyle = '#fbbf24';
-          c.lineWidth = 2;
-          c.beginPath();
-          c.moveTo(8, -11);
-          c.quadraticCurveTo(16, -20, 12, -24);
-          c.stroke();
-          c.fillStyle = '#ef4444';
-          c.beginPath();
-          c.arc(12, -24, 4.5, 0, Math.PI * 2);
-          c.fill();
-        } else if (it.kind ===
+        c.rota
