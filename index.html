@@ -85,16 +85,6 @@
     transform: scale(0.8);
   }
 
-  .heart.pulse {
-    animation: heartPop 0.45s ease;
-  }
-
-  @keyframes heartPop {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.45); }
-    100% { transform: scale(1); }
-  }
-
   .stat-pill {
     display: flex;
     flex-direction: column;
@@ -469,18 +459,17 @@
     padding: 0 4px;
   }
 
-  /* OVERLAYS (START, ZWISCHENSEQUENZ, GAME OVER, HIGHSCORE, FOTO-UPLOAD) */
+  /* OVERLAYS */
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(5, 14, 32, 0.88);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(5, 14, 32, 0.9);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    z-index: 50;
+    z-index: 60;
+    pointer-events: auto;
   }
 
   .overlay.hidden {
@@ -493,24 +482,24 @@
     background: linear-gradient(180deg, #153466 0%, #0b1e3f 100%);
     border: 2px solid #ffd97d;
     border-radius: 20px;
-    padding: 18px 16px;
+    padding: 16px 14px;
     text-align: center;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
-    max-height: 90dvh;
+    max-height: 92dvh;
     overflow-y: auto;
   }
 
   .modal h1, .modal h2 {
     margin: 0 0 8px 0;
     color: #ffd97d;
-    font-size: 21px;
+    font-size: 20px;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .modal p {
-    margin: 6px 0 12px 0;
-    font-size: 13.5px;
-    line-height: 1.4;
+    margin: 6px 0 10px 0;
+    font-size: 13px;
+    line-height: 1.38;
     color: #eef5ff;
   }
 
@@ -539,6 +528,165 @@
     background: #1b4482;
   }
 
+  /* ZWISCHENSEQUENZ-BÜHNE MIT ALLEN 3 CHARAKTEREN */
+  .cutscene-stage {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: linear-gradient(180deg, #1d4480 0%, #102a54 74%, #e8f4ff 75%, #ffffff 100%);
+    border: 1.5px solid rgba(255, 215, 100, 0.65);
+    border-radius: 16px;
+    padding: 12px 8px 6px 8px;
+    margin: 8px 0 10px 0;
+    overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.15);
+  }
+
+  .cut-actor {
+    position: relative;
+    width: 31%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+  }
+
+  .cut-actor img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2.5px solid #ffd97d;
+    object-fit: cover;
+    background: #173463;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .cut-actor.bad img {
+    border-color: #ff5252;
+  }
+
+  .cut-actor.speaking {
+    transform: translateY(-6px) scale(1.08);
+    z-index: 3;
+  }
+
+  .cut-actor.speaking img {
+    box-shadow: 0 0 18px #ffd700;
+    border-width: 3px;
+  }
+
+  .cut-actor.bad.speaking img {
+    box-shadow: 0 0 18px #ff4d4d;
+  }
+
+  .cut-actor.muted {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+
+  .cut-actor.sulking img {
+    filter: grayscale(0.35) brightness(0.88);
+    transform: rotate(-7deg) scale(0.92);
+  }
+
+  .cut-actor.celebrating {
+    animation: actorCheer 0.75s ease infinite alternate;
+  }
+
+  @keyframes actorCheer {
+    from { transform: translateY(-2px) rotate(-2deg); }
+    to { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  .cut-mood-bubble {
+    position: absolute;
+    top: -6px;
+    right: 4px;
+    background: #ffffff;
+    color: #0d2244;
+    border: 1.5px solid #ffd97d;
+    border-radius: 999px;
+    font-size: 13px;
+    padding: 1px 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    z-index: 4;
+  }
+
+  .cut-actor-name {
+    margin-top: -7px;
+    background: #0d2244;
+    border: 1px solid #ffd97d;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .cut-actor.bad .cut-actor-name {
+    border-color: #ff5252;
+    color: #ff9f9f;
+  }
+
+  .dialogue-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 8px 0;
+  }
+
+  .dialogue-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(255, 215, 100, 0.35);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  .dialogue-row.dachs-row {
+    flex-direction: row-reverse;
+    text-align: right;
+    border-color: rgba(255, 82, 82, 0.45);
+    background: rgba(65, 10, 18, 0.42);
+  }
+
+  .dialogue-row img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #ffd97d;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .dialogue-row.dachs-row img {
+    border-color: #ff5252;
+  }
+
+  .dialogue-content {
+    font-size: 12.2px;
+    line-height: 1.35;
+    color: #f4f8ff;
+  }
+
+  .dialogue-name {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    color: #ffd97d;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+
+  .dialogue-row.dachs-row .dialogue-name {
+    color: #ff8a8a;
+  }
+
   .primary-btn {
     width: 100%;
     background: linear-gradient(180deg, #ff4b4b 0%, #c01c1c 100%);
@@ -551,6 +699,7 @@
     cursor: pointer;
     box-shadow: 0 5px 15px rgba(192, 28, 28, 0.5);
     margin-top: 6px;
+    touch-action: manipulation;
   }
 
   .primary-btn:active {
@@ -568,29 +717,9 @@
     border-radius: 12px;
     cursor: pointer;
     margin-top: 8px;
+    touch-action: manipulation;
   }
 
-  .quote-box {
-    background: rgba(0, 0, 0, 0.35);
-    border-left: 4px solid #ffd97d;
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 10px 0;
-    text-align: left;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .quote-speaker {
-    font-weight: 900;
-    color: #ffd97d;
-    display: block;
-    margin-bottom: 4px;
-    font-size: 12px;
-    text-transform: uppercase;
-  }
-
-  /* HIGHSCORE TABELLE & 4-BUCHSTABEN-EINGABE */
   .hs-input-row {
     display: flex;
     gap: 8px;
@@ -697,8 +826,8 @@
       <span class="stat-label">Punkte</span>
       <span class="stat-val" id="ui-score">0</span>
     </div>
-    <button class="icon-btn" id="btn-top-hs" title="Top 10 Highscores">🏆</button>
-    <button class="icon-btn" id="btn-top-photo" title="Eigene Fotos wählen">📷</button>
+    <button type="button" class="icon-btn" id="btn-top-hs" title="Top 10 Highscores">🏆</button>
+    <button type="button" class="icon-btn" id="btn-top-photo" title="Eigene Fotos wählen">📷</button>
   </div>
 
   <!-- TIMER (10 SEKUNDEN) & ACTION-LEISTE -->
@@ -753,22 +882,22 @@
 
   <!-- 4 KULT-SONDER-ITEMS -->
   <div class="powerups-bar">
-    <button class="power-btn" id="pwr-marple">
+    <button type="button" class="power-btn" id="pwr-marple">
       <span class="power-count" id="cnt-marple">2</span>
       <span class="power-icon">🔍</span>
       <span class="power-name">Miss Marple<br>Lupe</span>
     </button>
-    <button class="power-btn" id="pwr-potter">
+    <button type="button" class="power-btn" id="pwr-potter">
       <span class="power-count" id="cnt-potter">2</span>
       <span class="power-icon">🪄</span>
       <span class="power-name">Harry Potter<br>Zauberstab</span>
     </button>
-    <button class="power-btn" id="pwr-charlie">
+    <button type="button" class="power-btn" id="pwr-charlie">
       <span class="power-count" id="cnt-charlie">1</span>
       <span class="power-icon">💋</span>
       <span class="power-name">3 Engel<br>Bombe</span>
     </button>
-    <button class="power-btn" id="pwr-magnum">
+    <button type="button" class="power-btn" id="pwr-magnum">
       <span class="power-count" id="cnt-magnum">1</span>
       <span class="power-icon">🏎️</span>
       <span class="power-name">Magnum<br>Ferrari-Zeit</span>
@@ -798,46 +927,106 @@
         ❤️ 3 Leben • ⏱️ 10 Sek. Zuglimit (sonst -50 Pkt &amp; -1 Leben!)<br>
         🎁 Bonus-Geschenke, 4er-Blitzer &amp; 5er-Weihnachtssterne!
       </p>
-      <button class="primary-btn" id="btn-start-game">🎄 SPIEL STARTEN 🎄</button>
-      <button class="secondary-btn" id="btn-open-hs">🏆 Top 10 Highscores</button>
-      <button class="secondary-btn" id="btn-open-photos">📷 Eigene Fotos für Gabi, Jana &amp; Dachs</button>
+      <button type="button" class="primary-btn" id="btn-start-game" onclick="if(window._startChaosGame)window._startChaosGame()">🎄 SPIEL STARTEN 🎄</button>
+      <button type="button" class="secondary-btn" id="btn-open-hs">🏆 Top 10 Highscores</button>
+      <button type="button" class="secondary-btn" id="btn-open-photos">📷 Eigene Fotos für Gabi, Jana &amp; Dachs</button>
     </div>
   </div>
 
-  <!-- ZWISCHENSEQUENZ NACH JEDEM LEVEL -->
+  <!-- ZWISCHENSEQUENZ NACH JEDEM LEVEL MIT GABI, JANA & FRECHDACHS BILDERN -->
   <div class="overlay hidden" id="overlay-cutscene">
     <div class="modal">
       <h2 id="cut-title">✨ Level geschafft! ✨</h2>
-      <div class="quote-box" id="cut-quote-box">
-        <span class="quote-speaker" id="cut-speaker">Miss Marple flüstert:</span>
-        <span id="cut-text">...</span>
+
+      <!-- ANIMIERTE CHARAKTER-BÜHNE IN DER ZWISCHENSEQUENZ -->
+      <div class="cutscene-stage">
+        <div class="cut-actor" id="cut-actor-gabi">
+          <span class="cut-mood-bubble" id="cut-mood-gabi">🥳</span>
+          <img id="img-cut-gabi" alt="Gabi">
+          <span class="cut-actor-name">Gabi</span>
+        </div>
+        <div class="cut-actor" id="cut-actor-jana">
+          <span class="cut-mood-bubble" id="cut-mood-jana">✨</span>
+          <img id="img-cut-jana" alt="Jana">
+          <span class="cut-actor-name">Jana</span>
+        </div>
+        <div class="cut-actor bad" id="cut-actor-dachs">
+          <span class="cut-mood-bubble" id="cut-mood-dachs">😤</span>
+          <img id="img-cut-dachs" alt="Frechdachs">
+          <span class="cut-actor-name">Frechdachs</span>
+        </div>
       </div>
-      <p id="cut-bonus-info" style="color:#7bed9f; font-weight:800; font-size:13px;"></p>
-      <button class="primary-btn" id="btn-next-level">➡️ Nächstes Level starten</button>
+
+      <!-- SPRECHBLASEN MIT PORTRÄTS VON GABI, JANA & DEM FRECHDACHS -->
+      <div class="dialogue-stack">
+        <div class="dialogue-row" id="cut-row-1">
+          <img id="cut-dlg-img-1" alt="Sprecher 1">
+          <div class="dialogue-content">
+            <span class="dialogue-name" id="cut-speaker-1">Gabi:</span>
+            <span id="cut-text-1">...</span>
+          </div>
+        </div>
+        <div class="dialogue-row dachs-row" id="cut-row-2">
+          <img id="cut-dlg-img-2" alt="Sprecher 2">
+          <div class="dialogue-content">
+            <span class="dialogue-name" id="cut-speaker-2">Frechdachs:</span>
+            <span id="cut-text-2">...</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="cut-bonus-info" style="color:#7bed9f; font-weight:800; font-size:12.5px;"></p>
+      <button type="button" class="primary-btn" id="btn-next-level">➡️ Nächstes Level starten</button>
     </div>
   </div>
 
-  <!-- GAME OVER & HIGHSCORE -->
+  <!-- GAME OVER & HIGHSCORE MIT CHARAKTER-BÜHNE -->
   <div class="overlay hidden" id="overlay-gameover">
     <div class="modal">
       <h2 id="go-title">💀 Game Over! 💀</h2>
-      <p id="go-reason">Alle 3 Leben sind futsch! Der Frechdachs lacht sich schlapp.</p>
-      <div class="quote-box">
-        <span class="quote-speaker" id="go-speaker">Der Frechdachs spottet:</span>
-        <span id="go-quote">Selbst auf unserer kleinen Farm gab es mehr Weihnachtsgeist!</span>
+
+      <div class="cutscene-stage" id="go-cast-stage">
+        <div class="cut-actor sulking">
+          <span class="cut-mood-bubble">😢</span>
+          <img id="img-go-gabi" alt="Gabi">
+          <span class="cut-actor-name">Gabi</span>
+        </div>
+        <div class="cut-actor sulking">
+          <span class="cut-mood-bubble">😱</span>
+          <img id="img-go-jana" alt="Jana">
+          <span class="cut-actor-name">Jana</span>
+        </div>
+        <div class="cut-actor bad celebrating">
+          <span class="cut-mood-bubble">😂</span>
+          <img id="img-go-dachs" alt="Frechdachs">
+          <span class="cut-actor-name">Frechdachs</span>
+        </div>
       </div>
+
+      <p id="go-reason">Alle 3 Leben sind futsch! Der Frechdachs lacht sich schlapp.</p>
+
+      <div class="dialogue-stack" id="go-dialogue-box">
+        <div class="dialogue-row dachs-row">
+          <img id="img-go-dlg-dachs" alt="Frechdachs">
+          <div class="dialogue-content">
+            <span class="dialogue-name" id="go-speaker">Der Frechdachs spottet:</span>
+            <span id="go-quote">Selbst auf unserer kleinen Farm gab es mehr Weihnachtsgeist!</span>
+          </div>
+        </div>
+      </div>
+
       <p style="font-size:16px; font-weight:900; color:#ffd97d;">Endstand: <span id="go-score">0</span> Punkte</p>
 
       <div id="hs-entry-area">
         <p style="font-size:12px; margin-bottom:4px;">🏆 Top 10 erreicht! Dein Kürzel (max. 4 Buchstaben):</p>
         <div class="hs-input-row">
           <input type="text" id="hs-name" maxlength="4" placeholder="GABI" autocomplete="off">
-          <button class="primary-btn" id="btn-save-hs" style="width:auto; margin:0; padding:8px 14px;">OK</button>
+          <button type="button" class="primary-btn" id="btn-save-hs" style="width:auto; margin:0; padding:8px 14px;">OK</button>
         </div>
       </div>
 
       <ol class="hs-list" id="hs-list"></ol>
-      <button class="primary-btn" id="btn-restart">🔄 Nochmal spielen</button>
+      <button type="button" class="primary-btn" id="btn-restart">🔄 Nochmal spielen</button>
     </div>
   </div>
 
@@ -858,7 +1047,7 @@
         <span>🧢 Frechdachs (Rechts)</span>
         <input type="file" accept="image/*" id="up-dachs" style="max-width:170px; font-size:11px;">
       </div>
-      <button class="primary-btn" id="btn-close-photos">✅ Fertig &amp; Zurück</button>
+      <button type="button" class="primary-btn" id="btn-close-photos">✅ Fertig &amp; Zurück</button>
     </div>
   </div>
 </div>
@@ -867,8 +1056,19 @@
 (function() {
   "use strict";
 
+  function fillRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    ctx.fill();
+  }
+
   /* ---------------------------------------------------------
-     1. EINGEBETTETE GRAFIKEN (KEINE EXTERNEN DATEIEN NÖTIG!)
+     1. EINGEBETTETE GRAFIKEN (100% BROWSER-KOMPATIBEL)
      --------------------------------------------------------- */
   var SPRITES = {};
 
@@ -883,33 +1083,27 @@
     g.fillStyle = bg;
     g.fillRect(0, 0, 160, 160);
 
-    // Brauner Flauschpullover
     g.fillStyle = "#5c3317";
     g.beginPath();
     g.ellipse(80, 152, 54, 38, 0, Math.PI, 0);
     g.fill();
 
-    // Hals
     g.fillStyle = "#fbd2b4";
     g.fillRect(69, 98, 22, 24);
 
-    // Hoher blonder Dutt
     g.fillStyle = "#e6b84c";
     g.beginPath(); g.arc(80, 26, 23, 0, Math.PI * 2); g.fill();
     g.strokeStyle = "#c9962c"; g.lineWidth = 2.5;
     g.beginPath(); g.arc(80, 26, 15, 0.2, 2.9); g.stroke();
 
-    // Blondes Haupthaar
     g.fillStyle = "#f3ca63";
     g.beginPath(); g.arc(80, 68, 36, Math.PI, 0); g.fill();
 
-    // Gesicht
     g.fillStyle = "#ffe0c8";
     g.beginPath();
     g.ellipse(80, 74, 31, 35, 0, 0, Math.PI * 2);
     g.fill();
 
-    // Pony-Strähnen
     g.fillStyle = "#e6b84c";
     g.beginPath();
     g.moveTo(48, 68); g.quadraticCurveTo(62, 42, 82, 46);
@@ -918,7 +1112,6 @@
     g.quadraticCurveTo(64, 52, 48, 68);
     g.fill();
 
-    // Große blaue Augen
     g.fillStyle = "#ffffff";
     g.beginPath(); g.ellipse(67, 72, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.ellipse(93, 72, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
@@ -927,15 +1120,14 @@
     g.beginPath(); g.arc(67, 72, 4.3, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(93, 72, 4.3, 0, Math.PI * 2); g.fill();
 
-    g.fillStyle = "#111";
+    g.fillStyle = "#111111";
     g.beginPath(); g.arc(67, 72, 2.2, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(93, 72, 2.2, 0, Math.PI * 2); g.fill();
 
-    g.fillStyle = "#fff";
+    g.fillStyle = "#ffffff";
     g.beginPath(); g.arc(68.5, 70.5, 1.4, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(94.5, 70.5, 1.4, 0, Math.PI * 2); g.fill();
 
-    // Wangen & Lächeln
     g.fillStyle = "rgba(255, 118, 117, 0.35)";
     g.beginPath(); g.arc(60, 82, 6, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(100, 82, 6, 0, Math.PI * 2); g.fill();
@@ -957,13 +1149,9 @@
     g.fillStyle = bg;
     g.fillRect(0, 0, 160, 160);
 
-    // Kupferrote lange Haare hinten
     g.fillStyle = "#d35400";
-    g.beginPath();
-    g.roundRect(40, 34, 80, 118, 36);
-    g.fill();
+    fillRoundedRect(g, 40, 34, 80, 118, 34);
 
-    // Rot-schwarz kariertes Flanellhemd
     g.fillStyle = "#c0392b";
     g.beginPath();
     g.ellipse(80, 152, 52, 36, 0, Math.PI, 0);
@@ -973,17 +1161,14 @@
     g.fillRect(46, 132, 14, 28);
     g.fillRect(100, 132, 14, 28);
 
-    // Hals
     g.fillStyle = "#fbd2b4";
     g.fillRect(70, 98, 20, 22);
 
-    // Gesicht
     g.fillStyle = "#ffe2cc";
     g.beginPath();
     g.ellipse(80, 74, 30, 34, 0, 0, Math.PI * 2);
     g.fill();
 
-    // Kupferrotes Haar & Stirnzopf
     g.fillStyle = "#e67e22";
     g.beginPath();
     g.moveTo(46, 72); g.quadraticCurveTo(56, 36, 80, 38);
@@ -992,7 +1177,6 @@
     g.quadraticCurveTo(62, 52, 46, 72);
     g.fill();
 
-    // Geflochtener Zopf über Stirn
     g.fillStyle = "#f39c12";
     for (var i = 0; i < 6; i++) {
       g.beginPath();
@@ -1000,7 +1184,6 @@
       g.fill();
     }
 
-    // Große blaue Augen
     g.fillStyle = "#ffffff";
     g.beginPath(); g.ellipse(67, 73, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.ellipse(93, 73, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
@@ -1009,15 +1192,14 @@
     g.beginPath(); g.arc(67, 73, 4.3, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(93, 73, 4.3, 0, Math.PI * 2); g.fill();
 
-    g.fillStyle = "#111";
+    g.fillStyle = "#111111";
     g.beginPath(); g.arc(67, 73, 2.2, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(93, 73, 2.2, 0, Math.PI * 2); g.fill();
 
-    g.fillStyle = "#fff";
+    g.fillStyle = "#ffffff";
     g.beginPath(); g.arc(68.5, 71.5, 1.4, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(94.5, 71.5, 1.4, 0, Math.PI * 2); g.fill();
 
-    // Lächeln
     g.strokeStyle = "#d63031"; g.lineWidth = 2.6; g.lineCap = "round";
     g.beginPath(); g.arc(80, 86, 10, 0.2, Math.PI - 0.2); g.stroke();
 
@@ -1035,42 +1217,33 @@
     g.fillStyle = bg;
     g.fillRect(0, 0, 160, 160);
 
-    // Kleiner schwarzer Hoodie-Körper & nackte Füßchen
     g.fillStyle = "#1e272e";
-    g.beginPath();
-    g.roundRect(54, 106, 52, 42, 14);
-    g.fill();
+    fillRoundedRect(g, 54, 106, 52, 42, 14);
     g.strokeStyle = "#636e72"; g.lineWidth = 2;
     g.beginPath(); g.moveTo(80, 108); g.lineTo(80, 146); g.stroke();
 
-    // Nackte Füßchen unten
     g.fillStyle = "#f5cba7";
     g.beginPath(); g.ellipse(67, 152, 9, 5, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.ellipse(93, 152, 9, 5, 0, 0, Math.PI * 2); g.fill();
 
-    // Großer Chibi-Kopf
     g.fillStyle = "#f7d1b5";
     g.beginPath();
     g.ellipse(80, 68, 36, 38, 0, 0, Math.PI * 2);
     g.fill();
 
-    // Grauer Vollbart & Schnauzer
     g.fillStyle = "#b2bec3";
     g.beginPath();
     g.arc(80, 75, 34, 0.12 * Math.PI, 0.88 * Math.PI);
     g.fill();
 
-    // Schwarze Basecap
     g.fillStyle = "#111418";
     g.beginPath();
     g.arc(80, 50, 36, Math.PI, 0);
     g.fill();
-    // Cap-Schirm schräg frech nach rechts oben
     g.beginPath();
     g.ellipse(96, 46, 32, 10, -0.22, 0, Math.PI * 2);
     g.fill();
 
-    // Freche Augen
     g.fillStyle = "#ffffff";
     g.beginPath(); g.ellipse(67, 63, 6.5, 5, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.ellipse(93, 63, 6.5, 5, 0, 0, Math.PI * 2); g.fill();
@@ -1079,7 +1252,6 @@
     g.beginPath(); g.arc(68, 63, 3.2, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(94, 63, 3.2, 0, Math.PI * 2); g.fill();
 
-    // Breites freches Lachen
     g.fillStyle = "#6b141a";
     g.beginPath();
     g.arc(80, 77, 15, 0.05 * Math.PI, 0.95 * Math.PI);
@@ -1100,7 +1272,7 @@
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
 
-    g.font = "74px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif";
+    g.font = "72px sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText(emoji, 64, 68);
@@ -1108,22 +1280,39 @@
   }
 
   function initSprites() {
-    SPRITES.gabi = drawGabiSprite();
-    SPRITES.jana = drawJanaSprite();
-    SPRITES.dachs = drawDachsSprite();
-    SPRITES.tree = drawEmojiSprite("🎄", "#1e8449", "#145a32");
-    SPRITES.cane = drawEmojiSprite("🍬", "#c0392b", "#78281f");
-    SPRITES.bell = drawEmojiSprite("🔔", "#d4ac0d", "#7d6608");
-    SPRITES.gift = drawEmojiSprite("🎁", "#8e44ad", "#4a235a");
+    try {
+      SPRITES.gabi = drawGabiSprite();
+      SPRITES.jana = drawJanaSprite();
+      SPRITES.dachs = drawDachsSprite();
+      SPRITES.tree = drawEmojiSprite("🎄", "#1e8449", "#145a32");
+      SPRITES.cane = drawEmojiSprite("🍬", "#c0392b", "#78281f");
+      SPRITES.bell = drawEmojiSprite("🔔", "#d4ac0d", "#7d6608");
+      SPRITES.gift = drawEmojiSprite("🎁", "#8e44ad", "#4a235a");
+    } catch (err) {
+      console.error("Sprite-Fallback aktiv:", err);
+    }
   }
 
   function applyCharacterImages() {
-    document.getElementById("img-stage-gabi").src = SPRITES.gabi;
-    document.getElementById("img-stage-jana").src = SPRITES.jana;
-    document.getElementById("img-stage-dachs").src = SPRITES.dachs;
-    document.getElementById("prev-gabi").src = SPRITES.gabi;
-    document.getElementById("prev-jana").src = SPRITES.jana;
-    document.getElementById("prev-dachs").src = SPRITES.dachs;
+    if (SPRITES.gabi) {
+      document.getElementById("img-stage-gabi").src = SPRITES.gabi;
+      document.getElementById("prev-gabi").src = SPRITES.gabi;
+      document.getElementById("img-cut-gabi").src = SPRITES.gabi;
+      document.getElementById("img-go-gabi").src = SPRITES.gabi;
+    }
+    if (SPRITES.jana) {
+      document.getElementById("img-stage-jana").src = SPRITES.jana;
+      document.getElementById("prev-jana").src = SPRITES.jana;
+      document.getElementById("img-cut-jana").src = SPRITES.jana;
+      document.getElementById("img-go-jana").src = SPRITES.jana;
+    }
+    if (SPRITES.dachs) {
+      document.getElementById("img-stage-dachs").src = SPRITES.dachs;
+      document.getElementById("prev-dachs").src = SPRITES.dachs;
+      document.getElementById("img-cut-dachs").src = SPRITES.dachs;
+      document.getElementById("img-go-dachs").src = SPRITES.dachs;
+      document.getElementById("img-go-dlg-dachs").src = SPRITES.dachs;
+    }
   }
 
   /* ---------------------------------------------------------
@@ -1184,29 +1373,78 @@
 
   var CUTSCENES = [
     {
-      speaker: "Miss Marple (St. Mary Mead):",
-      text: "„Mein lieber Scholli! Wie du den Frechdachs ausgetrickst hast, hätte selbst Inspektor Craddock nicht besser ermitteln können – obwohl deine Züge verdächtig langsam waren!“"
+      speaker1Char: "gabi",
+      speaker1Label: "Gabi (mit Miss-Marple-Lupe):",
+      text1: "„Mein lieber Scholli! Wie wir den Frechdachs überführt haben, hätte selbst Miss Marple in St. Mary Mead nicht besser ermitteln können!“",
+      speaker2Char: "dachs",
+      speaker2Label: "Der Frechdachs grummelt:",
+      text2: "„Pah! Nur weil ihr so verdächtig langsam gezogen habt, habt ihr überhaupt gewonnen! Im nächsten Level klau ich euch den Glühwein!“",
+      moodGabi: "🔍",
+      moodJana: "😄",
+      moodDachs: "😡"
     },
     {
-      speaker: "Harry Potter (Hogwarts):",
-      text: "„10 Punkte für Gabi, 10 Punkte für Jana – und der Frechdachs wird nach Askaban geschickt! Du hast mehr Glück als Verstand beim Zaubern!“"
+      speaker1Char: "jana",
+      speaker1Label: "Jana (schwingt den Zauberstab):",
+      text1: "„10 Punkte für Gabi, 10 Punkte für Jana – Harry Potter wäre stolz auf uns! Und der Frechdachs kriegt einen Weihnachtspullover von Mrs. Weasley!“",
+      speaker2Char: "dachs",
+      speaker2Label: "Der Frechdachs zischt:",
+      text2: "„Hokuspokus nichts da! Eure Zauberei war mehr Glück als Verstand – wartet ab, bis ich wieder auf dem Spielfeld auftauche!“",
+      moodGabi: "✨",
+      moodJana: "🪄",
+      moodDachs: "😖"
     },
     {
-      speaker: "Der kleine Lord & Earl von Dorincourt:",
-      text: "„Der alte Earl wollte erst gar keine Geschenke verteilen, aber bei deinem Punktestand hat er sogar sein griesgrämiges Herz erweicht!“"
+      speaker1Char: "gabi",
+      speaker1Label: "Gabi (Schloss Dorincourt):",
+      text1: "„Wie beim kleinen Lord! Selbst der alte griesgrämige Earl von Dorincourt hätte bei diesem Punktestand freiwillig Plätzchen verteilt!“",
+      speaker2Char: "jana",
+      speaker2Label: "Jana kichert:",
+      text2: "„Und schau dir den Frechdachs an – der schmollt jetzt wie ein begossener Pudel im Schnee!“",
+      moodGabi: "👑",
+      moodJana: "🤭",
+      moodDachs: "🥶"
     },
     {
-      speaker: "Drei Engel für Charlie:",
-      text: "„Hallo Engel! Charlie lässt ausrichten: Gabi und Jana waren top – nur der Frechdachs sieht aus wie ein Bösewicht aus Staffel 2!“"
+      speaker1Char: "jana",
+      speaker1Label: "Jana (Drei Engel für Charlie):",
+      text1: "„Guten Morgen, Charlie! Gabi und ich haben den Fall gelöst – da braucht es nicht einmal einen dritten Engel!“",
+      speaker2Char: "dachs",
+      speaker2Label: "Der Frechdachs meckert:",
+      text2: "„Von wegen Engel! Ihr seid ja gemeiner als Bosley an einem Montagmorgen!“",
+      moodGabi: "💋",
+      moodJana: "😎",
+      moodDachs: "😤"
     },
     {
-      speaker: "Thomas Magnum & Higgins:",
-      text: "„Higgins hat schon die Dobermänner auf den Frechdachs gehetzt! Schnapp dir den roten Ferrari und ab ins nächste Weihnachts-Level!“"
+      speaker1Char: "gabi",
+      speaker1Label: "Gabi (Hawaii-Weihnacht):",
+      text1: "„Thomas Magnum hat gerade angerufen: Higgins hat schon die Dobermänner auf den Frechdachs gehetzt! Wir düsen im roten Ferrari ins nächste Level!“",
+      speaker2Char: "dachs",
+      speaker2Label: "Der Frechdachs schnaubt:",
+      text2: "„Pff! Ohne Ferrari-Zeit-Bonus wärt ihr doch längst in die 10-Sekunden-Falle getappt!“",
+      moodGabi: "🏎️",
+      moodJana: "🥳",
+      moodDachs: "🙄"
     },
     {
-      speaker: "Unsere kleine Farm (Walnut Grove):",
-      text: "„Pa Ingalls spielt schon auf der Fiedel! Nur der Frechdachs sitzt schmollend in der Scheune, weil ihm der Glühwein ausgegangen ist!“"
+      speaker1Char: "jana",
+      speaker1Label: "Jana (Walnut Grove):",
+      text1: "„Auf unserer kleinen Farm spielt Pa Ingalls schon auf der Fiedel! Sogar Nellie Oleson applaudierte vor Neid!“",
+      speaker2Char: "gabi",
+      speaker2Label: "Gabi lacht:",
+      text2: "„Und der Frechdachs darf zur Strafe den Stall ausmisten, während wir Zimtsterne futtern!“",
+      moodGabi: "🍪",
+      moodJana: "🎻",
+      moodDachs: "😭"
     }
+  ];
+
+  var GAMEOVER_QUOTES = [
+    "„Hähähä! Selbst auf unserer kleinen Farm gab es mehr Weihnachtsgeist als bei euren Zügen!“",
+    "„Miss Marple hat den Fall gelöst: Ihr habt einfach zu lange getrödelt! Hähä!“",
+    "„Zehn Minuspunkte für Gryffindor! Gegen meinen Frechdachs-Charme kommt ihr nicht an!“",
+    "„Higgins wäre entsetzt! Nicht einmal Magnums Ferrari konnte euch noch retten!“"
   ];
 
   /* ---------------------------------------------------------
@@ -1271,7 +1509,6 @@
   function loopFx() {
     fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 
-    // Schnee
     fxCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
     for (var i = 0; i < snowflakes.length; i++) {
       var s = snowflakes[i];
@@ -1285,7 +1522,6 @@
       fxCtx.fill();
     }
 
-    // Action-Partikel
     for (var j = bursts.length - 1; j >= 0; j--) {
       var b = bursts[j];
       b.x += b.vx;
@@ -1310,8 +1546,7 @@
      --------------------------------------------------------- */
   var ROWS = 7;
   var COLS = 7;
-  var TYPES = ["gabi", "jana", "tree", "cane", "bell", "dachs"];
-  var board = []; // { type: string, special: null | 'line' | 'bomb' | 'gift' }
+  var board = [];
   var state = {
     running: false,
     busy: false,
@@ -1380,7 +1615,6 @@
   }
 
   function randomTile(allowGift) {
-    // Maximal 4 Frechdächse gleichzeitig und nur ca. 9% Chance
     var dachsCount = countDachsOnBoard();
     var pool = ["gabi", "gabi", "jana", "jana", "tree", "tree", "cane", "cane", "bell", "bell"];
     if (dachsCount < 4) pool.push("dachs");
@@ -1434,10 +1668,14 @@
           div.classList.add("selected");
         }
 
-        var img = document.createElement("img");
-        img.src = SPRITES[cell.type] || SPRITES.tree;
-        img.alt = cell.type;
-        div.appendChild(img);
+        if (SPRITES[cell.type]) {
+          var img = document.createElement("img");
+          img.src = SPRITES[cell.type];
+          img.alt = cell.type;
+          div.appendChild(img);
+        } else {
+          div.textContent = cell.type;
+        }
 
         if (cell.special) {
           var badge = document.createElement("span");
@@ -1458,7 +1696,6 @@
     var matched = {};
     var groups = [];
 
-    // Horizontal
     for (var r = 0; r < ROWS; r++) {
       var c = 0;
       while (c < COLS) {
@@ -1477,7 +1714,6 @@
       }
     }
 
-    // Vertikal
     for (var col = 0; col < COLS; col++) {
       var row = 0;
       while (row < ROWS) {
@@ -1525,7 +1761,6 @@
   function ensurePlayableBoard(silent) {
     if (hasValidMove()) return;
 
-    // Wirklich keine Züge mehr möglich -> Schneesturm mischt neu!
     var attempts = 0;
     do {
       var flat = [];
@@ -1608,7 +1843,6 @@
       grp.cells.forEach(function(pt) {
         toClear[pt.r + "," + pt.c] = true;
       });
-      // 4er- oder 5er-Kombo erzeugt Spezialstein
       if (grp.type !== "dachs" && grp.cells.length >= 4) {
         var anchor = grp.cells[Math.floor(grp.cells.length / 2)];
         spawns.push({
@@ -1620,7 +1854,6 @@
       }
     });
 
-    // Specials mitauslösen
     Object.keys(toClear).forEach(function(key) {
       var parts = key.split(",");
       activateSpecialAt(parseInt(parts[0], 10), parseInt(parts[1], 10), toClear);
@@ -1653,7 +1886,6 @@
       board[r][c] = null;
     });
 
-    // Neue Spezialsteine platzieren
     spawns.forEach(function(sp) {
       board[sp.r][sp.c] = { type: sp.type, special: sp.special };
     });
@@ -1680,7 +1912,6 @@
       }
     }
 
-    // Volles Action-Meter verwandelt ein Feld in einen Weihnachtsstern
     if (state.action >= 100) {
       state.action = 0;
       var rr = Math.floor(Math.random() * ROWS);
@@ -1693,7 +1924,6 @@
       }
     }
 
-    // Nachrutschen lassen
     for (var c = 0; c < COLS; c++) {
       var writeRow = ROWS - 1;
       for (var r = ROWS - 1; r >= 0; r--) {
@@ -1732,7 +1962,6 @@
     var check = findAllMatches();
 
     if (check.groups.length === 0 && !hasSpecialSwap) {
-      // Ungültiger Zug -> zurücktauschen
       board[r2][c2] = board[r1][c1];
       board[r1][c1] = tmp;
       renderBoard();
@@ -1741,7 +1970,6 @@
       return;
     }
 
-    // Gültiger Zug! Timer auf 10s zurücksetzen & Zug abziehen
     state.timer = 10.0;
     state.moves = Math.max(0, state.moves - 1);
     updateHUD();
@@ -1784,7 +2012,6 @@
     state.busy = true;
 
     if (p === "potter") {
-      // Harry Potters Zauberstab: ganze Reihe abräumen
       for (var cc = 0; cc < COLS; cc++) {
         board[r][cc] = randomTile(false);
         state.score += 110;
@@ -1793,7 +2020,6 @@
       sfxBonus();
       setBanner("🪄 Harry Potter: „Expelliarmus!“ Ganze Reihe verzaubert (+770 Pkt)!");
     } else if (p === "charlie") {
-      // Drei Engel für Charlie: 3x3 Explosion
       for (var dr = -1; dr <= 1; dr++) {
         for (var dc = -1; dc <= 1; dc++) {
           var nr = r + dr, nc = c + dc;
@@ -1837,7 +2063,6 @@
     }
   }
 
-  // Wisch- und Tipp-Events für Smartphone & Maus
   var dragStart = null;
   boardEl.addEventListener("pointerdown", function(e) {
     var tile = e.target.closest(".tile");
@@ -1869,7 +2094,6 @@
     }
   });
 
-  // Sofort-Items (Miss Marple & Magnum) und Ziel-Items (Harry Potter & 3 Engel)
   document.getElementById("pwr-marple").addEventListener("click", function() {
     if (!state.running || state.busy || state.powers.marple <= 0) return;
     state.powers.marple--;
@@ -1932,7 +2156,6 @@
       } else {
         state.timer -= dt;
         if (state.timer <= 0) {
-          // 10 Sekunden abgelaufen -> Punktabzug UND 1 Leben Abzug!
           state.timer = 10.0;
           state.score = Math.max(0, state.score - 50);
           state.lives = Math.max(0, state.lives - 1);
@@ -1965,20 +2188,46 @@
   }
 
   /* ---------------------------------------------------------
-     10. LEVEL-UP, GAME OVER & TOP-10 HIGHSCORE (MAX. 4 ZEICHEN)
+     10. LEVEL-UP (ZWISCHENSEQUENZ MIT ALLEN 3 CHARAKTEREN),
+         GAME OVER & TOP-10 HIGHSCORE
      --------------------------------------------------------- */
+  function showLevelCutscene() {
+    var cut = CUTSCENES[(state.level - 1) % CUTSCENES.length];
+
+    document.getElementById("cut-title").textContent = "✨ Level " + state.level + " geschafft! ✨";
+    document.getElementById("cut-mood-gabi").textContent = cut.moodGabi;
+    document.getElementById("cut-mood-jana").textContent = cut.moodJana;
+    document.getElementById("cut-mood-dachs").textContent = cut.moodDachs;
+
+    var actorGabi = document.getElementById("cut-actor-gabi");
+    var actorJana = document.getElementById("cut-actor-jana");
+    var actorDachs = document.getElementById("cut-actor-dachs");
+
+    actorGabi.className = "cut-actor celebrating" + (cut.speaker1Char === "gabi" || cut.speaker2Char === "gabi" ? " speaking" : "");
+    actorJana.className = "cut-actor celebrating" + (cut.speaker1Char === "jana" || cut.speaker2Char === "jana" ? " speaking" : "");
+    actorDachs.className = "cut-actor bad sulking" + (cut.speaker1Char === "dachs" || cut.speaker2Char === "dachs" ? " speaking" : "");
+
+    document.getElementById("cut-dlg-img-1").src = SPRITES[cut.speaker1Char];
+    document.getElementById("cut-speaker-1").textContent = cut.speaker1Label;
+    document.getElementById("cut-text-1").textContent = cut.text1;
+
+    var row2 = document.getElementById("cut-row-2");
+    row2.className = "dialogue-row" + (cut.speaker2Char === "dachs" ? " dachs-row" : "");
+    document.getElementById("cut-dlg-img-2").src = SPRITES[cut.speaker2Char];
+    document.getElementById("cut-speaker-2").textContent = cut.speaker2Label;
+    document.getElementById("cut-text-2").textContent = cut.text2;
+
+    document.getElementById("cut-bonus-info").textContent =
+      "🎁 Bonus: +1 Sonder-Item für Level " + (state.level + 1) + "!";
+    document.getElementById("overlay-cutscene").classList.remove("hidden");
+  }
+
   function checkEndConditions() {
     if (!state.running) return;
     if (state.score >= state.goal) {
       state.running = false;
       sfxBonus();
-      var cut = CUTSCENES[(state.level - 1) % CUTSCENES.length];
-      document.getElementById("cut-title").textContent = "✨ Level " + state.level + " geschafft! ✨";
-      document.getElementById("cut-speaker").textContent = cut.speaker;
-      document.getElementById("cut-text").textContent = cut.text;
-      document.getElementById("cut-bonus-info").textContent =
-        "Bonus: +1 Sonder-Item für Level " + (state.level + 1) + "!";
-      document.getElementById("overlay-cutscene").classList.remove("hidden");
+      showLevelCutscene();
       return;
     }
 
@@ -2041,6 +2290,10 @@
     sfxBad();
     document.getElementById("go-title").textContent = "💀 Game Over! 💀";
     document.getElementById("go-reason").textContent = reason;
+    document.getElementById("go-cast-stage").style.display = "flex";
+    document.getElementById("go-dialogue-box").style.display = "flex";
+    document.getElementById("go-quote").textContent =
+      GAMEOVER_QUOTES[Math.floor(Math.random() * GAMEOVER_QUOTES.length)];
     document.getElementById("go-score").textContent = state.score;
 
     var list = loadHighscores();
@@ -2075,6 +2328,8 @@
     state.busy = false;
     lastTick = performance.now();
   }
+
+  window._startChaosGame = startNewGame;
 
   function startNextLevel() {
     state.level++;
@@ -2119,6 +2374,8 @@
   function openHighscoresOnly() {
     document.getElementById("go-title").textContent = "🏆 Top 10 Highscores 🏆";
     document.getElementById("go-reason").textContent = "Die besten Weihnachts-Helden (max. 4 Buchstaben):";
+    document.getElementById("go-cast-stage").style.display = "none";
+    document.getElementById("go-dialogue-box").style.display = "none";
     document.getElementById("go-score").textContent = state.score;
     document.getElementById("hs-entry-area").style.display = "none";
     renderHighscoreList();
