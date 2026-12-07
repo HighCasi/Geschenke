@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Weihnachts-Plätzchen Chaos – Disney-3D Edition</title>
+  <title>Weihnachts-Plätzchen Chaos – Disney/Pixar 3D Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
@@ -36,10 +36,9 @@
       justify-content: space-between;
       padding: env(safe-area-inset-top, 4px) 8px env(safe-area-inset-bottom, 5px) 8px;
       overflow: hidden;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 55px rgba(0, 0, 0, 0.88);
     }
 
-    /* Schneefall Hintergrund */
     #snowCanvas {
       position: absolute;
       inset: 0;
@@ -49,14 +48,14 @@
       z-index: 1;
     }
 
-    /* Weihnachts-Lichterkette oben */
+    /* Weihnachts-Lichterkette */
     .fairy-lights {
       position: relative;
       z-index: 6;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 2px 4px 2px;
+      padding: 2px 4px;
       flex-shrink: 0;
     }
     .bulb {
@@ -74,7 +73,6 @@
       100% { opacity: 1; transform: scale(1.15); }
     }
 
-    /* Screens */
     .screen {
       position: relative;
       z-index: 5;
@@ -91,7 +89,7 @@
       display: flex;
     }
 
-    /* Startscreen Titel & Audio-Button */
+    /* Startscreen */
     .title-banner {
       position: relative;
       text-align: center;
@@ -104,13 +102,12 @@
       flex-shrink: 0;
     }
     .title-banner h1 {
-      font-size: clamp(1.05rem, 4.4vw, 1.38rem);
+      font-size: clamp(1.04rem, 4.3vw, 1.35rem);
       color: #fef08a;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
-      letter-spacing: 0.3px;
     }
     .title-banner p {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #fffbeb;
       margin-top: 2px;
       font-weight: 600;
@@ -133,7 +130,6 @@
       cursor: pointer;
     }
 
-    /* Charakter-Vorschau auf Startseite (alle 3 deutlich nebeneinander) */
     .cast-showcase {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -146,7 +142,7 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(15,23,42,0.82) 100%);
       border: 2px solid rgba(253, 224, 71, 0.75);
       border-radius: 16px;
-      padding: 5px 3px 6px;
+      padding: 4px 3px 5px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -160,7 +156,7 @@
     }
     .cast-svg-box {
       width: 100%;
-      height: 104px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -168,50 +164,69 @@
     .cast-svg-box svg {
       width: 100%;
       height: 100%;
-      max-width: 96px;
+      max-width: 88px;
       overflow: visible;
       filter: drop-shadow(0 5px 6px rgba(0,0,0,0.55));
     }
     .cast-name {
       font-weight: 800;
-      font-size: 0.78rem;
-      margin-top: 2px;
+      font-size: 0.76rem;
       color: #fde047;
       line-height: 1.1;
     }
     .cast-role {
-      font-size: 0.63rem;
+      font-size: 0.6rem;
       color: #e0f2fe;
-      line-height: 1.15;
+      line-height: 1.12;
       margin-top: 2px;
     }
 
-    /* Highscore Liste */
+    /* Bonus-Items Kurzinfo auf Startseite */
+    .bonus-legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      border-radius: 12px;
+      padding: 4px 5px;
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 0.58rem;
+      color: #fef9c3;
+    }
+    .bonus-legend div span {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.15;
+    }
+
     .highscore-box {
       width: 100%;
       background: rgba(10, 22, 42, 0.9);
       border: 2px solid rgba(253, 224, 71, 0.7);
-      border-radius: 16px;
-      padding: 7px 10px;
+      border-radius: 15px;
+      padding: 6px 10px;
       flex: 1 1 auto;
-      min-height: 68px;
+      min-height: 58px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
     .highscore-box h2 {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #fde047;
       text-align: center;
       margin-bottom: 3px;
       border-bottom: 1px solid rgba(253, 224, 71, 0.3);
-      padding-bottom: 3px;
+      padding-bottom: 2px;
     }
     .highscore-list {
       list-style: none;
       overflow-y: auto;
       flex: 1;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
     .highscore-list li {
       display: flex;
@@ -224,19 +239,18 @@
       color: #93c5fd;
       font-style: italic;
       margin: auto;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
-    /* Disney 3D Glossy Button */
     .btn-primary {
       width: 100%;
-      padding: 11px 14px;
-      font-size: 1rem;
+      padding: 10px 14px;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #451a03;
       background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
       border: 2.5px solid #ffffff;
-      border-radius: 16px;
+      border-radius: 15px;
       box-shadow: 0 5px 0 #92400e, 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.75);
       cursor: pointer;
       text-transform: uppercase;
@@ -248,11 +262,11 @@
       box-shadow: 0 2px 0 #92400e;
     }
 
-    /* Spiel-HUD (kompakt, damit Platz für die beiden Parade-Leisten bleibt) */
+    /* Spiel-HUD */
     .hud-top {
       width: 100%;
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr 0.85fr auto;
+      grid-template-columns: 0.85fr 1.15fr 0.85fr auto auto;
       gap: 4px;
       align-items: center;
       background: rgba(13, 30, 58, 0.94);
@@ -265,31 +279,31 @@
       text-align: center;
     }
     .hud-label {
-      font-size: 0.55rem;
+      font-size: 0.54rem;
       text-transform: uppercase;
       color: #93c5fd;
       font-weight: 700;
       line-height: 1.05;
     }
     .hud-val {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: #fff;
       line-height: 1.1;
     }
     .lives-row {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       letter-spacing: 1px;
       line-height: 1.1;
     }
-    .hud-mute {
-      width: 26px;
-      height: 26px;
+    .hud-icon-btn {
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: 1.5px solid #fde047;
       background: rgba(30, 41, 59, 0.9);
       color: #fde047;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -304,10 +318,9 @@
       gap: 8px;
       background: rgba(15, 23, 42, 0.94);
       border: 1.5px solid #38bdf8;
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 2px 8px;
       flex-shrink: 0;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     .timer-strip.urgent {
       border-color: #ef4444;
@@ -319,18 +332,17 @@
       to { transform: scale(1.015); }
     }
     .timer-badge {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #38bdf8;
       min-width: 50px;
-      text-align: left;
     }
     .timer-strip.urgent .timer-badge {
       color: #f87171;
     }
     .timer-track {
       flex: 1;
-      height: 7px;
+      height: 6px;
       background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       overflow: hidden;
@@ -352,7 +364,7 @@
       background: rgba(0, 0, 0, 0.55);
       border: 1.5px solid rgba(253, 224, 71, 0.75);
       border-radius: 8px;
-      height: 14px;
+      height: 13px;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -369,19 +381,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       text-shadow: 0 1px 2px #000;
     }
 
-    /* Charakter-Leiste im Spiel (alle 3 Figuren + Sprechblase) */
+    /* Charakter-Leiste im Spiel */
     .helper-strip {
       width: 100%;
       display: flex;
       align-items: center;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(253, 224, 71, 0.35);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 2px 5px;
       gap: 5px;
       flex-shrink: 0;
@@ -393,8 +405,8 @@
       flex-shrink: 0;
     }
     .mini-char {
-      width: 24px;
-      height: 30px;
+      width: 22px;
+      height: 28px;
       border-radius: 6px;
       padding: 1px;
       background: rgba(15, 23, 42, 0.65);
@@ -413,28 +425,27 @@
     }
     .helper-bubble {
       flex: 1;
-      font-size: 0.66rem;
-      line-height: 1.12;
+      font-size: 0.64rem;
+      line-height: 1.1;
       color: #fef9c3;
       background: rgba(13, 30, 58, 0.92);
       border: 1px solid rgba(253, 224, 71, 0.5);
-      border-radius: 8px;
-      padding: 3px 6px;
-      min-height: 26px;
+      border-radius: 7px;
+      padding: 2px 6px;
+      min-height: 24px;
       display: flex;
       align-items: center;
     }
 
-    /* ANIMIERTE PARADE-LEISTEN ÜBER & UNTER DEM SPIELFELD */
+    /* Animierte Parade-Leisten */
     .parade-lane {
       width: 100%;
-      height: 44px;
-      border-radius: 11px;
+      height: 40px;
+      border-radius: 10px;
       border: 1.5px solid rgba(253, 224, 71, 0.55);
       background: linear-gradient(180deg, rgba(15, 35, 70, 0.85) 0%, rgba(10, 22, 45, 0.92) 82%, rgba(241, 245, 249, 0.92) 82%, #e2e8f0 100%);
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
       position: relative;
     }
     .parade-lane.top-lane {
@@ -446,7 +457,7 @@
       display: block;
     }
 
-    /* Match-3 Spielfeld Container (garantiert 100% sichtbar zwischen beiden Parade-Leisten) */
+    /* Spielfeld Container */
     .board-container {
       flex: 1 1 auto;
       width: 100%;
@@ -460,38 +471,48 @@
     #boardCanvas {
       background: linear-gradient(180deg, #0b1930 0%, #13294b 100%);
       border: 2.5px solid #fde047;
-      border-radius: 15px;
+      border-radius: 14px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.1);
       touch-action: none;
       display: block;
     }
 
+    /* 3 Bonus-Buttons unter dem Spielfeld */
     .bottom-bar {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       flex-shrink: 0;
     }
-    .btn-small {
-      flex: 1;
-      padding: 5px 8px;
+    .btn-bonus {
+      padding: 5px 4px;
       border-radius: 10px;
       border: 2px solid #fde047;
-      background: linear-gradient(180deg, #16a34a, #14532d);
+      background: linear-gradient(180deg, #2563eb, #1e3a8a);
       color: #fff;
-      font-weight: 700;
-      font-size: 0.72rem;
+      font-weight: 800;
+      font-size: 0.66rem;
+      line-height: 1.15;
       cursor: pointer;
+      box-shadow: 0 3px 0 #0f172a;
+      transition: transform 0.1s, opacity 0.2s;
     }
-    .btn-small:disabled {
-      opacity: 0.5;
+    .btn-bonus.gabi-btn {
+      background: linear-gradient(180deg, #16a34a, #14532d);
     }
-    .btn-small.danger {
-      background: linear-gradient(180deg, #dc2626, #7f1d1d);
+    .btn-bonus.shuffle-btn {
+      background: linear-gradient(180deg, #d97706, #78350f);
+    }
+    .btn-bonus:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .btn-bonus:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    /* Animierte Zwischensequenz & Game Over Overlays */
+    /* Modals für Zwischensequenz & Game Over */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -508,7 +529,7 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
       border: 3px solid #fde047;
       border-radius: 22px;
@@ -518,75 +539,39 @@
     }
     .modal-card h2 {
       color: #fde047;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     }
 
-    /* Animierte Bühne für Zwischensequenzen & Endsequenz */
-    .anim-stage {
+    .cartoon-stage-wrap {
       position: relative;
       width: 100%;
-      height: 165px;
-      border-radius: 14px;
+      height: 195px;
+      border-radius: 15px;
       overflow: hidden;
-      border: 2px solid rgba(253, 224, 71, 0.75);
+      border: 2.5px solid #fde047;
       margin: 6px 0 9px;
-      background: linear-gradient(180deg, #0f294a 0%, #1e3a8a 75%, #f8fafc 75%, #e2e8f0 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 8px 10px 6px;
+      background: #0b1930;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
     }
-    .anim-stage.gameover-bg {
-      background: linear-gradient(180deg, #450a0a 0%, #1e1b4b 75%, #f8fafc 75%, #e2e8f0 100%);
-    }
-    .stage-actor {
-      width: 30%;
-      max-width: 96px;
-      height: 125px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .stage-actor svg {
+    .cartoon-stage-wrap canvas {
       width: 100%;
       height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));
+      display: block;
     }
-    .stage-prop {
+    .replay-btn {
       position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.75rem;
-      animation: propArc 1.6s infinite ease-in-out;
-    }
-    @keyframes propArc {
-      0%, 100% { transform: translate(-65px, 6px) rotate(-15deg); }
-      50% { transform: translate(45px, -6px) rotate(20deg); }
-    }
-    .actor-jump {
-      animation: actorJump 0.75s infinite alternate ease-in-out;
-    }
-    .actor-wobble {
-      animation: actorWobble 0.55s infinite alternate ease-in-out;
-    }
-    .actor-laugh {
-      animation: actorLaugh 0.45s infinite alternate ease-in-out;
-    }
-    @keyframes actorJump {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-14px); }
-    }
-    @keyframes actorWobble {
-      0% { transform: rotate(-10deg) translateY(0); }
-      100% { transform: rotate(10deg) translateY(-6px); }
-    }
-    @keyframes actorLaugh {
-      0% { transform: scale(1.08) translateY(0) rotate(-6deg); }
-      100% { transform: scale(1.18) translateY(-16px) rotate(6deg); }
+      top: 7px;
+      right: 7px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde047;
+      border: 1.5px solid #fde047;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .cutscene-text {
@@ -594,7 +579,7 @@
       border: 1px solid rgba(253, 224, 71, 0.35);
       border-radius: 13px;
       padding: 8px 10px;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       line-height: 1.3;
       color: #f8fafc;
       margin-bottom: 10px;
@@ -623,7 +608,7 @@
       z-index: 50;
       pointer-events: none;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       text-shadow: 0 2px 5px #000;
       animation: floatUp 0.95s ease-out forwards;
     }
@@ -637,7 +622,6 @@
   <div id="app">
     <canvas id="snowCanvas"></canvas>
 
-    <!-- Weihnachts-Lichterkette -->
     <div class="fairy-lights" aria-hidden="true">
       <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
       <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -652,12 +636,11 @@
         <button class="mute-btn" id="muteBtnStart" title="Ton an/aus">🔊</button>
       </div>
 
-      <!-- Alle 3 Disney-3D-Charaktere nebeneinander -->
       <div class="cast-showcase">
         <div class="cast-card">
           <div class="cast-svg-box" id="previewJana"></div>
           <div class="cast-name">Jana</div>
-          <div class="cast-role">Plätzchen-Profi<br>+Bonus-Punkte</div>
+          <div class="cast-role">Plätzchen-Profi<br>⚡ Blitz-Power</div>
         </div>
         <div class="cast-card casi-card">
           <div class="cast-svg-box" id="previewCasi"></div>
@@ -667,8 +650,15 @@
         <div class="cast-card">
           <div class="cast-svg-box" id="previewGabi"></div>
           <div class="cast-name">Gabi</div>
-          <div class="cast-role">Weihnachts-Fee<br>Rettet Züge</div>
+          <div class="cast-role">Weihnachts-Fee<br>❤️ Extraleben</div>
         </div>
+      </div>
+
+      <div class="bonus-legend">
+        <div><span>🚀</span>Rakete<br>Kreuz-Explosion</div>
+        <div><span>🌟</span>Goldstern<br>3x3 &amp; Casi weg</div>
+        <div><span>💖</span>Gabi-Herz<br>+1 Leben / +400</div>
+        <div><span>🔮</span>Schneekugel<br>Farb-Magnet</div>
       </div>
 
       <div class="highscore-box">
@@ -694,10 +684,10 @@
           <div class="hud-label">Züge</div>
           <div class="hud-val" id="hudMoves">18</div>
         </div>
-        <button class="hud-mute" id="muteBtnGame" title="Ton an/aus">🔊</button>
+        <button class="hud-icon-btn" id="muteBtnGame" title="Ton an/aus">🔊</button>
+        <button class="hud-icon-btn" id="quitBtn" title="Zurück zum Menü">🏠</button>
       </div>
 
-      <!-- 10-Sekunden Zug-Countdown -->
       <div class="timer-strip" id="timerStrip">
         <div class="timer-badge" id="timerText">⏱ 10.0s</div>
         <div class="timer-track">
@@ -710,7 +700,6 @@
         <div class="progress-text" id="progressText">Level: 0 / 600 (Gesamt: 0)</div>
       </div>
 
-      <!-- Alle 3 Charaktere im Spiel-HUD + Sprechblase -->
       <div class="helper-strip">
         <div class="mini-cast">
           <div class="mini-char speaking" id="hudCharJana"></div>
@@ -718,65 +707,59 @@
           <div class="mini-char" id="hudCharGabi"></div>
         </div>
         <div class="helper-bubble" id="hudSpeech">
-          Jana: „Beeil dich – 10 Sekunden pro Zug! Finger weg von Casi (-150 Pkt)!“
+          Jana: „Bilde 4er-Reihen für glitzernde Bonus-Items! Finger weg von Casi!“
         </div>
       </div>
 
-      <!-- OBERE ANIMIERTE CHARAKTER-PARADE (Harry Potter, Buzz Lightyear, Fliegende Wichtel) -->
       <div class="parade-lane top-lane" id="topParadeBox">
         <canvas id="topParadeCanvas"></canvas>
       </div>
 
-      <!-- 7x7 MATCH-3 SPIELFELD -->
       <div class="board-container" id="boardContainer">
         <canvas id="boardCanvas"></canvas>
       </div>
 
-      <!-- UNTERE ANIMIERTE CHARAKTER-PARADE (Miss Marple, Olaf-Schneemann, Minion, Casi) -->
       <div class="parade-lane bottom-lane" id="bottomParadeBox">
         <canvas id="bottomParadeCanvas"></canvas>
       </div>
 
+      <!-- 3 Bonus-Fähigkeiten unter dem Spielfeld -->
       <div class="bottom-bar">
-        <button class="btn-small" id="shuffleBtn">🔄 Mischen (1x)</button>
-        <button class="btn-small danger" id="quitBtn">🏠 Menü</button>
+        <button class="btn-bonus" id="janaBoltBtn">⚡ Jana-Blitz (1x)</button>
+        <button class="btn-bonus gabi-btn" id="gabiTimeBtn">⏳ Gabi-Uhr (1x)</button>
+        <button class="btn-bonus shuffle-btn" id="shuffleBtn">🔄 Mischen (1x)</button>
       </div>
     </div>
   </div>
 
-  <!-- ANIMIERTE ZWISCHENSEQUENZ NACH JEDEM LEVEL -->
+  <!-- 60FPS CARTOON-ZWISCHENSEQUENZ NACH JEDEM LEVEL -->
   <div class="modal-overlay" id="cutsceneModal">
     <div class="modal-card">
-      <h2 id="cutsceneTitle">🎉 Level 1 geschafft!</h2>
-      <div class="anim-stage" id="cutsceneStage">
-        <div class="stage-prop" id="cutsceneProp">🍪</div>
-        <div class="stage-actor actor-jump" id="cutJana"></div>
-        <div class="stage-actor actor-wobble" id="cutCasi"></div>
-        <div class="stage-actor actor-jump" style="animation-delay:0.25s" id="cutGabi"></div>
+      <h2 id="cutsceneTitle">❄️ Level 1 geschafft!</h2>
+      <div class="cartoon-stage-wrap">
+        <canvas id="cutsceneCanvas"></canvas>
+        <button class="replay-btn" id="replayCutsceneBtn">↻ Nochmal</button>
       </div>
       <div class="cutscene-text" id="cutsceneText"></div>
       <button class="btn-primary" id="nextLevelBtn">Weiter zu Level 2 ▶</button>
     </div>
   </div>
 
-  <!-- ANIMIERTE GAME OVER ENDSEQUENZ -->
+  <!-- GAME OVER SHOW-ENDSEQUENZ -->
   <div class="modal-overlay" id="gameOverModal">
     <div class="modal-card">
       <h2>😜 Alle 3 Leben verbraucht!</h2>
-      <div class="anim-stage gameover-bg">
-        <div class="stage-prop">👑😂</div>
-        <div class="stage-actor" id="endJana"></div>
-        <div class="stage-actor actor-laugh" id="endCasi"></div>
-        <div class="stage-actor" id="endGabi"></div>
+      <div class="cartoon-stage-wrap">
+        <canvas id="gameOverCanvas"></canvas>
       </div>
       <div class="cutscene-text" id="gameOverText">
-        Frechdachs Casi lacht sich kaputt: „Haha! Jana und Gabi, alle Plätzchen gehören jetzt mir!“
+        Frechdachs Casi feiert seinen großen Siegestanz im Scheinwerferlicht: „HAHAHA! Jana und Gabi, alle Weihnachtsplätzchen gehören jetzt MIR!“
       </div>
       <div style="font-weight:800; color:#fde047; font-size:1rem;">
         Dein Endstand: <span id="finalScoreDisplay">0</span> Punkte
       </div>
       <div class="name-input-wrap">
-        <div style="font-size:0.76rem; margin-bottom:4px; color:#93c5fd;">
+        <div style="font-size:0.75rem; margin-bottom:4px; color:#93c5fd;">
           Name eintragen (max. 4 Buchstaben):
         </div>
         <input type="text" id="playerNameInput" maxlength="4" placeholder="JANA" />
@@ -790,7 +773,7 @@
       "use strict";
 
       /* =====================================================================
-         1. GESTRICHEN SCHARFE DISNEY-3D SVG-CHARAKTERE (JANA, CASI, GABI)
+         1. GESTRICHEN SCHARFE DISNEY/PIXAR-3D SVG-CHARAKTERE
          ===================================================================== */
       let svgUidCounter = 0;
 
@@ -964,67 +947,867 @@
         document.getElementById("hudCharJana").innerHTML = createCharacterSVG("jana", "happy");
         document.getElementById("hudCharCasi").innerHTML = createCharacterSVG("casi", "cheeky");
         document.getElementById("hudCharGabi").innerHTML = createCharacterSVG("gabi", "happy");
-
-        document.getElementById("cutJana").innerHTML = createCharacterSVG("jana", "happy");
-        document.getElementById("cutCasi").innerHTML = createCharacterSVG("casi", "cheeky");
-        document.getElementById("cutGabi").innerHTML = createCharacterSVG("gabi", "happy");
-
-        document.getElementById("endJana").innerHTML = createCharacterSVG("jana", "sad");
-        document.getElementById("endCasi").innerHTML = createCharacterSVG("casi", "cheeky");
-        document.getElementById("endGabi").innerHTML = createCharacterSVG("gabi", "sad");
       }
 
       /* =====================================================================
-         2. ANIMIERTE CHARAKTER-PARADE ÜBER & UNTER DEM SPIELFELD
-            (Harry Potter, Miss Marple, Olaf-Schneemann, Buzz Lightyear,
-             Minion-Wichtel, Mickey-Wichtel & Frechdachs Casi)
+         2. 3D-CANVAS CHARAKTER-ZEICHNER FÜR 8 ANIMIERTE ZWISCHENSEQUENZEN
          ===================================================================== */
-      const TOP_ACTORS = [
+      function drawStageCharacter(ctx, x, baseY, scale, type, opts = {}) {
+        const {
+          mood = "happy",
+          armAngle = 0,
+          faceRed = 0,
+          snowOnFace = false,
+          tinselWrap = false,
+          holdCup = false,
+          holdTrophy = false,
+          holdCandyHook = false,
+          spinAngle = 0,
+          noShadow = false
+        } = opts;
+
+        ctx.save();
+        ctx.translate(x, baseY);
+        if (spinAngle !== 0) {
+          ctx.translate(0, -60 * scale);
+          ctx.rotate(spinAngle);
+          ctx.translate(0, 60 * scale);
+        }
+        ctx.scale(scale, scale);
+
+        if (!noShadow) {
+          ctx.fillStyle = "rgba(0,0,0,0.38)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 34, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (type === "jana") {
+          const hg = ctx.createLinearGradient(-35, -120, 35, -10);
+          hg.addColorStop(0, "#fb923c");
+          hg.addColorStop(0.5, "#ea580c");
+          hg.addColorStop(1, "#7c2d12");
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.moveTo(-28, -95);
+          ctx.bezierCurveTo(-45, -60, -40, -18, -24, -6);
+          ctx.lineTo(24, -6);
+          ctx.bezierCurveTo(40, -18, 45, -60, 28, -95);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(-24, -52, 48, 46, 12);
+          ctx.clip();
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(-26, -54, 52, 50);
+          ctx.fillStyle = "rgba(15,23,42,0.5)";
+          for (let rx = -24; rx < 26; rx += 10) ctx.fillRect(rx, -54, 5, 50);
+          for (let ry = -54; ry < 0; ry += 10) ctx.fillRect(-26, ry, 52, 5);
+          ctx.fillStyle = "#172554";
+          ctx.beginPath();
+          ctx.moveTo(-11, -52);
+          ctx.quadraticCurveTo(0, -44, 11, -52);
+          ctx.lineTo(9, -4);
+          ctx.lineTo(-9, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(22, -45);
+          ctx.rotate(armAngle);
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.roundRect(-4, -4, 24, 9, 4.5);
+          ctx.fill();
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(21, 0, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          const fg = ctx.createRadialGradient(-6, -86, 4, 0, -82, 28);
+          fg.addColorStop(0, "#fff5f0");
+          fg.addColorStop(0.6, "#fed7aa");
+          fg.addColorStop(1, "#e09470");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(0, -82, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(0, -84, 27, Math.PI, Math.PI * 2);
+          ctx.quadraticCurveTo(0, -96, -26, -80);
+          ctx.fill();
+          ctx.strokeStyle = "#fdba74";
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(-20, -93);
+          ctx.quadraticCurveTo(0, -106, 20, -96);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          drawStageEyes(ctx, 0, -81, 10.5, mood);
+          drawStageMouth(ctx, 0, -66, mood);
+        } else if (type === "casi") {
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.roundRect(-22, -50, 44, 34, 10);
+          ctx.fill();
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, -48);
+          ctx.lineTo(0, -17);
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.roundRect(-16, -18, 13, 13, 4);
+          ctx.roundRect(3, -18, 13, 13, 4);
+          ctx.fill();
+          ctx.fillStyle = "#f5b08c";
+          ctx.beginPath();
+          ctx.ellipse(-10, -3, 7, 4, 0, 0, Math.PI * 2);
+          ctx.ellipse(10, -3, 7, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const fg = ctx.createRadialGradient(-8, -88, 5, 0, -84, 34);
+          if (faceRed > 0.3) {
+            fg.addColorStop(0, "#fca5a5");
+            fg.addColorStop(0.6, "#ef4444");
+            fg.addColorStop(1, "#991b1b");
+          } else {
+            fg.addColorStop(0, "#ffedd5");
+            fg.addColorStop(0.65, "#fed7aa");
+            fg.addColorStop(1, "#c26d47");
+          }
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.ellipse(0, -84, 31, 33, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.arc(0, -82, 31, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx.quadraticCurveTo(0, -73, -29, -76);
+          ctx.fill();
+
+          if (mood === "shocked" || mood === "chili") {
+            ctx.fillStyle = "#7f1d1d";
+            ctx.beginPath();
+            ctx.ellipse(0, -64, 10, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(0, -70, 16, 0.08 * Math.PI, 0.92 * Math.PI);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(0, -96, 31, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(12, -98, 25, 6, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawStageEyes(ctx, 0, -88, 11.5, mood);
+
+          if (snowOnFace) {
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "#bae6fd";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(-8, -82, 11, 0, Math.PI * 2);
+            ctx.arc(7, -75, 13, 0, Math.PI * 2);
+            ctx.arc(-2, -68, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          if (tinselWrap) {
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([5, 4]);
+            for (let ly = -100; ly <= -25; ly += 16) {
+              ctx.beginPath();
+              ctx.moveTo(-32, ly);
+              ctx.quadraticCurveTo(0, ly + 10, 32, ly - 3);
+              ctx.stroke();
+            }
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(-22, -60, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(24, -44, 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (holdTrophy) {
+            ctx.save();
+            ctx.translate(28, -46);
+            ctx.fillStyle = "#facc15";
+            ctx.strokeStyle = "#92400e";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-11, -18);
+            ctx.lineTo(11, -18);
+            ctx.lineTo(7, -2);
+            ctx.lineTo(-7, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillRect(-3, -2, 6, 8);
+            ctx.fillRect(-8, 6, 16, 4);
+            ctx.restore();
+          }
+        } else if (type === "gabi") {
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath();
+          ctx.ellipse(0, -118, 16, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#5c280b";
+          ctx.beginPath();
+          ctx.roundRect(-25, -52, 50, 46, 14);
+          ctx.fill();
+
+          const fg = ctx.createRadialGradient(-6, -86, 4, 0, -82, 28);
+          fg.addColorStop(0, "#fff5f0");
+          fg.addColorStop(0.6, "#fed7aa");
+          fg.addColorStop(1, "#e09470");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(0, -82, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath();
+          ctx.arc(0, -84, 27, Math.PI, Math.PI * 2);
+          ctx.quadraticCurveTo(0, -94, -26, -80);
+          ctx.fill();
+
+          drawStageEyes(ctx, 0, -81, 10.5, mood);
+          drawStageMouth(ctx, 0, -66, mood);
+
+          if (holdCup) {
+            ctx.save();
+            ctx.translate(-26, -42);
+            ctx.fillStyle = "#dc2626";
+            ctx.beginPath();
+            ctx.roundRect(-8, -8, 16, 16, 3);
+            ctx.fill();
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(-8, -8, 16, 16);
+            ctx.restore();
+          }
+
+          if (holdCandyHook) {
+            ctx.save();
+            ctx.translate(-24, -48);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 6;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(0, 12);
+            ctx.lineTo(-42, -55);
+            ctx.arc(-52, -55, 10, 0, Math.PI, true);
+            ctx.stroke();
+            ctx.strokeStyle = "#dc2626";
+            ctx.setLineDash([6, 6]);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function drawStageEyes(ctx, cx, ey, offsetX, mood) {
+        [-1, 1].forEach((dir) => {
+          const ex = cx + dir * offsetX;
+          if (mood === "dizzy") {
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(ex - 4, ey - 4);
+            ctx.lineTo(ex + 4, ey + 4);
+            ctx.moveTo(ex + 4, ey - 4);
+            ctx.lineTo(ex - 4, ey + 4);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.ellipse(ex, ey, 5.5, 6.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#0284c7";
+            ctx.beginPath();
+            ctx.arc(ex, ey, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#050811";
+            ctx.beginPath();
+            ctx.arc(ex, ey, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(ex - 1.3, ey - 1.5, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      function drawStageMouth(ctx, cx, my, mood) {
+        ctx.strokeStyle = "#be123c";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        if (mood === "sad") {
+          ctx.arc(cx, my + 4, 7, Math.PI * 1.15, Math.PI * 1.85);
+        } else {
+          ctx.arc(cx, my - 2, 8, 0.12 * Math.PI, 0.88 * Math.PI);
+        }
+        ctx.stroke();
+      }
+
+      /* =====================================================================
+         3. 8 HANDLUNGSPASSENDE 60FPS CARTOON-ZWISCHENSEQUENZEN + GAME-OVER-SHOW
+         ===================================================================== */
+      const CUTSCENES = [
         {
-          id: "harry",
-          speed: 1.55,
-          dir: 1,
-          quote: "Wingardium Plätzchenosa! ⚡"
+          id: "snowball",
+          title: "❄️ Level 1 geschafft – Schneeball-Volltreffer!",
+          text: "Jana wirft Frechdachs Casi einen dicken Schneeball mitten ins Gesicht! „PLOP!“ – Casi taumelt benommen und Gabi jubelt!"
         },
         {
-          id: "buzz",
-          speed: 1.75,
-          dir: -1,
-          quote: "Bis zur Bescherung & noch viel weiter! 🚀"
+          id: "chili",
+          title: "🌶️ Level 2 geschafft – Feuriger Chili-Keks!",
+          text: "Casi nascht heimlich einen roten Chili-Keks, läuft knallrot an und spuckt Dampfwolken wie eine Weihnachtslok!"
         },
         {
-          id: "mickey",
-          speed: 1.35,
-          dir: 1,
-          quote: "Ho-Ho! Frohes Fest! 🎄"
+          id: "tinsel",
+          title: "🎄 Level 3 geschafft – Lametta-Brummkreisel!",
+          text: "Casi will den Weihnachtsbaum plündern, verheddert sich komplett im goldenen Lametta und dreht sich schwindelig!"
+        },
+        {
+          id: "cocoa",
+          title: "☕ Level 4 geschafft – Kakao-Schneesturm!",
+          text: "Gabi zaubert mit ihrer Kakao-Tasse einen Schneesturm – ein riesiger Schneehaufen begräbt Casi bis zur Basecap!"
+        },
+        {
+          id: "jackbox",
+          title: "🎁 Level 5 geschafft – Überraschungs-Geschenk!",
+          text: "Casi öffnet eine riesige rote Geschenkbox – „BOING!“ schnellt ein Boxhandschuh heraus und katapultiert ihn hoch!"
+        },
+        {
+          id: "reindeer",
+          title: "🦌 Level 6 geschafft – Turbo-Rentier-Express!",
+          text: "Rudolph flitzt im Turbo vorbei und Casi flattert hinten am Schlitten waagerecht wie eine Fahne hinterher!"
+        },
+        {
+          id: "candyhook",
+          title: "🍭 Level 7 geschafft – Zuckerstangen-Angel!",
+          text: "Gabi schnappt sich Frechdachs Casi mit einer Riesen-Zuckerstange am Kapuzenpulli – er strampelt hilflos in der Luft!"
+        },
+        {
+          id: "ovenboom",
+          title: "🍪 Level 8 geschafft – Backofen-Plätzchen-Regen!",
+          text: "Casi dreht den Plätzchen-Ofen zu hoch – „PLOPP!“ und ein riesiger Berg Zimtsterne & Lebkuchen begräbt ihn!"
         }
       ];
 
-      const BOTTOM_ACTORS = [
-        {
-          id: "marple",
-          speed: 0.95,
-          dir: 1,
-          quote: "Sehr verdächtig, dieser Casi... 🔍"
-        },
-        {
-          id: "olaf",
-          speed: 1.25,
-          dir: -1,
-          quote: "Ich liebe warme Umarmungen! ☃️"
-        },
-        {
-          id: "minion",
-          speed: 1.4,
-          dir: 1,
-          quote: "Bello! Weihnachtskekse! 🍪"
-        },
-        {
-          id: "casi_sneak",
-          speed: 1.65,
-          dir: -1,
-          quote: "Hehe, meins! 😜"
+      let activeStageAnimId = null;
+
+      function stopStageCartoon() {
+        if (activeStageAnimId) {
+          cancelAnimationFrame(activeStageAnimId);
+          activeStageAnimId = null;
         }
+      }
+
+      function startLevelCartoon(sceneId) {
+        stopStageCartoon();
+        const canvas = document.getElementById("cutsceneCanvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width || 360;
+        const h = rect.height || 195;
+        const ctx = setupHiDPICanvas(canvas, w, h);
+
+        let t = 0;
+        let sfxPlayed = false;
+        const particles = [];
+
+        function loop() {
+          t += 0.025;
+          ctx.clearRect(0, 0, w, h);
+
+          // Bühnenhintergrund
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, "#0c2447");
+          bg.addColorStop(0.76, "#1e40af");
+          bg.addColorStop(0.76, "#f8fafc");
+          bg.addColorStop(1, "#cbd5e1");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Lichterkette
+          const colors = ["#ff4d4d", "#fde047", "#34d399", "#38bdf8"];
+          for (let i = 0; i < 9; i++) {
+            const bx = (w / 8) * i;
+            const by = 10 + Math.sin((i / 8) * Math.PI) * 9;
+            ctx.fillStyle = colors[i % 4];
+            ctx.beginPath();
+            ctx.arc(bx, by, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const groundY = h * 0.88;
+          const sc = Math.min(w / 360, h / 195) * 0.92;
+
+          /* SZENE 1: SCHNEEBALL INS GESICHT */
+          if (sceneId === "snowball") {
+            const janaX = w * 0.2;
+            const casiX = w * 0.62;
+            const gabiX = w * 0.85;
+            const hitTime = 1.25;
+            const isHit = t >= hitTime;
+
+            let armAngle = -0.3;
+            if (t < 0.6) armAngle = -1.4 + (t / 0.6) * 0.3;
+            else if (t < 0.9) armAngle = -1.1 + ((t - 0.6) / 0.3) * 1.6;
+            else armAngle = 0.4;
+
+            const janaJump = isHit ? Math.abs(Math.sin((t - hitTime) * 7)) * 10 : 0;
+            const gabiJump = isHit ? Math.abs(Math.cos((t - hitTime) * 7)) * 12 : 0;
+            const casiKnockback = isHit ? Math.min(18, (t - hitTime) * 35) : 0;
+            const casiWobble = isHit ? Math.sin((t - hitTime) * 14) * 0.16 : 0;
+
+            drawStageCharacter(ctx, janaX, groundY - janaJump, sc, "jana", { mood: "happy", armAngle });
+            drawStageCharacter(ctx, gabiX, groundY - gabiJump, sc, "gabi", { mood: "happy" });
+            drawStageCharacter(ctx, casiX + casiKnockback, groundY, sc, "casi", {
+              mood: isHit ? "dizzy" : "cheeky",
+              snowOnFace: isHit,
+              spinAngle: casiWobble
+            });
+
+            if (t >= 0.55 && !isHit) {
+              const p = (t - 0.55) / (hitTime - 0.55);
+              const startX = janaX + 26 * sc;
+              const startY = groundY - 52 * sc;
+              const endX = casiX;
+              const endY = groundY - 82 * sc;
+              const bx = startX + (endX - startX) * p;
+              const by = startY + (endY - startY) * p - Math.sin(p * Math.PI) * 48;
+
+              ctx.fillStyle = "#ffffff";
+              ctx.strokeStyle = "#38bdf8";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(bx, by, 14 * sc, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+
+            if (isHit) {
+              if (!sfxPlayed) {
+                sfxPlayed = true;
+                sound.playSnowballSplat();
+                for (let i = 0; i < 18; i++) {
+                  const ang = (Math.PI * 2 * i) / 18;
+                  const spd = 2 + Math.random() * 4;
+                  particles.push({
+                    x: casiX + 10,
+                    y: groundY - 80 * sc,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 1.5,
+                    r: 3 + Math.random() * 4
+                  });
+                }
+              }
+              particles.forEach((sp) => {
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.18;
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                ctx.fill();
+              });
+              drawComicBurst(ctx, casiX + 15, groundY - 126 * sc, "PLOP! ❄️");
+            }
+          }
+
+          /* SZENE 2: CHILI-KEKS */
+          else if (sceneId === "chili") {
+            const biteTime = 1.0;
+            const ateChili = t >= biteTime;
+            const rocketHop = ateChili ? Math.abs(Math.sin((t - biteTime) * 11)) * 28 : 0;
+
+            drawStageCharacter(ctx, w * 0.2, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.8, groundY, sc, "gabi", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.5, groundY - rocketHop, sc, "casi", {
+              mood: ateChili ? "chili" : "cheeky",
+              faceRed: ateChili ? 1 : 0
+            });
+
+            if (!ateChili) {
+              ctx.fillStyle = "#fde047";
+              ctx.beginPath();
+              ctx.ellipse(w * 0.5, groundY - 8, 22, 5, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#ef4444";
+              ctx.beginPath();
+              ctx.arc(w * 0.5, groundY - 14, 7, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              if (!sfxPlayed) {
+                sfxPlayed = true;
+                sound.playChiliWhistle();
+              }
+              if (Math.random() < 0.75) {
+                particles.push({
+                  x: w * 0.5 - 32 * sc,
+                  y: groundY - rocketHop - 88 * sc,
+                  vx: -2.2 - Math.random(),
+                  vy: -1.5 - Math.random(),
+                  life: 1
+                });
+                particles.push({
+                  x: w * 0.5 + 32 * sc,
+                  y: groundY - rocketHop - 88 * sc,
+                  vx: 2.2 + Math.random(),
+                  vy: -1.5 - Math.random(),
+                  life: 1
+                });
+              }
+              particles.forEach((st) => {
+                st.x += st.vx;
+                st.y += st.vy;
+                st.life -= 0.03;
+                if (st.life > 0) {
+                  ctx.fillStyle = `rgba(255, 255, 255, ${st.life * 0.85})`;
+                  ctx.beginPath();
+                  ctx.arc(st.x, st.y, 10, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              });
+            }
+          }
+
+          /* SZENE 3: LAMETTA-BRUMMKREISEL */
+          else if (sceneId === "tinsel") {
+            ctx.fillStyle = "#78350f";
+            ctx.fillRect(w * 0.5 - 10, groundY - 22, 20, 22);
+            ctx.fillStyle = "#059669";
+            ctx.beginPath();
+            ctx.moveTo(w * 0.5, groundY - 145);
+            ctx.lineTo(w * 0.5 + 52, groundY - 22);
+            ctx.lineTo(w * 0.5 - 52, groundY - 22);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.arc(w * 0.5, groundY - 148, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            drawStageCharacter(ctx, w * 0.2, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.8, groundY, sc, "gabi", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.5, groundY, sc, "casi", {
+              mood: "dizzy",
+              tinselWrap: true,
+              spinAngle: Math.sin(t * 7) * 0.25
+            });
+          }
+
+          /* SZENE 4: KAKAO-SCHNEESTURM */
+          else if (sceneId === "cocoa") {
+            drawStageCharacter(ctx, w * 0.22, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.78, groundY, sc, "gabi", { mood: "happy", holdCup: true });
+            const pileHeight = Math.min(82 * sc, t * 48 * sc);
+            drawStageCharacter(ctx, w * 0.5, groundY, sc, "casi", { mood: "shocked" });
+            ctx.fillStyle = "#f8fafc";
+            ctx.strokeStyle = "#bae6fd";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(w * 0.5, groundY, 48 * sc, pileHeight, 0, Math.PI, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          /* SZENE 5: ÜBERRASCHUNGS-GESCHENKBOX MIT SPRUNGFEDER-BOXHANDSCHUH */
+          else if (sceneId === "jackbox") {
+            const popTime = 0.85;
+            const popped = t >= popTime;
+            const launchY = popped ? Math.sin(Math.min(Math.PI, (t - popTime) * 3.2)) * 55 : 0;
+
+            drawStageCharacter(ctx, w * 0.18, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.84, groundY, sc, "gabi", { mood: "happy" });
+
+            // Geschenkbox in der Mitte
+            const boxX = w * 0.48;
+            ctx.fillStyle = "#dc2626";
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(boxX - 24, groundY - 42, 48, 42, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.fillRect(boxX - 5, groundY - 42, 10, 42);
+
+            if (!popped) {
+              drawStageCharacter(ctx, boxX + 22, groundY, sc * 0.9, "casi", { mood: "cheeky" });
+            } else {
+              if (!sfxPlayed) {
+                sfxPlayed = true;
+                sound.playBoing();
+              }
+              // Sprungfeder & roter Boxhandschuh
+              ctx.strokeStyle = "#94a3b8";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(boxX, groundY - 42);
+              ctx.lineTo(boxX + 18, groundY - 72);
+              ctx.stroke();
+              ctx.fillStyle = "#ef4444";
+              ctx.beginPath();
+              ctx.arc(boxX + 20, groundY - 78, 13, 0, Math.PI * 2);
+              ctx.fill();
+
+              drawStageCharacter(ctx, boxX + 26, groundY - launchY, sc * 0.9, "casi", {
+                mood: "shocked",
+                spinAngle: launchY * 0.015
+              });
+              drawComicBurst(ctx, boxX, groundY - 115, "BOING! 🥊");
+            }
+          }
+
+          /* SZENE 6: RENTIER-TURBO-SCHLITTEN */
+          else if (sceneId === "reindeer") {
+            drawStageCharacter(ctx, w * 0.18, groundY, sc * 0.85, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.82, groundY, sc * 0.85, "gabi", { mood: "happy" });
+
+            const sledX = ((t * 170) % (w + 260)) - 130;
+            // Rentier mit roter Leuchtnase
+            ctx.save();
+            ctx.translate(sledX + 55, groundY - 22);
+            ctx.fillStyle = "#92400e";
+            ctx.beginPath();
+            ctx.roundRect(-16, -12, 32, 18, 7);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(16, -18, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(26, -18, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Kleiner Schlitten
+            ctx.fillStyle = "#dc2626";
+            ctx.beginPath();
+            ctx.roundRect(sledX - 18, groundY - 26, 42, 18, 6);
+            ctx.fill();
+
+            // Casi flattert waagerecht hinterher
+            drawStageCharacter(ctx, sledX - 42, groundY - 18, sc * 0.72, "casi", {
+              mood: "shocked",
+              spinAngle: -1.35,
+              noShadow: true
+            });
+          }
+
+          /* SZENE 7: GABIS ZUCKERSTANGEN-ANGEL */
+          else if (sceneId === "candyhook") {
+            drawStageCharacter(ctx, w * 0.2, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.75, groundY, sc, "gabi", { mood: "happy", holdCandyHook: true });
+
+            const dangle = Math.sin(t * 5) * 0.14;
+            drawStageCharacter(ctx, w * 0.46, groundY - 36, sc * 0.92, "casi", {
+              mood: "shocked",
+              spinAngle: dangle,
+              noShadow: true
+            });
+            drawComicBurst(ctx, w * 0.46, groundY - 142 * sc, "ERWISCHT! 🍭");
+          }
+
+          /* SZENE 8: PLÄTZCHEN-BACKOFEN EXPLOSION */
+          else {
+            const boomTime = 0.95;
+            const boomed = t >= boomTime;
+
+            drawStageCharacter(ctx, w * 0.18, groundY, sc, "jana", { mood: "happy" });
+            drawStageCharacter(ctx, w * 0.84, groundY, sc, "gabi", { mood: "happy" });
+
+            // Backofen links neben Casi
+            ctx.fillStyle = "#475569";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(w * 0.34, groundY - 52, 42, 52, 5);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = boomed ? "#ef4444" : "#facc15";
+            ctx.fillRect(w * 0.34 + 7, groundY - 38, 28, 22);
+
+            drawStageCharacter(ctx, w * 0.58, groundY, sc, "casi", {
+              mood: boomed ? "dizzy" : "cheeky"
+            });
+
+            if (boomed) {
+              if (!sfxPlayed) {
+                sfxPlayed = true;
+                sound.playSnowballSplat();
+              }
+              // Berg aus goldenen Plätzchen über Casi
+              const pile = Math.min(72 * sc, (t - boomTime) * 55 * sc);
+              ctx.fillStyle = "#d97706";
+              ctx.strokeStyle = "#fde047";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.ellipse(w * 0.58, groundY, 44 * sc, pile, 0, Math.PI, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              drawComicBurst(ctx, w * 0.5, groundY - 122 * sc, "PLOPP! 🍪");
+            }
+          }
+
+          activeStageAnimId = requestAnimationFrame(loop);
+        }
+
+        loop();
+      }
+
+      function drawComicBurst(ctx, x, y, label) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-0.1);
+        ctx.fillStyle = "#fde047";
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-42, -14, 84, 26, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "900 13px 'Fredoka', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, 0, 0);
+        ctx.restore();
+      }
+
+      /* GAME-OVER SHOW-ENDSEQUENZ */
+      function startGameOverShow() {
+        stopStageCartoon();
+        const canvas = document.getElementById("gameOverCanvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width || 360;
+        const h = rect.height || 195;
+        const ctx = setupHiDPICanvas(canvas, w, h);
+
+        const confetti = Array.from({ length: 44 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: 1.2 + Math.random() * 2,
+          color: ["#fde047", "#ff4d6d", "#38bdf8", "#34d399", "#e879f9"][Math.floor(Math.random() * 5)],
+          size: 4 + Math.random() * 4,
+          rot: Math.random() * Math.PI
+        }));
+
+        let t = 0;
+        function loop() {
+          t += 0.04;
+          ctx.clearRect(0, 0, w, h);
+
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, "#450a0a");
+          bg.addColorStop(0.76, "#1e1b4b");
+          bg.addColorStop(0.76, "#f8fafc");
+          bg.addColorStop(1, "#cbd5e1");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const spot = ctx.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.85);
+          spot.addColorStop(0, "rgba(253, 224, 71, 0.42)");
+          spot.addColorStop(1, "rgba(253, 224, 71, 0.04)");
+          ctx.fillStyle = spot;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.42, 0);
+          ctx.lineTo(w * 0.58, 0);
+          ctx.lineTo(w * 0.76, h * 0.85);
+          ctx.lineTo(w * 0.24, h * 0.85);
+          ctx.closePath();
+          ctx.fill();
+
+          const groundY = h * 0.88;
+          const sc = Math.min(w / 360, h / 195) * 0.92;
+
+          drawStageCharacter(ctx, w * 0.18, groundY, sc * 0.86, "jana", { mood: "sad" });
+          drawStageCharacter(ctx, w * 0.82, groundY, sc * 0.86, "gabi", { mood: "sad" });
+
+          const danceBounce = Math.abs(Math.sin(t * 2.5)) * 22;
+          const danceTilt = Math.sin(t * 3.4) * 0.14;
+          drawStageCharacter(ctx, w * 0.5, groundY - danceBounce, sc * 1.12, "casi", {
+            mood: "cheeky",
+            holdTrophy: true,
+            spinAngle: danceTilt
+          });
+
+          ctx.font = "900 14px 'Fredoka', sans-serif";
+          ctx.fillStyle = "#fde047";
+          ctx.textAlign = "center";
+          ctx.fillText("HAHAHA! 😂", w * 0.34, h * 0.24 + Math.sin(t * 3) * 6);
+          ctx.fillText("MEINS! 🍪👑", w * 0.66, h * 0.24 + Math.cos(t * 3) * 6);
+
+          confetti.forEach((c) => {
+            c.x += c.vx;
+            c.y += c.vy;
+            c.rot += 0.08;
+            if (c.y > h) {
+              c.y = -6;
+              c.x = Math.random() * w;
+            }
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+            ctx.restore();
+          });
+
+          activeStageAnimId = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      /* =====================================================================
+         4. ANIMIERTE CHARAKTER-PARADE ÜBER & UNTER DEM SPIELFELD
+         ===================================================================== */
+      const TOP_ACTORS = [
+        { id: "harry", speed: 1.55, dir: 1, quote: "Wingardium Plätzchenosa! ⚡" },
+        { id: "buzz", speed: 1.75, dir: -1, quote: "Bis zur Bescherung & noch viel weiter! 🚀" },
+        { id: "mickey", speed: 1.35, dir: 1, quote: "Ho-Ho! Frohes Fest! 🎄" }
+      ];
+
+      const BOTTOM_ACTORS = [
+        { id: "marple", speed: 0.95, dir: 1, quote: "Sehr verdächtig, dieser Casi... 🔍" },
+        { id: "olaf", speed: 1.25, dir: -1, quote: "Ich liebe warme Umarmungen! ☃️" },
+        { id: "minion", speed: 1.4, dir: 1, quote: "Bello! Weihnachtskekse! 🍪" },
+        { id: "casi_sneak", speed: 1.65, dir: -1, quote: "Hehe, meins! 😜" }
       ];
 
       const paradeState = {
@@ -1033,9 +1816,9 @@
         topCtx: null,
         bottomCtx: null,
         topW: 360,
-        topH: 44,
+        topH: 40,
         botW: 360,
-        botH: 44,
+        botH: 40,
         topIndex: 0,
         botIndex: 0,
         topX: -70,
@@ -1048,12 +1831,12 @@
         const botBox = document.getElementById("bottomParadeBox");
         if (topBox && topBox.clientWidth > 0) {
           paradeState.topW = topBox.clientWidth;
-          paradeState.topH = topBox.clientHeight || 44;
+          paradeState.topH = topBox.clientHeight || 40;
           paradeState.topCtx = setupHiDPICanvas(paradeState.topCanvas, paradeState.topW, paradeState.topH);
         }
         if (botBox && botBox.clientWidth > 0) {
           paradeState.botW = botBox.clientWidth;
-          paradeState.botH = botBox.clientHeight || 44;
+          paradeState.botH = botBox.clientHeight || 40;
           paradeState.bottomCtx = setupHiDPICanvas(paradeState.bottomCanvas, paradeState.botW, paradeState.botH);
         }
       }
@@ -1063,7 +1846,7 @@
         ctx.font = "700 9.5px 'Nunito', sans-serif";
         const padX = 6;
         const tw = ctx.measureText(text).width + padX * 2;
-        const th = 16;
+        const th = 15;
         const bx = alignRight ? x - tw - 18 : x + 18;
         const clampedX = Math.max(4, Math.min(ctx.canvas.clientWidth - tw - 4, bx));
 
@@ -1087,27 +1870,20 @@
         ctx.translate(x, y);
 
         if (id === "harry") {
-          // Harry Potter fliegt auf dem Zauberbesen mit Gryffindor-Schal & Funken
-          const hover = Math.sin(phase * 2.2) * 3;
-          ctx.translate(0, hover);
-
-          // Zauberfunken hinter dem Besen
+          ctx.translate(0, Math.sin(phase * 2.2) * 3);
           for (let i = 1; i <= 4; i++) {
             ctx.fillStyle = i % 2 === 0 ? "#fde047" : "#38bdf8";
             ctx.beginPath();
             ctx.arc(-dir * (16 + i * 7), Math.sin(phase * 4 + i) * 3, 2.5 - i * 0.4, 0, Math.PI * 2);
             ctx.fill();
           }
-
           ctx.scale(dir, 1);
-          // Besenstiel & Reisig
           ctx.strokeStyle = "#92400e";
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(-22, 6);
           ctx.lineTo(22, 2);
           ctx.stroke();
-
           ctx.fillStyle = "#d97706";
           ctx.beginPath();
           ctx.moveTo(-20, 6);
@@ -1115,8 +1891,6 @@
           ctx.lineTo(-28, 11);
           ctx.closePath();
           ctx.fill();
-
-          // Schwarzer Umhang & Gryffindor-Schal (rot-gold)
           ctx.fillStyle = "#1e293b";
           ctx.beginPath();
           ctx.moveTo(-6, -4);
@@ -1124,46 +1898,25 @@
           ctx.lineTo(6, 5);
           ctx.closePath();
           ctx.fill();
-
           ctx.strokeStyle = "#dc2626";
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(-2, -4);
           ctx.lineTo(-16, -2);
           ctx.stroke();
-          ctx.strokeStyle = "#facc15";
-          ctx.setLineDash([3, 3]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Kopf, verwuschelte Haare, Blitz-Narbe & runde Brille
           ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.arc(4, -9, 7.5, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = "#1c1917";
           ctx.beginPath();
           ctx.arc(3, -11, 8, Math.PI * 0.9, Math.PI * 2.1);
           ctx.fill();
-
-          // Blitz-Narbe
-          ctx.strokeStyle = "#ef4444";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(6, -14);
-          ctx.lineTo(5, -12);
-          ctx.lineTo(7, -11);
-          ctx.stroke();
-
-          // Runde Brille
           ctx.strokeStyle = "#0f172a";
           ctx.lineWidth = 1.3;
           ctx.beginPath();
           ctx.arc(7, -8, 2.5, 0, Math.PI * 2);
           ctx.stroke();
-
-          // Zauberstab nach vorne
           ctx.strokeStyle = "#fde047";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
@@ -1171,12 +1924,8 @@
           ctx.lineTo(20, -7);
           ctx.stroke();
         } else if (id === "buzz") {
-          // Buzz-Lightyear-artiger Space-Ranger im weiß-grünen Anzug mit Weihnachtsmütze
-          const hover = Math.cos(phase * 2.4) * 3;
-          ctx.translate(0, hover);
+          ctx.translate(0, Math.cos(phase * 2.4) * 3);
           ctx.scale(dir, 1);
-
-          // Jetpack-Flügel (lila-grün)
           ctx.fillStyle = "#9333ea";
           ctx.beginPath();
           ctx.moveTo(-8, -4);
@@ -1184,21 +1933,16 @@
           ctx.lineTo(-16, 2);
           ctx.closePath();
           ctx.fill();
-
-          // Weiß-grüner Raumanzug
           ctx.fillStyle = "#f8fafc";
           ctx.beginPath();
           ctx.roundRect(-14, -4, 24, 11, 5);
           ctx.fill();
           ctx.fillStyle = "#22c55e";
           ctx.fillRect(-8, -4, 10, 11);
-
-          // Kopf & Weihnachtsmütze
           ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.arc(10, -7, 6.5, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.moveTo(4, -11);
@@ -1206,55 +1950,26 @@
           ctx.lineTo(6, -19);
           ctx.closePath();
           ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(6, -19, 2.2, 0, Math.PI * 2);
-          ctx.fill();
         } else if (id === "mickey") {
-          // Fröhlicher Maus-Wichtel mit runden Ohren & Weihnachtsmütze
-          const hop = Math.abs(Math.sin(phase * 3)) * 5;
-          ctx.translate(0, -hop);
+          ctx.translate(0, -Math.abs(Math.sin(phase * 3)) * 5);
           ctx.scale(dir, 1);
-
-          // Rote Wichtelhose & gelbe Schuhe
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.roundRect(-7, -2, 14, 10, 4);
           ctx.fill();
-          ctx.fillStyle = "#facc15";
-          ctx.beginPath();
-          ctx.ellipse(-4, 10, 4.5, 2.5, 0, 0, Math.PI * 2);
-          ctx.ellipse(5, 10, 4.5, 2.5, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Kopf & typische runde Ohren
           ctx.fillStyle = "#0f172a";
           ctx.beginPath();
           ctx.arc(0, -9, 7, 0, Math.PI * 2);
           ctx.arc(-6, -16, 4.2, 0, Math.PI * 2);
           ctx.arc(6, -16, 4.2, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.ellipse(2, -8, 5, 4.5, 0, 0, Math.PI * 2);
           ctx.fill();
-
-          // Weihnachtsmütze
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.moveTo(-5, -14);
-          ctx.lineTo(5, -14);
-          ctx.lineTo(-1, -22);
-          ctx.closePath();
-          ctx.fill();
         } else if (id === "marple") {
-          // Miss Marple mit silbernem Dutt, Hütchen, Tweed-Mantel, Strickzeug & Lupe
-          const waddle = Math.sin(phase * 3.5) * 2;
-          ctx.translate(0, Math.abs(waddle) * -0.8);
+          ctx.translate(0, -Math.abs(Math.sin(phase * 3.5)) * 1.6);
           ctx.scale(dir, 1);
-
-          // Tweed-Mantel (warmes Braun-Grau)
           ctx.fillStyle = "#78716c";
           ctx.beginPath();
           ctx.moveTo(-9, 11);
@@ -1263,66 +1978,28 @@
           ctx.lineTo(9, 11);
           ctx.closePath();
           ctx.fill();
-
-          // Rosiger Kopf & silberweißes Haar
           ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.arc(0, -10, 6.5, 0, Math.PI * 2);
           ctx.fill();
-
-          ctx.fillStyle = "#f1f5f9";
-          ctx.beginPath();
-          ctx.arc(-2, -11, 6.8, Math.PI * 0.7, Math.PI * 1.95);
-          ctx.fill();
-
-          // Kleines englisches Hütchen mit roter Beere
           ctx.fillStyle = "#57534e";
           ctx.beginPath();
           ctx.ellipse(0, -16, 8, 2.5, -0.1, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.arc(4, -17, 2, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Lupe in der Hand vorne
           ctx.strokeStyle = "#fde047";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.moveTo(6, -1);
-          ctx.lineTo(12, -5);
-          ctx.stroke();
-          ctx.fillStyle = "#bae6fd";
-          ctx.beginPath();
           ctx.arc(14, -7, 4, 0, Math.PI * 2);
-          ctx.fill();
           ctx.stroke();
         } else if (id === "olaf") {
-          // Olaf-artiger Schneemann mit Karottennase & Zweig-Ärmchen
-          const bounce = Math.abs(Math.sin(phase * 3.6)) * 6;
-          ctx.translate(0, -bounce);
+          ctx.translate(0, -Math.abs(Math.sin(phase * 3.6)) * 6);
           ctx.scale(dir, 1);
-
-          // Schneekugeln
           ctx.fillStyle = "#ffffff";
-          ctx.strokeStyle = "#94a3b8";
-          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(0, 6, 6.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
           ctx.arc(0, -2, 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.beginPath();
           ctx.ellipse(0, -10, 4.5, 5.5, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.stroke();
-
-          // Karottennase
           ctx.fillStyle = "#f97316";
           ctx.beginPath();
           ctx.moveTo(3, -10);
@@ -1330,88 +2007,35 @@
           ctx.lineTo(3, -8);
           ctx.closePath();
           ctx.fill();
-
-          // Winkende Zweig-Arme
-          ctx.strokeStyle = "#78350f";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-4, -2);
-          ctx.lineTo(-11, -8 + Math.sin(phase * 6) * 3);
-          ctx.moveTo(4, -2);
-          ctx.lineTo(11, -8 - Math.sin(phase * 6) * 3);
-          ctx.stroke();
         } else if (id === "minion") {
-          // Gelber Minion-Weihnachtswichtel mit Latzhose, Schutzbrille & Weihnachtsmütze
-          const hop = Math.abs(Math.sin(phase * 4)) * 4;
-          ctx.translate(0, -hop);
+          ctx.translate(0, -Math.abs(Math.sin(phase * 4)) * 4);
           ctx.scale(dir, 1);
-
-          // Gelber Kapsel-Körper
           ctx.fillStyle = "#facc15";
           ctx.beginPath();
           ctx.roundRect(-6, -12, 12, 20, 6);
           ctx.fill();
-
-          // Blaue Latzhose
           ctx.fillStyle = "#1d4ed8";
           ctx.beginPath();
           ctx.roundRect(-6, 0, 12, 8, [0, 0, 5, 5]);
           ctx.fill();
-
-          // Brille
           ctx.fillStyle = "#ffffff";
-          ctx.strokeStyle = "#64748b";
-          ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.arc(2, -6, 3.5, 0, Math.PI * 2);
           ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#0f172a";
-          ctx.beginPath();
-          ctx.arc(3, -6, 1.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Rote Weihnachtsmütze
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.moveTo(-6, -11);
-          ctx.lineTo(6, -11);
-          ctx.lineTo(0, -19);
-          ctx.closePath();
-          ctx.fill();
         } else if (id === "casi_sneak") {
-          // Frechdachs Casi huscht unten durch und klaut ein Plätzchen!
-          const sneak = Math.abs(Math.sin(phase * 4.5)) * 3;
-          ctx.translate(0, -sneak);
+          ctx.translate(0, -Math.abs(Math.sin(phase * 4.5)) * 3);
           ctx.scale(dir, 1);
-
-          // Schwarzer Hoodie
           ctx.fillStyle = "#1e293b";
           ctx.beginPath();
           ctx.roundRect(-7, -2, 14, 12, 4);
           ctx.fill();
-
-          // Großer Kopf + Vollbart + schwarze Basecap
           ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.arc(0, -9, 7.5, 0, Math.PI * 2);
           ctx.fill();
-
-          ctx.fillStyle = "#cbd5e1";
-          ctx.beginPath();
-          ctx.arc(0, -8, 7.5, 0.1 * Math.PI, 0.9 * Math.PI);
-          ctx.fill();
-
           ctx.fillStyle = "#090d16";
           ctx.beginPath();
           ctx.arc(0, -11, 7.8, Math.PI, Math.PI * 2);
-          ctx.fill();
-          ctx.fillRect(0, -12, 11, 2.2);
-
-          // Gemopstes Plätzchen in der Hand
-          ctx.fillStyle = "#d97706";
-          ctx.beginPath();
-          ctx.arc(10, 1, 3.5, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -1420,41 +2044,22 @@
 
       function runParadeLoop() {
         paradeState.phase += 0.05;
-
         if (gameScreen.classList.contains("active") && paradeState.topCtx && paradeState.bottomCtx) {
-          // 1. OBERE PARADE (über dem Spielfeld)
           const tCtx = paradeState.topCtx;
           const tw = paradeState.topW;
           const th = paradeState.topH;
           tCtx.clearRect(0, 0, tw, th);
 
-          // Funkelnde Sterne im oberen Himmel
-          tCtx.fillStyle = "rgba(253, 224, 71, 0.65)";
-          for (let s = 0; s < 8; s++) {
-            const sx = ((s * 67 + paradeState.phase * 4) % tw);
-            const sy = 6 + (s % 3) * 10;
-            tCtx.beginPath();
-            tCtx.arc(sx, sy, 1.4, 0, Math.PI * 2);
-            tCtx.fill();
-          }
-
           const topActor = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
           paradeState.topX += topActor.speed * topActor.dir;
-
-          if (topActor.dir === 1 && paradeState.topX > tw + 90) {
-            paradeState.topIndex++;
-            const next = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
-            paradeState.topX = next.dir === 1 ? -65 : tw + 65;
-          } else if (topActor.dir === -1 && paradeState.topX < -90) {
+          if ((topActor.dir === 1 && paradeState.topX > tw + 90) || (topActor.dir === -1 && paradeState.topX < -90)) {
             paradeState.topIndex++;
             const next = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
             paradeState.topX = next.dir === 1 ? -65 : tw + 65;
           }
-
           drawParadeCharacter(tCtx, topActor.id, paradeState.topX, th * 0.62, topActor.dir, paradeState.phase);
           drawSpeechTag(tCtx, paradeState.topX, th * 0.42, topActor.quote, topActor.dir === -1);
 
-          // 2. UNTERE PARADE (unter dem Spielfeld)
           const bCtx = paradeState.bottomCtx;
           const bw = paradeState.botW;
           const bh = paradeState.botH;
@@ -1462,26 +2067,19 @@
 
           const botActor = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
           paradeState.botX += botActor.speed * botActor.dir;
-
-          if (botActor.dir === 1 && paradeState.botX > bw + 90) {
-            paradeState.botIndex++;
-            const next = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
-            paradeState.botX = next.dir === 1 ? -65 : bw + 65;
-          } else if (botActor.dir === -1 && paradeState.botX < -90) {
+          if ((botActor.dir === 1 && paradeState.botX > bw + 90) || (botActor.dir === -1 && paradeState.botX < -90)) {
             paradeState.botIndex++;
             const next = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
             paradeState.botX = next.dir === 1 ? -65 : bw + 65;
           }
-
           drawParadeCharacter(bCtx, botActor.id, paradeState.botX, bh * 0.68, botActor.dir, paradeState.phase);
           drawSpeechTag(bCtx, paradeState.botX, bh * 0.36, botActor.quote, botActor.dir === -1);
         }
-
         requestAnimationFrame(runParadeLoop);
       }
 
       /* =====================================================================
-         3. WEB AUDIO API WEIHNACHTSMUSIK & SOUNDEFFEKTE
+         5. WEB AUDIO API WEIHNACHTSMUSIK & BONUS-SOUNDEFFEKTE
          ===================================================================== */
       class SoundEngine {
         constructor() {
@@ -1514,11 +2112,8 @@
 
         toggleMute() {
           this.muted = !this.muted;
-          if (this.muted) {
-            this.stopMusic();
-          } else {
-            this.unlock();
-          }
+          if (this.muted) this.stopMusic();
+          else this.unlock();
           const icon = this.muted ? "🔇" : "🔊";
           document.getElementById("muteBtnStart").textContent = icon;
           document.getElementById("muteBtnGame").textContent = icon;
@@ -1550,7 +2145,7 @@
               return;
             }
             const [freq, dur] = this.melody[this.noteIdx % this.melody.length];
-            this.tone(freq, dur * 0.88, "triangle", 0.032, 0);
+            this.tone(freq, dur * 0.88, "triangle", 0.028, 0);
             this.noteIdx++;
             this.bgmTimer = setTimeout(step, dur * 1050);
           };
@@ -1576,10 +2171,33 @@
           this.tone(root * 1.5, 0.24, "sine", 0.11, 0.14);
         }
 
+        playBonusExplosion() {
+          [587.33, 783.99, 987.77, 1318.5].forEach((f, i) => {
+            this.tone(f, 0.22, "triangle", 0.12, i * 0.06);
+          });
+        }
+
         playCasiLaugh() {
           [560, 460, 600, 480, 660, 500].forEach((f, i) => {
             this.tone(f, 0.1, "square", 0.055, i * 0.08);
           });
+        }
+
+        playSnowballSplat() {
+          this.tone(180, 0.12, "triangle", 0.14, 0);
+          this.tone(110, 0.18, "sawtooth", 0.11, 0.04);
+        }
+
+        playChiliWhistle() {
+          this.tone(520, 0.14, "sine", 0.1, 0);
+          this.tone(780, 0.16, "sine", 0.1, 0.12);
+          this.tone(1180, 0.25, "sine", 0.1, 0.24);
+        }
+
+        playBoing() {
+          this.tone(240, 0.1, "sine", 0.12, 0);
+          this.tone(480, 0.12, "sine", 0.12, 0.06);
+          this.tone(720, 0.18, "sine", 0.12, 0.12);
         }
 
         playTickWarning() {
@@ -1608,19 +2226,33 @@
       const sound = new SoundEngine();
 
       /* =====================================================================
-         4. GESTRICHEN SCHARFE 3D-WEIHNACHTSKARTEN & CASI-FALLE
+         6. 3D-WEIHNACHTSKARTEN, CASI-FALLE & 4 GLITZERNDE BONUS-ITEMS
+         Typ 0..5: Standard-Plätzchen
+         Typ 6: Frechdachs Casi (-150 Pkt Falle)
+         Typ 7: Zuckerstangen-Rakete (Zeile + Spalte abräumen)
+         Typ 8: Goldstern-Superbombe (3x3 Explosion + alle Casis weg)
+         Typ 9: Gabi-Extraleben-Herz (+1 Leben oder +400 Pkt)
+         Typ 10: Schneekugel-Magnet (Räumt häufigste Plätzchenfarbe ab)
          ===================================================================== */
       const TILE_TYPES = [
-        { id: 0, bgTop: "#ff4d6d", bgBot: "#9b0022", border: "#ffe4e6" }, // Zuckerstange
-        { id: 1, bgTop: "#10b981", bgBot: "#064e3b", border: "#d1fae5" }, // Tannenbaum
-        { id: 2, bgTop: "#facc15", bgBot: "#92400e", border: "#fef9c3" }, // Goldglocke
-        { id: 3, bgTop: "#38bdf8", bgBot: "#1e3a8a", border: "#e0f2fe" }, // Eiskristall
-        { id: 4, bgTop: "#d97706", bgBot: "#451a03", border: "#fde68a" }, // Lebkuchenmann
-        { id: 5, bgTop: "#d946ef", bgBot: "#581c87", border: "#fae8ff" }, // Geschenk
-        { id: 6, bgTop: "#334155", bgBot: "#090d16", border: "#ff2a55", isCasi: true } // Casi -150
+        { id: 0, bgTop: "#ff4d6d", bgBot: "#9b0022", border: "#ffe4e6" },
+        { id: 1, bgTop: "#10b981", bgBot: "#064e3b", border: "#d1fae5" },
+        { id: 2, bgTop: "#facc15", bgBot: "#92400e", border: "#fef9c3" },
+        { id: 3, bgTop: "#38bdf8", bgBot: "#1e3a8a", border: "#e0f2fe" },
+        { id: 4, bgTop: "#d97706", bgBot: "#451a03", border: "#fde68a" },
+        { id: 5, bgTop: "#d946ef", bgBot: "#581c87", border: "#fae8ff" },
+        { id: 6, bgTop: "#334155", bgBot: "#090d16", border: "#ff2a55", isCasi: true },
+        { id: 7, bgTop: "#ef4444", bgBot: "#7f1d1d", border: "#fde047", isBonus: true },
+        { id: 8, bgTop: "#fde047", bgBot: "#b45309", border: "#ffffff", isBonus: true },
+        { id: 9, bgTop: "#f43f5e", bgBot: "#881337", border: "#fef08a", isBonus: true },
+        { id: 10, bgTop: "#38bdf8", bgBot: "#0369a1", border: "#fde047", isBonus: true }
       ];
 
-      function drawTile(ctx, x, y, size, typeId, isSelected) {
+      function isBonusTile(t) {
+        return t >= 7 && t <= 10;
+      }
+
+      function drawTile(ctx, x, y, size, typeId, isSelected, pulsePhase = 0) {
         const pad = 2.5;
         const rx = x + pad;
         const ry = y + pad;
@@ -1631,14 +2263,11 @@
         if (!def) return;
 
         ctx.save();
-
-        // 3D-Sockel
         ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
         ctx.beginPath();
         ctx.roundRect(rx, ry + 2.5, rw, rh, r);
         ctx.fill();
 
-        // 3D-Karten-Verlauf
         const grad = ctx.createLinearGradient(rx, ry, rx, ry + rh);
         grad.addColorStop(0, def.bgTop);
         grad.addColorStop(1, def.bgBot);
@@ -1647,15 +2276,19 @@
         ctx.roundRect(rx, ry, rw, rh, r);
         ctx.fill();
 
-        // Glanzbogen oben
         ctx.fillStyle = "rgba(255, 255, 255, 0.26)";
         ctx.beginPath();
         ctx.roundRect(rx + 2.5, ry + 2, rw - 5, rh * 0.34, r * 0.7);
         ctx.fill();
 
-        // Rahmen
-        ctx.lineWidth = isSelected ? 3.2 : 1.8;
-        ctx.strokeStyle = isSelected ? "#ffffff" : def.border;
+        // Goldener Schimmer für Bonus-Items
+        if (def.isBonus) {
+          ctx.lineWidth = 2.6 + Math.sin(pulsePhase * 4) * 0.7;
+          ctx.strokeStyle = "#fde047";
+        } else {
+          ctx.lineWidth = isSelected ? 3.2 : 1.8;
+          ctx.strokeStyle = isSelected ? "#ffffff" : def.border;
+        }
         ctx.beginPath();
         ctx.roundRect(rx, ry, rw, rh, r);
         ctx.stroke();
@@ -1673,11 +2306,9 @@
           ctx.arc(cx, cy - s * 0.25, s * 0.42, Math.PI, 0);
           ctx.lineTo(cx + s * 0.42, cy + s * 0.72);
           ctx.stroke();
-
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = s * 0.42;
           ctx.stroke();
-
           ctx.strokeStyle = "#ff1744";
           ctx.setLineDash([s * 0.28, s * 0.28]);
           ctx.stroke();
@@ -1693,10 +2324,8 @@
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
-
           ctx.fillStyle = "#78350f";
           ctx.fillRect(cx - s * 0.18, cy + s * 0.55, s * 0.36, s * 0.32);
-
           ctx.fillStyle = "#fde047";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.85, s * 0.22, 0, Math.PI * 2);
@@ -1712,7 +2341,6 @@
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
-
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.65, s * 0.22, 0, Math.PI * 2);
@@ -1747,7 +2375,6 @@
           ctx.arc(cx, cy - s * 0.52, s * 0.38, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-
           ctx.fillStyle = "#ff1744";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.05, s * 0.1, 0, Math.PI * 2);
@@ -1761,7 +2388,6 @@
           ctx.roundRect(cx - s * 0.68, cy - s * 0.52, s * 1.36, s * 1.22, 6);
           ctx.fill();
           ctx.stroke();
-
           ctx.fillStyle = "#facc15";
           ctx.fillRect(cx - s * 0.16, cy - s * 0.52, s * 0.32, s * 1.22);
           ctx.fillRect(cx - s * 0.68, cy - s * 0.05, s * 1.36, s * 0.3);
@@ -1770,22 +2396,18 @@
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.08, s * 0.58, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = "#cbd5e1";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.02, s * 0.58, 0.1 * Math.PI, 0.9 * Math.PI);
           ctx.fill();
-
           ctx.fillStyle = "#090d16";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.2, s * 0.6, Math.PI, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.12, s * 0.25, 0, Math.PI);
           ctx.fill();
-
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.roundRect(cx - s * 0.8, cy + s * 0.42, s * 1.6, s * 0.48, 5);
@@ -1795,41 +2417,98 @@
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("-150", cx, cy + s * 0.67);
+        } else if (typeId === 7) {
+          // BONUS 1: Zuckerstangen-Rakete (Kreuz-Abräumer)
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - s * 0.95);
+          ctx.lineTo(cx + s * 0.48, cy - s * 0.2);
+          ctx.lineTo(cx + s * 0.35, cy + s * 0.65);
+          ctx.lineTo(cx - s * 0.35, cy + s * 0.65);
+          ctx.lineTo(cx - s * 0.48, cy - s * 0.2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - s * 0.95);
+          ctx.lineTo(cx + s * 0.42, cy - s * 0.28);
+          ctx.lineTo(cx - s * 0.42, cy - s * 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.moveTo(cx - s * 0.25, cy + s * 0.65);
+          ctx.lineTo(cx, cy + s * 1.05);
+          ctx.lineTo(cx + s * 0.25, cy + s * 0.65);
+          ctx.closePath();
+          ctx.fill();
+        } else if (typeId === 8) {
+          // BONUS 2: Goldstern-Superbombe (3x3 Explosion)
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#78350f";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? s * 0.95 : s * 0.44;
+            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+            const px = cx + Math.cos(ang) * rad;
+            const py = cy + Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (typeId === 9) {
+          // BONUS 3: Gabi-Extraleben-Herz
+          ctx.fillStyle = "#fef08a";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + s * 0.78);
+          ctx.bezierCurveTo(cx - s * 1.1, cy + s * 0.1, cx - s * 0.95, cy - s * 0.78, cx, cy - s * 0.25);
+          ctx.bezierCurveTo(cx + s * 0.95, cy - s * 0.78, cx + s * 1.1, cy + s * 0.1, cx, cy + s * 0.78);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#be123c";
+          ctx.font = `900 ${Math.max(9, Math.floor(size * 0.22))}px 'Nunito', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("+1", cx, cy);
+        } else if (typeId === 10) {
+          // BONUS 4: Schneekugel-Magnet
+          ctx.fillStyle = "#e0f2fe";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy - s * 0.1, s * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.roundRect(cx - s * 0.55, cy + s * 0.52, s * 1.1, s * 0.34, 4);
+          ctx.fill();
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.arc(cx - s * 0.2, cy - s * 0.2, s * 0.14, 0, Math.PI * 2);
+          ctx.arc(cx + s * 0.22, cy - s * 0.05, s * 0.12, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         ctx.restore();
       }
 
       /* =====================================================================
-         5. SPIELLOGIK, 10-SEKUNDEN-COUNTDOWN PRO ZUG & HIGHSCORES
+         7. SPIELLOGIK, BONUS-ITEMS, 10-SEKUNDEN-COUNTDOWN & HIGHSCORES
          ===================================================================== */
       const ROWS = 7;
       const COLS = 7;
       const TURN_TIME_LIMIT = 10.0;
-      const STORAGE_KEY = "weihnachts_chaos_highscores_v5";
-
-      const CUTSCENES = [
-        {
-          title: "🎉 Level 1 geschafft – Zimtstern-Rettung!",
-          prop: "🍪",
-          text: "Jana und Gabi jubeln! Frechdachs Casi wollte heimlich die Zimtsterne stibitzen, ist aber auf einer Zuckerguss-Spur ausgerutscht!"
-        },
-        {
-          title: "❄️ Level 2 geschafft – Schneeball-Volltreffer!",
-          prop: "❄️",
-          text: "Gabi zaubert mit ihrem Strickpullover warme Kakao-Power! Casi duckt sich zu spät und bekommt einen Mini-Schneeball direkt auf die Basecap!"
-        },
-        {
-          title: "🎄 Level 3 geschafft – Lametta-Chaos!",
-          prop: "🎄",
-          text: "Jana hat alle Plätzchen in Sicherheit gebracht! Casi hat sich beim Naschen komplett in goldenem Lametta eingewickelt!"
-        },
-        {
-          title: "⭐ Level geschafft – Weihnachts-Champions!",
-          prop: "⭐",
-          text: "Sensationell! Selbst Casis freche Tricks können euch nicht aufhalten. Auf ins nächste Level!"
-        }
-      ];
+      const STORAGE_KEY = "weihnachts_chaos_highscores_v7";
 
       const state = {
         level: 1,
@@ -1841,12 +2520,16 @@
         board: [],
         selected: null,
         locked: false,
+        janaBoltUsed: false,
+        gabiTimeUsed: false,
         shuffleUsed: false,
         cellSize: 42,
         turnTimeLeft: TURN_TIME_LIMIT,
         timerRunning: false,
         lastTick: 0,
-        lastWarnSec: 4
+        lastWarnSec: 4,
+        currentCutsceneId: "snowball",
+        pulsePhase: 0
       };
 
       const startScreen = document.getElementById("startScreen");
@@ -1867,7 +2550,6 @@
         return ctx;
       }
 
-      /* Schneefall im Hintergrund */
       function initSnowBackground() {
         const snowCanvas = document.getElementById("snowCanvas");
         const app = document.getElementById("app");
@@ -1907,7 +2589,6 @@
         renderSnow();
       }
 
-      /* Highscores (Top 10, zu Beginn leer, max. 4 Buchstaben) */
       function loadHighscores() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1950,7 +2631,6 @@
         });
       }
 
-      /* 10-Sekunden Zug-Timer Logik */
       function resetTurnTimer() {
         state.turnTimeLeft = TURN_TIME_LIMIT;
         state.lastWarnSec = 4;
@@ -2020,7 +2700,6 @@
         requestAnimationFrame(runGameTimerLoop);
       }
 
-      /* Exakte Restplatz-Berechnung für das 7x7 Spielfeld + Parade-Leisten */
       function resizeBoard() {
         resizeParadeCanvases();
         const container = document.getElementById("boardContainer");
@@ -2036,6 +2715,11 @@
 
       function randomNormalTile() {
         return Math.floor(Math.random() * 6);
+      }
+
+      function randomBonusTile() {
+        const bonuses = [7, 8, 9, 10];
+        return bonuses[Math.floor(Math.random() * bonuses.length)];
       }
 
       function createBoard() {
@@ -2055,6 +2739,12 @@
           state.board.push(row);
         }
         spawnCasiTiles(2);
+        // 1 glitzerndes Bonus-Item direkt zum Start ins Feld setzen
+        const br = Math.floor(Math.random() * ROWS);
+        const bc = Math.floor(Math.random() * COLS);
+        if (state.board[br][bc] !== 6) {
+          state.board[br][bc] = randomBonusTile();
+        }
       }
 
       function spawnCasiTiles(count) {
@@ -2064,7 +2754,7 @@
           tries++;
           const r = Math.floor(Math.random() * ROWS);
           const c = Math.floor(Math.random() * COLS);
-          if (state.board[r][c] !== 6) {
+          if (state.board[r][c] < 6) {
             state.board[r][c] = 6;
             placed++;
           }
@@ -2078,7 +2768,7 @@
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             const isSel = state.selected && state.selected.r === r && state.selected.c === c;
-            drawTile(boardCtx, c * state.cellSize, r * state.cellSize, state.cellSize, state.board[r][c], isSel);
+            drawTile(boardCtx, c * state.cellSize, r * state.cellSize, state.cellSize, state.board[r][c], isSel, state.pulsePhase);
           }
         }
       }
@@ -2124,49 +2814,185 @@
         drawBoard();
       }
 
-      /* Match-Erkennung */
+      /* =====================================================================
+         BONUS-ITEM AKTIVIERUNG AUF DEM SPIELFELD (ANTIPPEN ODER TAUSCHEN)
+         ===================================================================== */
+      function activateBonusTile(r, c, clientX, clientY) {
+        const type = state.board[r][c];
+        if (!isBonusTile(type) || state.locked) return;
+
+        state.locked = true;
+        state.selected = null;
+        sound.playBonusExplosion();
+
+        let bonusPts = 0;
+
+        if (type === 7) {
+          // ZUCKERSTANGEN-RAKETE: Komplettes Kreuz (Zeile r & Spalte c)
+          for (let cc = 0; cc < COLS; cc++) state.board[r][cc] = -1;
+          for (let rr = 0; rr < ROWS; rr++) state.board[rr][c] = -1;
+          bonusPts = 280;
+          showFloatingText("🚀 Raketen-Kreuz! +280", clientX - 45, clientY - 16, "#fde047");
+          setHelperMessage("jana", "Jana: „BOOM! Zuckerstangen-Rakete räumt Zeile & Spalte ab!“");
+        } else if (type === 8) {
+          // GOLDSTERN-SUPERBOMBE: 3x3 Explosion + alle Casis weg
+          for (let rr = Math.max(0, r - 1); rr <= Math.min(ROWS - 1, r + 1); rr++) {
+            for (let cc = Math.max(0, c - 1); cc <= Math.min(COLS - 1, c + 1); cc++) {
+              state.board[rr][cc] = -1;
+            }
+          }
+          for (let rr = 0; rr < ROWS; rr++) {
+            for (let cc = 0; cc < COLS; cc++) {
+              if (state.board[rr][cc] === 6) state.board[rr][cc] = randomNormalTile();
+            }
+          }
+          bonusPts = 360;
+          showFloatingText("🌟 Superbombe! +360", clientX - 45, clientY - 16, "#fde047");
+          setHelperMessage("jana", "Jana: „Goldstern-Explosion! Alle Casi-Fallen verjagt!“");
+        } else if (type === 9) {
+          // GABI-EXTRALEBEN-HERZ
+          state.board[r][c] = -1;
+          if (state.lives < 3) {
+            state.lives++;
+            bonusPts = 200;
+            showFloatingText("💖 +1 Extraleben!", clientX - 45, clientY - 16, "#f43f5e");
+            setHelperMessage("gabi", "Gabi: „Juhu! Ein Extra-Herz für uns gesichert!“");
+          } else {
+            bonusPts = 420;
+            showFloatingText("💖 Volle Herzen! +420", clientX - 45, clientY - 16, "#f43f5e");
+            setHelperMessage("gabi", "Gabi: „Alle Herzen voll – dafür gibt's +420 Bonuspunkte!“");
+          }
+        } else if (type === 10) {
+          // SCHNEEKUGEL-MAGNET: Räumt häufigste Plätzchen-Sorte komplett ab
+          state.board[r][c] = -1;
+          const counts = [0, 0, 0, 0, 0, 0];
+          for (let rr = 0; rr < ROWS; rr++) {
+            for (let cc = 0; cc < COLS; cc++) {
+              const v = state.board[rr][cc];
+              if (v >= 0 && v <= 5) counts[v]++;
+            }
+          }
+          let bestType = 0;
+          for (let i = 1; i < 6; i++) {
+            if (counts[i] > counts[bestType]) bestType = i;
+          }
+          for (let rr = 0; rr < ROWS; rr++) {
+            for (let cc = 0; cc < COLS; cc++) {
+              if (state.board[rr][cc] === bestType) state.board[rr][cc] = -1;
+            }
+          }
+          bonusPts = 320;
+          showFloatingText("🔮 Schneekugel-Magnet! +320", clientX - 50, clientY - 16, "#38bdf8");
+          setHelperMessage("gabi", "Gabi: „Die Schneekugel saugt alle gleichen Plätzchen ein!“");
+        }
+
+        state.score += bonusPts;
+        state.levelScore += bonusPts;
+        resetTurnTimer();
+        updateHUD();
+        drawBoard();
+
+        setTimeout(() => {
+          dropAndRefillBoard();
+          drawBoard();
+          setTimeout(() => resolveMatches(null, null, 1), 200);
+        }, 220);
+      }
+
+      function dropAndRefillBoard() {
+        for (let c = 0; c < COLS; c++) {
+          let writeRow = ROWS - 1;
+          for (let r = ROWS - 1; r >= 0; r--) {
+            if (state.board[r][c] !== -1) {
+              state.board[writeRow][c] = state.board[r][c];
+              writeRow--;
+            }
+          }
+          for (let r = writeRow; r >= 0; r--) {
+            const flat = state.board.flat();
+            const currentCasi = flat.filter((v) => v === 6).length;
+            const currentBonus = flat.filter((v) => isBonusTile(v)).length;
+
+            if (currentCasi < 2 && Math.random() < 0.07) {
+              state.board[r][c] = 6;
+            } else if (currentBonus < 2 && Math.random() < 0.06) {
+              state.board[r][c] = randomBonusTile();
+            } else {
+              state.board[r][c] = randomNormalTile();
+            }
+          }
+        }
+      }
+
       function findMatches() {
         const matched = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
         let found = false;
+        let maxRun = 0;
 
         for (let r = 0; r < ROWS; r++) {
-          for (let c = 0; c < COLS - 2; c++) {
+          let c = 0;
+          while (c < COLS) {
             const t = state.board[r][c];
-            if (t >= 0 && t <= 5 && state.board[r][c + 1] === t && state.board[r][c + 2] === t) {
-              matched[r][c] = matched[r][c + 1] = matched[r][c + 2] = true;
-              found = true;
+            if (t >= 0 && t <= 5) {
+              let end = c + 1;
+              while (end < COLS && state.board[r][end] === t) end++;
+              const len = end - c;
+              if (len >= 3) {
+                found = true;
+                maxRun = Math.max(maxRun, len);
+                for (let k = c; k < end; k++) matched[r][k] = true;
+              }
+              c = end;
+            } else {
+              c++;
             }
           }
         }
 
         for (let c = 0; c < COLS; c++) {
-          for (let r = 0; r < ROWS - 2; r++) {
+          let r = 0;
+          while (r < ROWS) {
             const t = state.board[r][c];
-            if (t >= 0 && t <= 5 && state.board[r + 1][c] === t && state.board[r + 2][c] === t) {
-              matched[r][c] = matched[r + 1][c] = matched[r + 2][c] = true;
-              found = true;
+            if (t >= 0 && t <= 5) {
+              let end = r + 1;
+              while (end < ROWS && state.board[end][c] === t) end++;
+              const len = end - r;
+              if (len >= 3) {
+                found = true;
+                maxRun = Math.max(maxRun, len);
+                for (let k = r; k < end; k++) matched[k][c] = true;
+              }
+              r = end;
+            } else {
+              r++;
             }
           }
         }
 
-        return found ? matched : null;
+        return found ? { matched, maxRun } : null;
       }
 
       function resolveMatches(clientX, clientY, combo = 1) {
-        const matched = findMatches();
-        if (!matched) {
+        const res = findMatches();
+        if (!res) {
           state.locked = false;
           checkEndOfTurn();
           return;
         }
 
+        const { matched, maxRun } = res;
         sound.playMatch(combo);
 
         let count = 0;
+        let spawnBonusCell = null;
+
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             if (matched[r][c]) {
               count++;
+              if (maxRun >= 4 && !spawnBonusCell) {
+                spawnBonusCell = { r, c };
+              }
               state.board[r][c] = -1;
               [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
                 const nr = r + dr, nc = c + dc;
@@ -2179,6 +3005,12 @@
           }
         }
 
+        // Bei 4er/5er-Kombo entsteht ein glitzerndes Bonus-Item!
+        if (spawnBonusCell) {
+          state.board[spawnBonusCell.r][spawnBonusCell.c] = randomBonusTile();
+          setHelperMessage("jana", "Jana: „4er-Kombo! Ein glitzerndes Bonus-Item ist erschienen!“");
+        }
+
         const gained = count * 45 + (count > 3 ? (count - 3) * 60 : 0);
         state.score += gained;
         state.levelScore += gained;
@@ -2189,23 +3021,7 @@
         }
 
         setTimeout(() => {
-          for (let c = 0; c < COLS; c++) {
-            let writeRow = ROWS - 1;
-            for (let r = ROWS - 1; r >= 0; r--) {
-              if (state.board[r][c] !== -1) {
-                state.board[writeRow][c] = state.board[r][c];
-                writeRow--;
-              }
-            }
-            for (let r = writeRow; r >= 0; r--) {
-              const currentCasi = state.board.flat().filter((v) => v === 6).length;
-              if (currentCasi < 2 && Math.random() < 0.08) {
-                state.board[r][c] = 6;
-              } else {
-                state.board[r][c] = randomNormalTile();
-              }
-            }
-          }
+          dropAndRefillBoard();
           drawBoard();
           setTimeout(() => resolveMatches(null, null, combo + 1), 210);
         }, 190);
@@ -2223,6 +3039,16 @@
         if (state.board[r2][c2] === 6) {
           triggerCasiPenalty(r2, c2, clientX, clientY);
           state.selected = null;
+          return;
+        }
+
+        // Bonus-Item direkt beim Verschieben zünden!
+        if (isBonusTile(state.board[r1][c1])) {
+          activateBonusTile(r1, c1, clientX, clientY);
+          return;
+        }
+        if (isBonusTile(state.board[r2][c2])) {
+          activateBonusTile(r2, c2, clientX, clientY);
           return;
         }
 
@@ -2283,11 +3109,16 @@
         const modal = document.getElementById("cutsceneModal");
         const sceneIdx = state.level - 1;
         const scene = CUTSCENES[sceneIdx % CUTSCENES.length];
+        state.currentCutsceneId = scene.id;
+
         document.getElementById("cutsceneTitle").textContent = scene.title;
-        document.getElementById("cutsceneProp").textContent = scene.prop;
         document.getElementById("cutsceneText").textContent = scene.text;
         document.getElementById("nextLevelBtn").textContent = `Weiter zu Level ${state.level + 1} ▶`;
+
         modal.classList.add("active");
+        requestAnimationFrame(() => {
+          startLevelCartoon(scene.id);
+        });
       }
 
       function openGameOver() {
@@ -2297,18 +3128,35 @@
         document.getElementById("finalScoreDisplay").textContent = state.score.toLocaleString("de-DE");
         document.getElementById("playerNameInput").value = "";
         modal.classList.add("active");
+        requestAnimationFrame(() => {
+          startGameOverShow();
+        });
       }
 
       function startLevel(lvl) {
+        stopStageCartoon();
         state.level = lvl;
         state.levelScore = 0;
         state.targetScore = 600 + (lvl - 1) * 350;
         state.moves = 18 + Math.min(8, lvl);
         state.selected = null;
         state.locked = false;
+
+        state.janaBoltUsed = false;
+        state.gabiTimeUsed = false;
         state.shuffleUsed = false;
-        document.getElementById("shuffleBtn").disabled = false;
-        document.getElementById("shuffleBtn").textContent = "🔄 Mischen (1x)";
+
+        const janaBtn = document.getElementById("janaBoltBtn");
+        const gabiBtn = document.getElementById("gabiTimeBtn");
+        const shufBtn = document.getElementById("shuffleBtn");
+
+        janaBtn.disabled = false;
+        janaBtn.textContent = "⚡ Jana-Blitz (1x)";
+        gabiBtn.disabled = false;
+        gabiBtn.textContent = "⏳ Gabi-Uhr (1x)";
+        shufBtn.disabled = false;
+        shufBtn.textContent = "🔄 Mischen (1x)";
+
         createBoard();
         updateHUD();
         requestAnimationFrame(() => {
@@ -2316,7 +3164,7 @@
           paradeState.topX = -65;
           paradeState.botX = -65;
         });
-        setHelperMessage("jana", `Jana: „Level ${lvl}: Sammle ${state.targetScore} Punkte (10s pro Zug)!“`);
+        setHelperMessage("jana", `Jana: „Level ${lvl}: Sammle ${state.targetScore} Punkte & nutze glitzernde Bonus-Items!“`);
         resetTurnTimer();
         state.timerRunning = true;
       }
@@ -2348,9 +3196,16 @@
         const pos = getCellFromEvent(e);
         if (pos.r < 0 || pos.r >= ROWS || pos.c < 0 || pos.c >= COLS) return;
 
-        if (state.board[pos.r][pos.c] === 6) {
+        const tile = state.board[pos.r][pos.c];
+        if (tile === 6) {
           triggerCasiPenalty(pos.r, pos.c, pos.clientX, pos.clientY);
           state.selected = null;
+          return;
+        }
+
+        // Glitzerndes Bonus-Item direkt durch Antippen auslösen!
+        if (isBonusTile(tile)) {
+          activateBonusTile(pos.r, pos.c, pos.clientX, pos.clientY);
           return;
         }
 
@@ -2395,12 +3250,82 @@
         touchStart = null;
       });
 
-      /* Button-Events */
+      /* 3 Bonus-Buttons unter dem Spielfeld */
+      document.getElementById("janaBoltBtn").addEventListener("click", () => {
+        if (state.janaBoltUsed || state.locked) return;
+        state.janaBoltUsed = true;
+        const btn = document.getElementById("janaBoltBtn");
+        btn.disabled = true;
+        btn.textContent = "⚡ Verbraucht";
+
+        sound.playBonusExplosion();
+        // Verjagt alle Casi-Fallen & setzt 1 Bonus-Item aufs Brett
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (state.board[r][c] === 6) state.board[r][c] = randomNormalTile();
+          }
+        }
+        const rr = Math.floor(Math.random() * ROWS);
+        const cc = Math.floor(Math.random() * COLS);
+        state.board[rr][cc] = randomBonusTile();
+        state.score += 150;
+        state.levelScore += 150;
+        updateHUD();
+        drawBoard();
+
+        const rect = boardCanvas.getBoundingClientRect();
+        showFloatingText("⚡ Jana-Blitz! +150", rect.left + rect.width * 0.3, rect.top + rect.height * 0.4, "#38bdf8");
+        setHelperMessage("jana", "Jana: „Blitzschlag! Alle Casis weg & ein Bonus-Item gezaubert!“");
+      });
+
+      document.getElementById("gabiTimeBtn").addEventListener("click", () => {
+        if (state.gabiTimeUsed || state.locked) return;
+        state.gabiTimeUsed = true;
+        const btn = document.getElementById("gabiTimeBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ Verbraucht";
+
+        sound.playMatch(2);
+        state.turnTimeLeft = Math.min(TURN_TIME_LIMIT + 5, state.turnTimeLeft + 6.0);
+        state.moves += 2;
+        updateTimerUI();
+        updateHUD();
+
+        const rect = boardCanvas.getBoundingClientRect();
+        showFloatingText("⏳ +6 Sek. & +2 Züge!", rect.left + rect.width * 0.25, rect.top + rect.height * 0.4, "#34d399");
+        setHelperMessage("gabi", "Gabi: „Weihnachtsmagie! +6 Sekunden Zeit & +2 extra Züge!“");
+      });
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        if (state.shuffleUsed || state.locked) return;
+        state.shuffleUsed = true;
+        const btn = document.getElementById("shuffleBtn");
+        btn.disabled = true;
+        btn.textContent = "🔄 Verbraucht";
+
+        sound.playSwap();
+        createBoard();
+        // Beim Mischen alle Casi-Fallen entfernen
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (state.board[r][c] === 6) state.board[r][c] = randomNormalTile();
+          }
+        }
+        drawBoard();
+        setHelperMessage("gabi", "Gabi: „Alle Plätzchen frisch gemischt – ganz ohne Casi!“");
+      });
+
+      /* Menü- & Modal-Events */
       document.getElementById("startBtn").addEventListener("click", startNewGame);
       document.getElementById("muteBtnStart").addEventListener("click", () => sound.toggleMute());
       document.getElementById("muteBtnGame").addEventListener("click", () => sound.toggleMute());
 
+      document.getElementById("replayCutsceneBtn").addEventListener("click", () => {
+        startLevelCartoon(state.currentCutsceneId);
+      });
+
       document.getElementById("nextLevelBtn").addEventListener("click", () => {
+        stopStageCartoon();
         document.getElementById("cutsceneModal").classList.remove("active");
         startLevel(state.level + 1);
       });
@@ -2411,25 +3336,16 @@
       });
 
       document.getElementById("saveScoreBtn").addEventListener("click", () => {
+        stopStageCartoon();
         saveHighscore(nameInput.value, state.score);
         document.getElementById("gameOverModal").classList.remove("active");
         gameScreen.classList.remove("active");
         startScreen.classList.add("active");
       });
 
-      document.getElementById("shuffleBtn").addEventListener("click", () => {
-        if (state.shuffleUsed || state.locked) return;
-        state.shuffleUsed = true;
-        document.getElementById("shuffleBtn").disabled = true;
-        document.getElementById("shuffleBtn").textContent = "🔄 Verbraucht";
-        sound.playSwap();
-        createBoard();
-        drawBoard();
-        setHelperMessage("gabi", "Gabi: „Alle Plätzchen neu gemischt!“");
-      });
-
       document.getElementById("quitBtn").addEventListener("click", () => {
         state.timerRunning = false;
+        stopStageCartoon();
         gameScreen.classList.remove("active");
         startScreen.classList.add("active");
       });
@@ -2450,3 +3366,4 @@
   </script>
 </body>
 </html>
+```
