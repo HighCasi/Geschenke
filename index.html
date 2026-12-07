@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Weihnachts-Plätzchen Chaos – Jana, Casi & Gabi</title>
+  <title>Weihnachts-Plätzchen Chaos – Disney-3D Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,15 +14,15 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html, body {
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at top, #1b4370 0%, #0d213d 55%, #071224 100%);
-      color: #fff;
+      background: radial-gradient(circle at 50% 8%, #1e4b82 0%, #0d213d 55%, #050c18 100%);
+      color: #ffffff;
     }
 
     #app {
@@ -32,26 +34,44 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: env(safe-area-inset-top, 8px) 10px env(safe-area-inset-bottom, 8px) 10px;
+      padding: env(safe-area-inset-top, 4px) 8px env(safe-area-inset-bottom, 5px) 8px;
       overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
     }
 
-    /* Schneeflocken */
-    .snow-layer {
+    /* Schneefall Hintergrund */
+    #snowCanvas {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
-      overflow: hidden;
     }
-    .snowflake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.75);
-      animation: fall linear infinite;
+
+    /* Weihnachts-Lichterkette oben */
+    .fairy-lights {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 2px 4px 2px;
+      flex-shrink: 0;
     }
-    @keyframes fall {
-      to { transform: translateY(105dvh) rotate(360deg); }
+    .bulb {
+      width: 8px;
+      height: 10px;
+      border-radius: 50%;
+      animation: bulbGlow 1.5s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 10px #34d399; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.05s; }
+    @keyframes bulbGlow {
+      0% { opacity: 0.55; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
     }
 
     /* Screens */
@@ -59,188 +79,288 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      height: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
     }
     .screen.active {
       display: flex;
     }
 
-    /* Startseite */
+    /* Startscreen Titel & Audio-Button */
     .title-banner {
+      position: relative;
       text-align: center;
-      margin-top: 6px;
-      background: linear-gradient(135deg, #c62828, #8e0000);
-      border: 3px solid #ffd54f;
-      border-radius: 20px;
-      padding: 10px 14px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      background: linear-gradient(160deg, #dc2626 0%, #991b1b 60%, #7f1d1d 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 18px;
+      padding: 7px 38px 7px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.35);
       width: 100%;
+      flex-shrink: 0;
     }
     .title-banner h1 {
-      font-size: clamp(1.2rem, 5vw, 1.55rem);
-      color: #ffe082;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-      letter-spacing: 0.5px;
+      font-size: clamp(1.05rem, 4.4vw, 1.38rem);
+      color: #fef08a;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.3px;
     }
     .title-banner p {
-      font-size: 0.82rem;
-      color: #fff8e1;
+      font-size: 0.74rem;
+      color: #fffbeb;
       margin-top: 2px;
+      font-weight: 600;
+    }
+    .mute-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #fde047;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde047;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
+    /* Charakter-Vorschau auf Startseite (alle 3 deutlich nebeneinander) */
     .cast-showcase {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
       width: 100%;
       gap: 6px;
-      margin: 4px 0;
+      flex-shrink: 0;
     }
     .cast-card {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.12);
-      border: 2px solid rgba(255, 213, 79, 0.6);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(15,23,42,0.82) 100%);
+      border: 2px solid rgba(253, 224, 71, 0.75);
       border-radius: 16px;
-      padding: 6px 4px 8px;
+      padding: 5px 3px 6px;
       text-align: center;
-      backdrop-filter: blur(4px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
     }
     .cast-card.casi-card {
-      border-color: #ff5252;
-      background: rgba(183, 28, 28, 0.28);
-      transform: translateY(-4px);
+      border-color: #fb7185;
+      background: linear-gradient(180deg, rgba(225,29,72,0.34) 0%, rgba(15,23,42,0.9) 100%);
     }
-    .cast-card canvas {
+    .cast-svg-box {
       width: 100%;
-      max-width: 105px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cast-svg-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 96px;
+      overflow: visible;
+      filter: drop-shadow(0 5px 6px rgba(0,0,0,0.55));
     }
     .cast-name {
       font-weight: 800;
-      font-size: 0.85rem;
-      margin-top: 4px;
-      color: #ffe082;
+      font-size: 0.78rem;
+      margin-top: 2px;
+      color: #fde047;
+      line-height: 1.1;
     }
     .cast-role {
-      font-size: 0.68rem;
+      font-size: 0.63rem;
       color: #e0f2fe;
       line-height: 1.15;
+      margin-top: 2px;
     }
 
+    /* Highscore Liste */
     .highscore-box {
       width: 100%;
-      background: rgba(10, 25, 47, 0.82);
-      border: 2px solid #ffd54f;
+      background: rgba(10, 22, 42, 0.9);
+      border: 2px solid rgba(253, 224, 71, 0.7);
       border-radius: 16px;
-      padding: 8px 12px;
-      flex: 1;
-      max-height: 34dvh;
+      padding: 7px 10px;
+      flex: 1 1 auto;
+      min-height: 68px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
     .highscore-box h2 {
-      font-size: 0.92rem;
-      color: #ffd54f;
+      font-size: 0.85rem;
+      color: #fde047;
       text-align: center;
-      margin-bottom: 4px;
-      border-bottom: 1px solid rgba(255,213,79,0.3);
+      margin-bottom: 3px;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.3);
       padding-bottom: 3px;
     }
     .highscore-list {
       list-style: none;
       overflow-y: auto;
       flex: 1;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
     .highscore-list li {
       display: flex;
       justify-content: space-between;
       padding: 3px 6px;
-      border-bottom: 1px dashed rgba(255,255,255,0.12);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
     }
     .highscore-empty {
       text-align: center;
-      color: #90caf9;
+      color: #93c5fd;
       font-style: italic;
-      margin-top: 14px;
-      font-size: 0.8rem;
+      margin: auto;
+      font-size: 0.76rem;
     }
 
+    /* Disney 3D Glossy Button */
     .btn-primary {
       width: 100%;
-      padding: 13px 18px;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #3e2723;
-      background: linear-gradient(180deg, #ffe082 0%, #ffb300 100%);
-      border: 3px solid #fff8e1;
-      border-radius: 18px;
-      box-shadow: 0 6px 0 #b26a00, 0 10px 20px rgba(0,0,0,0.45);
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #451a03;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #92400e, 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.75);
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      flex-shrink: 0;
     }
     .btn-primary:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #b26a00;
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #92400e;
     }
 
-    /* Spiel-HUD */
+    /* Spiel-HUD (kompakt, damit Platz für die beiden Parade-Leisten bleibt) */
     .hud-top {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1.2fr 1fr;
-      gap: 6px;
+      grid-template-columns: 0.85fr 1.15fr 0.85fr auto;
+      gap: 4px;
       align-items: center;
-      background: rgba(13, 33, 61, 0.88);
-      border: 2px solid #ffd54f;
-      border-radius: 14px;
-      padding: 6px 8px;
+      background: rgba(13, 30, 58, 0.94);
+      border: 2px solid #fde047;
+      border-radius: 12px;
+      padding: 3px 6px;
+      flex-shrink: 0;
     }
     .hud-stat {
       text-align: center;
     }
     .hud-label {
-      font-size: 0.65rem;
+      font-size: 0.55rem;
       text-transform: uppercase;
-      color: #90caf9;
+      color: #93c5fd;
       font-weight: 700;
+      line-height: 1.05;
     }
     .hud-val {
-      font-size: 1rem;
-      font-weight: 900;
+      font-size: 0.88rem;
+      font-weight: 800;
       color: #fff;
+      line-height: 1.1;
     }
     .lives-row {
+      font-size: 0.86rem;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+    .hud-mute {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #fde047;
+      background: rgba(30, 41, 59, 0.9);
+      color: #fde047;
+      font-size: 0.8rem;
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 1rem;
+      cursor: pointer;
     }
 
+    /* 10-Sekunden Zug-Timer */
+    .timer-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #38bdf8;
+      border-radius: 10px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .timer-strip.urgent {
+      border-color: #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+      animation: timerPulse 0.45s infinite alternate;
+    }
+    @keyframes timerPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.015); }
+    }
+    .timer-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #38bdf8;
+      min-width: 50px;
+      text-align: left;
+    }
+    .timer-strip.urgent .timer-badge {
+      color: #f87171;
+    }
+    .timer-track {
+      flex: 1;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #eab308);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+    .timer-strip.urgent .timer-fill {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    /* Level Fortschritt */
     .progress-wrap {
       width: 100%;
-      background: rgba(0,0,0,0.45);
-      border: 2px solid rgba(255,213,79,0.7);
-      border-radius: 12px;
-      height: 18px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(253, 224, 71, 0.75);
+      border-radius: 8px;
+      height: 14px;
       position: relative;
       overflow: hidden;
-      margin: 4px 0;
+      flex-shrink: 0;
     }
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #43a047, #aed581, #ffd54f);
+      background: linear-gradient(90deg, #16a34a, #84cc16, #facc15);
       transition: width 0.25s ease;
     }
     .progress-text {
@@ -249,52 +369,99 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.62rem;
+      font-weight: 700;
       text-shadow: 0 1px 2px #000;
     }
 
+    /* Charakter-Leiste im Spiel (alle 3 Figuren + Sprechblase) */
     .helper-strip {
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 4px 8px;
-      gap: 6px;
-    }
-    .helper-avatar {
-      width: 44px;
-      height: 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 10px;
+      padding: 2px 5px;
+      gap: 5px;
       flex-shrink: 0;
+    }
+    .mini-cast {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mini-char {
+      width: 24px;
+      height: 30px;
+      border-radius: 6px;
+      padding: 1px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .mini-char.speaking {
+      transform: scale(1.1);
+      border-color: #fde047;
+      background: rgba(30, 58, 138, 0.9);
+    }
+    .mini-char svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .helper-bubble {
       flex: 1;
-      font-size: 0.76rem;
-      line-height: 1.2;
-      color: #fff8e1;
-      background: rgba(13, 33, 61, 0.85);
-      border: 1px solid rgba(255,213,79,0.5);
-      border-radius: 10px;
-      padding: 5px 8px;
+      font-size: 0.66rem;
+      line-height: 1.12;
+      color: #fef9c3;
+      background: rgba(13, 30, 58, 0.92);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      border-radius: 8px;
+      padding: 3px 6px;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
     }
 
-    /* Spielfeld Container */
-    .board-container {
-      flex: 1;
+    /* ANIMIERTE PARADE-LEISTEN ÜBER & UNTER DEM SPIELFELD */
+    .parade-lane {
       width: 100%;
+      height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      background: linear-gradient(180deg, rgba(15, 35, 70, 0.85) 0%, rgba(10, 22, 45, 0.92) 82%, rgba(241, 245, 249, 0.92) 82%, #e2e8f0 100%);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .parade-lane.top-lane {
+      background: linear-gradient(180deg, rgba(12, 28, 62, 0.88) 0%, rgba(28, 55, 108, 0.78) 100%);
+    }
+    .parade-lane canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Match-3 Spielfeld Container (garantiert 100% sichtbar zwischen beiden Parade-Leisten) */
+    .board-container {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 0;
-      padding: 4px 0;
+      overflow: hidden;
+      padding: 1px;
     }
     #boardCanvas {
-      background: rgba(10, 24, 46, 0.92);
-      border: 3px solid #ffd54f;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, #0b1930 0%, #13294b 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 15px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.1);
       touch-action: none;
       display: block;
     }
@@ -303,35 +470,38 @@
       width: 100%;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      padding-bottom: 2px;
+      flex-shrink: 0;
     }
     .btn-small {
       flex: 1;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 2px solid #ffd54f;
-      background: linear-gradient(180deg, #2e7d32, #1b5e20);
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 2px solid #fde047;
+      background: linear-gradient(180deg, #16a34a, #14532d);
       color: #fff;
-      font-weight: 800;
-      font-size: 0.78rem;
+      font-weight: 700;
+      font-size: 0.72rem;
       cursor: pointer;
     }
+    .btn-small:disabled {
+      opacity: 0.5;
+    }
     .btn-small.danger {
-      background: linear-gradient(180deg, #c62828, #8e0000);
+      background: linear-gradient(180deg, #dc2626, #7f1d1d);
     }
 
-    /* Overlays (Zwischensequenz & Game Over) */
+    /* Animierte Zwischensequenz & Game Over Overlays */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 30;
-      background: rgba(5, 14, 28, 0.9);
+      z-index: 40;
+      background: rgba(4, 10, 22, 0.92);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-overlay.active {
       display: flex;
@@ -339,96 +509,163 @@
     .modal-card {
       width: 100%;
       max-width: 420px;
-      background: linear-gradient(180deg, #1b3b6f 0%, #0d213d 100%);
-      border: 3px solid #ffd54f;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      border: 3px solid #fde047;
       border-radius: 22px;
-      padding: 16px;
+      padding: 13px;
       text-align: center;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.75);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
     }
     .modal-card h2 {
-      color: #ffe082;
-      font-size: 1.3rem;
-      margin-bottom: 8px;
+      color: #fde047;
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     }
-    .cutscene-stage {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 8px;
-      margin: 8px 0;
-    }
-    .cutscene-stage canvas {
-      width: 96px;
-      height: 112px;
-    }
-    .cutscene-text {
-      background: rgba(255,255,255,0.12);
+
+    /* Animierte Bühne für Zwischensequenzen & Endsequenz */
+    .anim-stage {
+      position: relative;
+      width: 100%;
+      height: 165px;
       border-radius: 14px;
-      padding: 10px;
-      font-size: 0.9rem;
-      line-height: 1.35;
-      color: #fff;
-      margin-bottom: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.75);
+      margin: 6px 0 9px;
+      background: linear-gradient(180deg, #0f294a 0%, #1e3a8a 75%, #f8fafc 75%, #e2e8f0 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 8px 10px 6px;
+    }
+    .anim-stage.gameover-bg {
+      background: linear-gradient(180deg, #450a0a 0%, #1e1b4b 75%, #f8fafc 75%, #e2e8f0 100%);
+    }
+    .stage-actor {
+      width: 30%;
+      max-width: 96px;
+      height: 125px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .stage-actor svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));
+    }
+    .stage-prop {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.75rem;
+      animation: propArc 1.6s infinite ease-in-out;
+    }
+    @keyframes propArc {
+      0%, 100% { transform: translate(-65px, 6px) rotate(-15deg); }
+      50% { transform: translate(45px, -6px) rotate(20deg); }
+    }
+    .actor-jump {
+      animation: actorJump 0.75s infinite alternate ease-in-out;
+    }
+    .actor-wobble {
+      animation: actorWobble 0.55s infinite alternate ease-in-out;
+    }
+    .actor-laugh {
+      animation: actorLaugh 0.45s infinite alternate ease-in-out;
+    }
+    @keyframes actorJump {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-14px); }
+    }
+    @keyframes actorWobble {
+      0% { transform: rotate(-10deg) translateY(0); }
+      100% { transform: rotate(10deg) translateY(-6px); }
+    }
+    @keyframes actorLaugh {
+      0% { transform: scale(1.08) translateY(0) rotate(-6deg); }
+      100% { transform: scale(1.18) translateY(-16px) rotate(6deg); }
+    }
+
+    .cutscene-text {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      line-height: 1.3;
+      color: #f8fafc;
+      margin-bottom: 10px;
     }
 
     .name-input-wrap {
-      margin: 10px 0 14px;
+      margin: 7px 0 11px;
     }
     .name-input-wrap input {
       width: 150px;
       text-align: center;
-      font-size: 1.5rem;
-      font-weight: 900;
+      font-size: 1.4rem;
+      font-weight: 800;
       letter-spacing: 6px;
       text-transform: uppercase;
-      padding: 8px;
-      border-radius: 12px;
-      border: 3px solid #ffd54f;
-      background: #071224;
-      color: #ffe082;
+      padding: 6px;
+      border-radius: 11px;
+      border: 3px solid #fde047;
+      background: #060f1e;
+      color: #fde047;
       outline: none;
     }
 
     .floating-score {
       position: fixed;
-      z-index: 25;
+      z-index: 50;
       pointer-events: none;
       font-weight: 900;
-      font-size: 1.15rem;
-      text-shadow: 0 2px 4px #000;
+      font-size: 1.1rem;
+      text-shadow: 0 2px 5px #000;
       animation: floatUp 0.95s ease-out forwards;
     }
     @keyframes floatUp {
       0% { opacity: 1; transform: translateY(0) scale(0.9); }
-      100% { opacity: 0; transform: translateY(-48px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-46px) scale(1.25); }
     }
   </style>
 </head>
 <body>
   <div id="app">
-    <div class="snow-layer" id="snowLayer"></div>
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Weihnachts-Lichterkette -->
+    <div class="fairy-lights" aria-hidden="true">
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
 
     <!-- STARTSCREEN -->
     <div id="startScreen" class="screen active">
       <div class="title-banner">
         <h1>🎄 Weihnachts-Plätzchen Chaos 🎄</h1>
-        <p>Hilf Jana &amp; Gabi – aber pass auf Frechdachs Casi auf!</p>
+        <p>Jana &amp; Gabi gegen Frechdachs Casi – 10 Sek. pro Zug!</p>
+        <button class="mute-btn" id="muteBtnStart" title="Ton an/aus">🔊</button>
       </div>
 
+      <!-- Alle 3 Disney-3D-Charaktere nebeneinander -->
       <div class="cast-showcase">
         <div class="cast-card">
-          <canvas id="previewJana" width="140" height="165"></canvas>
+          <div class="cast-svg-box" id="previewJana"></div>
           <div class="cast-name">Jana</div>
           <div class="cast-role">Plätzchen-Profi<br>+Bonus-Punkte</div>
         </div>
         <div class="cast-card casi-card">
-          <canvas id="previewCasi" width="140" height="165"></canvas>
+          <div class="cast-svg-box" id="previewCasi"></div>
           <div class="cast-name">Frechdachs Casi</div>
-          <div class="cast-role">Klaut Punkte!<br>Nicht antippen!</div>
+          <div class="cast-role">Klaut -150 Pkt!<br>Nicht antippen!</div>
         </div>
         <div class="cast-card">
-          <canvas id="previewGabi" width="140" height="165"></canvas>
+          <div class="cast-svg-box" id="previewGabi"></div>
           <div class="cast-name">Gabi</div>
           <div class="cast-role">Weihnachts-Fee<br>Rettet Züge</div>
         </div>
@@ -457,22 +694,47 @@
           <div class="hud-label">Züge</div>
           <div class="hud-val" id="hudMoves">18</div>
         </div>
+        <button class="hud-mute" id="muteBtnGame" title="Ton an/aus">🔊</button>
+      </div>
+
+      <!-- 10-Sekunden Zug-Countdown -->
+      <div class="timer-strip" id="timerStrip">
+        <div class="timer-badge" id="timerText">⏱ 10.0s</div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
       </div>
 
       <div class="progress-wrap">
         <div class="progress-bar" id="progressBar"></div>
-        <div class="progress-text" id="progressText">Punkte: 0 / 600</div>
+        <div class="progress-text" id="progressText">Level: 0 / 600 (Gesamt: 0)</div>
       </div>
 
+      <!-- Alle 3 Charaktere im Spiel-HUD + Sprechblase -->
       <div class="helper-strip">
-        <canvas class="helper-avatar" id="hudAvatar" width="90" height="90"></canvas>
+        <div class="mini-cast">
+          <div class="mini-char speaking" id="hudCharJana"></div>
+          <div class="mini-char" id="hudCharCasi"></div>
+          <div class="mini-char" id="hudCharGabi"></div>
+        </div>
         <div class="helper-bubble" id="hudSpeech">
-          Jana: „Kombiniere 3 gleiche Symbole! Finger weg von Casi (-150 Pkt)!“
+          Jana: „Beeil dich – 10 Sekunden pro Zug! Finger weg von Casi (-150 Pkt)!“
         </div>
       </div>
 
+      <!-- OBERE ANIMIERTE CHARAKTER-PARADE (Harry Potter, Buzz Lightyear, Fliegende Wichtel) -->
+      <div class="parade-lane top-lane" id="topParadeBox">
+        <canvas id="topParadeCanvas"></canvas>
+      </div>
+
+      <!-- 7x7 MATCH-3 SPIELFELD -->
       <div class="board-container" id="boardContainer">
         <canvas id="boardCanvas"></canvas>
+      </div>
+
+      <!-- UNTERE ANIMIERTE CHARAKTER-PARADE (Miss Marple, Olaf-Schneemann, Minion, Casi) -->
+      <div class="parade-lane bottom-lane" id="bottomParadeBox">
+        <canvas id="bottomParadeCanvas"></canvas>
       </div>
 
       <div class="bottom-bar">
@@ -482,40 +744,44 @@
     </div>
   </div>
 
-  <!-- ZWISCHENSEQUENZ MODAL -->
+  <!-- ANIMIERTE ZWISCHENSEQUENZ NACH JEDEM LEVEL -->
   <div class="modal-overlay" id="cutsceneModal">
     <div class="modal-card">
-      <h2 id="cutsceneTitle">🎉 Level geschafft!</h2>
-      <div class="cutscene-stage">
-        <canvas id="cutJana" width="130" height="150"></canvas>
-        <canvas id="cutCasi" width="130" height="150"></canvas>
-        <canvas id="cutGabi" width="130" height="150"></canvas>
+      <h2 id="cutsceneTitle">🎉 Level 1 geschafft!</h2>
+      <div class="anim-stage" id="cutsceneStage">
+        <div class="stage-prop" id="cutsceneProp">🍪</div>
+        <div class="stage-actor actor-jump" id="cutJana"></div>
+        <div class="stage-actor actor-wobble" id="cutCasi"></div>
+        <div class="stage-actor actor-jump" style="animation-delay:0.25s" id="cutGabi"></div>
       </div>
       <div class="cutscene-text" id="cutsceneText"></div>
       <button class="btn-primary" id="nextLevelBtn">Weiter zu Level 2 ▶</button>
     </div>
   </div>
 
-  <!-- GAME OVER / HIGHSCORE MODAL -->
+  <!-- ANIMIERTE GAME OVER ENDSEQUENZ -->
   <div class="modal-overlay" id="gameOverModal">
     <div class="modal-card">
-      <h2>😜 Alle Leben weg!</h2>
-      <div class="cutscene-stage">
-        <canvas id="endCasiCanvas" width="150" height="170"></canvas>
+      <h2>😜 Alle 3 Leben verbraucht!</h2>
+      <div class="anim-stage gameover-bg">
+        <div class="stage-prop">👑😂</div>
+        <div class="stage-actor" id="endJana"></div>
+        <div class="stage-actor actor-laugh" id="endCasi"></div>
+        <div class="stage-actor" id="endGabi"></div>
       </div>
       <div class="cutscene-text" id="gameOverText">
-        Frechdachs Casi lacht sich schlapp: „Haha! Jana und Gabi, eure Plätzchen gehören jetzt alle mir!“
+        Frechdachs Casi lacht sich kaputt: „Haha! Jana und Gabi, alle Plätzchen gehören jetzt mir!“
       </div>
-      <div style="font-weight:800; color:#ffe082; font-size:1.05rem;">
-        Dein Score: <span id="finalScoreDisplay">0</span> Punkte
+      <div style="font-weight:800; color:#fde047; font-size:1rem;">
+        Dein Endstand: <span id="finalScoreDisplay">0</span> Punkte
       </div>
-      <div class="name-input-wrap" id="highscoreEntrySection">
-        <div style="font-size:0.8rem; margin-bottom:4px; color:#90caf9;">
+      <div class="name-input-wrap">
+        <div style="font-size:0.76rem; margin-bottom:4px; color:#93c5fd;">
           Name eintragen (max. 4 Buchstaben):
         </div>
         <input type="text" id="playerNameInput" maxlength="4" placeholder="JANA" />
       </div>
-      <button class="btn-primary" id="saveScoreBtn">💾 Speichern &amp; Zurück</button>
+      <button class="btn-primary" id="saveScoreBtn">💾 Speichern &amp; Bestenliste</button>
     </div>
   </div>
 
@@ -523,329 +789,856 @@
     (function () {
       "use strict";
 
-      /* =========================================================
-         1. DISNEY-3D-STIL CHARAKTER-ZEICHNER (JANA, CASI, GABI)
-         ========================================================= */
-      function drawDisneyCharacter(canvas, type, mood) {
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
+      /* =====================================================================
+         1. GESTRICHEN SCHARFE DISNEY-3D SVG-CHARAKTERE (JANA, CASI, GABI)
+         ===================================================================== */
+      let svgUidCounter = 0;
 
-        const cx = w * 0.5;
-        const headY = h * 0.42;
-        const headR = Math.min(w, h) * 0.25;
-
-        ctx.save();
-
-        // Weicher 3D-Bodenschatten
-        const shadowGrad = ctx.createRadialGradient(cx, h * 0.93, 4, cx, h * 0.93, w * 0.34);
-        shadowGrad.addColorStop(0, "rgba(0,0,0,0.45)");
-        shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = shadowGrad;
-        ctx.beginPath();
-        ctx.ellipse(cx, h * 0.93, w * 0.34, h * 0.045, 0, 0, Math.PI * 2);
-        ctx.fill();
+      function createCharacterSVG(type, mood) {
+        const uid = ++svgUidCounter;
 
         if (type === "jana") {
-          // Langes kupferrotes Haar (hinten)
-          const hairBack = ctx.createLinearGradient(cx - headR * 1.4, headY - headR, cx + headR * 1.4, h * 0.85);
-          hairBack.addColorStop(0, "#ff7043");
-          hairBack.addColorStop(0.5, "#d84315");
-          hairBack.addColorStop(1, "#8d2608");
-          ctx.fillStyle = hairBack;
-          ctx.beginPath();
-          ctx.moveTo(cx - headR * 1.05, headY);
-          ctx.bezierCurveTo(cx - headR * 1.55, headY + headR * 0.8, cx - headR * 1.35, h * 0.82, cx - headR * 0.85, h * 0.86);
-          ctx.lineTo(cx + headR * 0.85, h * 0.86);
-          ctx.bezierCurveTo(cx + headR * 1.35, h * 0.82, cx + headR * 1.55, headY + headR * 0.8, cx + headR * 1.05, headY);
-          ctx.closePath();
-          ctx.fill();
-
-          // Oberkörper: Dunkelblaues Top + rot-schwarz kariertes Flanellhemd
-          const bodyTop = headY + headR * 0.85;
-          ctx.fillStyle = "#1a237e";
-          ctx.beginPath();
-          ctx.roundRect(cx - headR * 0.72, bodyTop, headR * 1.44, h * 0.34, 14);
-          ctx.fill();
-
-          // Karierte Hemdseiten links & rechts
-          ctx.fillStyle = "#c62828";
-          ctx.beginPath();
-          ctx.roundRect(cx - headR * 0.82, bodyTop, headR * 0.52, h * 0.35, 10);
-          ctx.roundRect(cx + headR * 0.30, bodyTop, headR * 0.52, h * 0.35, 10);
-          ctx.fill();
-
-          // Schwarze Karo-Streifen
-          ctx.fillStyle = "rgba(15, 15, 20, 0.55)";
-          for (let y = bodyTop + 6; y < bodyTop + h * 0.32; y += 11) {
-            ctx.fillRect(cx - headR * 0.8, y, headR * 0.48, 4);
-            ctx.fillRect(cx + headR * 0.32, y, headR * 0.48, 4);
-          }
-
-          // Hals
-          ctx.fillStyle = "#f7c5a8";
-          ctx.fillRect(cx - headR * 0.2, headY + headR * 0.65, headR * 0.4, headR * 0.35);
-
-          // 3D-Kopf mit Subsurface-Shading
-          const skinGrad = ctx.createRadialGradient(cx - headR * 0.25, headY - headR * 0.25, headR * 0.1, cx, headY, headR);
-          skinGrad.addColorStop(0, "#ffe5d4");
-          skinGrad.addColorStop(0.7, "#f7c2a3");
-          skinGrad.addColorStop(1, "#df9c7b");
-          ctx.fillStyle = skinGrad;
-          ctx.beginPath();
-          ctx.arc(cx, headY, headR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Pony & geflochtener Zopf oben
-          ctx.fillStyle = "#e65100";
-          ctx.beginPath();
-          ctx.arc(cx, headY - headR * 0.12, headR * 1.03, Math.PI * 1.05, Math.PI * 1.98);
-          ctx.quadraticCurveTo(cx + headR * 0.3, headY - headR * 0.45, cx - headR * 1.02, headY - headR * 0.05);
-          ctx.fill();
-
-          // Geflochtener Akzent
-          ctx.fillStyle = "#ff8a65";
-          for (let i = -3; i <= 3; i++) {
-            ctx.beginPath();
-            ctx.ellipse(cx + i * (headR * 0.22), headY - headR * 0.82, headR * 0.14, headR * 0.08, 0.3, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          drawDisneyEyes(ctx, cx, headY + headR * 0.05, headR, "#0288d1", mood);
-          drawSmile(ctx, cx, headY + headR * 0.48, headR, mood === "sad" ? "sad" : "happy");
+          const sadMouth = mood === "sad"
+            ? `<path d="M42 74 Q50 68 58 74" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+            : `<path d="M41 70 Q50 78 59 70 Q50 73 41 70 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>`;
+          return `
+            <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="jh_${uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fb923c"/>
+                  <stop offset="50%" stop-color="#ea580c"/>
+                  <stop offset="100%" stop-color="#7c2d12"/>
+                </linearGradient>
+                <radialGradient id="js_${uid}" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fff5f0"/>
+                  <stop offset="60%" stop-color="#fed7aa"/>
+                  <stop offset="100%" stop-color="#e09470"/>
+                </radialGradient>
+                <radialGradient id="je_${uid}" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="70%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#082f49"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="50" cy="125" rx="30" ry="4" fill="rgba(0,0,0,0.4)"/>
+              <path d="M22 44 C8 74, 12 108, 25 120 L75 120 C88 108, 92 74, 78 44 Z" fill="url(#jh_${uid})"/>
+              <rect x="27" y="80" width="46" height="42" rx="12" fill="#dc2626"/>
+              <g fill="rgba(15,23,42,0.5)">
+                <rect x="30" y="80" width="6" height="42"/><rect x="42" y="80" width="6" height="42"/>
+                <rect x="54" y="80" width="6" height="42"/><rect x="66" y="80" width="6" height="42"/>
+                <rect x="27" y="88" width="46" height="5"/><rect x="27" y="100" width="46" height="5"/>
+                <rect x="27" y="112" width="46" height="5"/>
+              </g>
+              <path d="M39 80 Q50 88 61 80 L59 122 L41 122 Z" fill="#172554"/>
+              <path d="M41 81 Q50 89 59 81" stroke="#fde047" stroke-width="1.3" fill="none"/>
+              <rect x="44" y="70" width="12" height="14" rx="5" fill="#f5b08c"/>
+              <path d="M24 46 C24 22, 76 22, 76 46 C76 68, 63 78, 50 78 C37 78, 24 68, 24 46 Z" fill="url(#js_${uid})"/>
+              <ellipse cx="33" cy="59" rx="5.5" ry="3.2" fill="rgba(244,63,94,0.34)"/>
+              <ellipse cx="67" cy="59" rx="5.5" ry="3.2" fill="rgba(244,63,94,0.34)"/>
+              <path d="M22 48 C20 16, 80 16, 78 48 C70 30, 56 27, 45 31 C34 34, 27 40, 22 48 Z" fill="url(#jh_${uid})"/>
+              <path d="M28 36 Q47 22 68 30" stroke="#fdba74" stroke-width="4.2" stroke-dasharray="4 3" stroke-linecap="round" fill="none"/>
+              <ellipse cx="38" cy="51" rx="6.5" ry="7.4" fill="#fff"/>
+              <circle cx="38.5" cy="51.5" r="4.8" fill="url(#je_${uid})"/>
+              <circle cx="38.5" cy="51.5" r="2.3" fill="#050811"/>
+              <circle cx="36.8" cy="49.5" r="1.6" fill="#fff"/>
+              <path d="M31 43 Q38 39 45 43" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="62" cy="51" rx="6.5" ry="7.4" fill="#fff"/>
+              <circle cx="61.5" cy="51.5" r="4.8" fill="url(#je_${uid})"/>
+              <circle cx="61.5" cy="51.5" r="2.3" fill="#050811"/>
+              <circle cx="59.8" cy="49.5" r="1.6" fill="#fff"/>
+              <path d="M55 43 Q62 39 69 43" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M48 61 Q50 63 52 61" stroke="#c26d53" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              ${sadMouth}
+            </svg>
+          `;
         }
 
         if (type === "casi") {
-          // Chibi-Körper im schwarzen Hoodie
-          const bodyTop = headY + headR * 0.95;
-          const hoodieGrad = ctx.createLinearGradient(cx - headR * 0.7, bodyTop, cx + headR * 0.7, h * 0.9);
-          hoodieGrad.addColorStop(0, "#37474f");
-          hoodieGrad.addColorStop(1, "#111619");
-          ctx.fillStyle = hoodieGrad;
-          ctx.beginPath();
-          ctx.roundRect(cx - headR * 0.68, bodyTop, headR * 1.36, h * 0.27, 14);
-          ctx.fill();
-
-          // Reißverschluss
-          ctx.strokeStyle = "#90a4ae";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(cx, bodyTop + 3);
-          ctx.lineTo(cx, bodyTop + h * 0.25);
-          ctx.stroke();
-
-          // Großer Chibi-3D-Kopf
-          const cHeadR = headR * 1.15;
-          const cHeadY = headY + 2;
-          const skinGrad = ctx.createRadialGradient(cx - cHeadR * 0.25, cHeadY - cHeadR * 0.2, cHeadR * 0.1, cx, cHeadY, cHeadR);
-          skinGrad.addColorStop(0, "#ffe0c8");
-          skinGrad.addColorStop(0.75, "#f0b48c");
-          skinGrad.addColorStop(1, "#c9855d");
-          ctx.fillStyle = skinGrad;
-          ctx.beginPath();
-          ctx.arc(cx, cHeadY, cHeadR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Grau-melierter Vollbart
-          ctx.fillStyle = "#cfd8dc";
-          ctx.beginPath();
-          ctx.arc(cx, cHeadY + cHeadR * 0.12, cHeadR * 0.98, 0.12 * Math.PI, 0.88 * Math.PI);
-          ctx.quadraticCurveTo(cx, cHeadY + cHeadR * 0.55, cx - cHeadR * 0.9, cHeadY + cHeadR * 0.35);
-          ctx.fill();
-
-          // Schnurrbart
-          ctx.fillStyle = "#b0bec5";
-          ctx.beginPath();
-          ctx.ellipse(cx, cHeadY + cHeadR * 0.36, cHeadR * 0.42, cHeadR * 0.13, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Schwarze Basecap
-          const capGrad = ctx.createLinearGradient(cx - cHeadR, cHeadY - cHeadR * 1.1, cx + cHeadR, cHeadY - cHeadR * 0.2);
-          capGrad.addColorStop(0, "#455a64");
-          capGrad.addColorStop(1, "#101417");
-          ctx.fillStyle = capGrad;
-          ctx.beginPath();
-          ctx.arc(cx, cHeadY - cHeadR * 0.15, cHeadR * 1.04, Math.PI, Math.PI * 2);
-          ctx.fill();
-
-          // Cap-Schirm
-          ctx.fillStyle = "#1c2429";
-          ctx.beginPath();
-          ctx.ellipse(cx + cHeadR * 0.18, cHeadY - cHeadR * 0.2, cHeadR * 0.95, cHeadR * 0.22, -0.08, 0, Math.PI * 2);
-          ctx.fill();
-
-          drawDisneyEyes(ctx, cx, cHeadY + cHeadR * 0.02, cHeadR * 0.88, "#1976d2", "cheeky");
-
-          // Freches breites Grinsen
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(cx, cHeadY + cHeadR * 0.46, cHeadR * 0.34, 0.05 * Math.PI, 0.95 * Math.PI);
-          ctx.closePath();
-          ctx.fill();
-          ctx.strokeStyle = "#5d4037";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+          return `
+            <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="cs_${uid}" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffedd5"/>
+                  <stop offset="65%" stop-color="#fed7aa"/>
+                  <stop offset="100%" stop-color="#c26d47"/>
+                </radialGradient>
+                <linearGradient id="ch_${uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#475569"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#090d16"/>
+                </linearGradient>
+                <linearGradient id="cb_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e2e8f0"/>
+                  <stop offset="55%" stop-color="#94a3b8"/>
+                  <stop offset="100%" stop-color="#475569"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="50" cy="126" rx="28" ry="4" fill="rgba(0,0,0,0.45)"/>
+              <rect x="30" y="84" width="40" height="28" rx="10" fill="url(#ch_${uid})"/>
+              <line x1="50" y1="86" x2="50" y2="111" stroke="#cbd5e1" stroke-width="1.6"/>
+              <rect x="35" y="110" width="12" height="11" rx="4" fill="#0f172a"/>
+              <rect x="53" y="110" width="12" height="11" rx="4" fill="#0f172a"/>
+              <ellipse cx="40" cy="123" rx="6.5" ry="3.5" fill="#f5b08c"/>
+              <ellipse cx="60" cy="123" rx="6.5" ry="3.5" fill="#f5b08c"/>
+              <ellipse cx="19" cy="54" rx="5" ry="8" fill="#f5b08c"/>
+              <ellipse cx="81" cy="54" rx="5" ry="8" fill="#f5b08c"/>
+              <ellipse cx="50" cy="52" rx="30" ry="32" fill="url(#cs_${uid})"/>
+              <path d="M21 53 C20 77, 36 85, 50 85 C64 85, 80 77, 79 53 C73 61, 63 60, 50 60 C37 60, 27 61, 21 53 Z" fill="url(#cb_${uid})"/>
+              <path d="M33 65 Q50 81 67 65 Q50 70 33 65 Z" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              <path d="M36 69 Q50 76 64 69" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+              <path d="M20 39 C20 14, 80 14, 80 39 Q50 33 20 39 Z" fill="url(#ch_${uid})"/>
+              <path d="M32 35 Q60 23 86 35 Q62 42 32 35 Z" fill="#090d16" stroke="#334155" stroke-width="1"/>
+              <ellipse cx="38" cy="48" rx="6" ry="5.5" fill="#fff"/>
+              <circle cx="39" cy="48" r="3.6" fill="#0284c7"/>
+              <circle cx="39" cy="48" r="1.8" fill="#050811"/>
+              <circle cx="37.5" cy="46.5" r="1.3" fill="#fff"/>
+              <path d="M31 41 Q38 38 45 42" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="62" cy="48" rx="6" ry="5.5" fill="#fff"/>
+              <circle cx="61" cy="48" r="3.6" fill="#0284c7"/>
+              <circle cx="61" cy="48" r="1.8" fill="#050811"/>
+              <circle cx="59.5" cy="46.5" r="1.3" fill="#fff"/>
+              <path d="M55 42 Q62 38 69 41" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+          `;
         }
 
-        if (type === "gabi") {
-          // Hoher blonder Dutt
-          const bunGrad = ctx.createRadialGradient(cx - 5, headY - headR * 1.25, 4, cx, headY - headR * 1.15, headR * 0.55);
-          bunGrad.addColorStop(0, "#fff59d");
-          bunGrad.addColorStop(0.6, "#fbc02d");
-          bunGrad.addColorStop(1, "#c49000");
-          ctx.fillStyle = bunGrad;
-          ctx.beginPath();
-          ctx.arc(cx, headY - headR * 1.12, headR * 0.48, 0, Math.PI * 2);
-          ctx.fill();
+        const gabiMouth = mood === "sad"
+          ? `<path d="M42 74 Q50 68 58 74" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+          : `<path d="M41 70 Q50 78 59 70 Q50 73 41 70 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>`;
+        return `
+          <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="gh_${uid}" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="55%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#a16207"/>
+              </radialGradient>
+              <radialGradient id="gs_${uid}" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fff5f0"/>
+                <stop offset="60%" stop-color="#fed7aa"/>
+                <stop offset="100%" stop-color="#e09470"/>
+              </radialGradient>
+              <linearGradient id="gsw_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#78350f"/>
+                <stop offset="55%" stop-color="#5c280b"/>
+                <stop offset="100%" stop-color="#290f04"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="125" rx="30" ry="4" fill="rgba(0,0,0,0.4)"/>
+            <ellipse cx="50" cy="16" rx="16" ry="12" fill="url(#gh_${uid})"/>
+            <path d="M36 22 Q50 26 64 22" stroke="#ca8a04" stroke-width="2" fill="none"/>
+            <rect x="25" y="80" width="50" height="42" rx="14" fill="url(#gsw_${uid})"/>
+            <g stroke="rgba(253,230,138,0.2)" stroke-width="1.5" fill="none">
+              <path d="M27 89 Q50 95 73 89"/>
+              <path d="M27 99 Q50 105 73 99"/>
+              <path d="M27 109 Q50 115 73 109"/>
+            </g>
+            <rect x="44" y="70" width="12" height="14" rx="5" fill="#f5b08c"/>
+            <path d="M24 46 C24 22, 76 22, 76 46 C76 68, 63 78, 50 78 C37 78, 24 68, 24 46 Z" fill="url(#gs_${uid})"/>
+            <ellipse cx="33" cy="59" rx="5.5" ry="3.2" fill="rgba(244,63,94,0.34)"/>
+            <ellipse cx="67" cy="59" rx="5.5" ry="3.2" fill="rgba(244,63,94,0.34)"/>
+            <path d="M23 47 C22 18, 78 18, 77 47 C68 32, 55 30, 50 35 C45 30, 32 32, 23 47 Z" fill="url(#gh_${uid})"/>
+            <path d="M24 45 Q20 58 26 67" stroke="#eab308" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M76 45 Q80 58 74 67" stroke="#eab308" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="38" cy="51" rx="6.5" ry="7.4" fill="#fff"/>
+            <circle cx="38.5" cy="51.5" r="4.8" fill="#0284c7"/>
+            <circle cx="38.5" cy="51.5" r="2.3" fill="#050811"/>
+            <circle cx="36.8" cy="49.5" r="1.6" fill="#fff"/>
+            <path d="M31 43 Q38 39 45 43" stroke="#a16207" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="62" cy="51" rx="6.5" ry="7.4" fill="#fff"/>
+            <circle cx="61.5" cy="51.5" r="4.8" fill="#0284c7"/>
+            <circle cx="61.5" cy="51.5" r="2.3" fill="#050811"/>
+            <circle cx="59.8" cy="49.5" r="1.6" fill="#fff"/>
+            <path d="M55 43 Q62 39 69 43" stroke="#a16207" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M48 61 Q50 63 52 61" stroke="#c26d53" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            ${gabiMouth}
+          </svg>
+        `;
+      }
 
-          // Kuscheliger brauner Strickpullover
-          const bodyTop = headY + headR * 0.85;
-          const sweaterGrad = ctx.createLinearGradient(cx - headR, bodyTop, cx + headR, h * 0.9);
-          sweaterGrad.addColorStop(0, "#6d4c41");
-          sweaterGrad.addColorStop(0.6, "#4e342e");
-          sweaterGrad.addColorStop(1, "#3e2723");
-          ctx.fillStyle = sweaterGrad;
-          ctx.beginPath();
-          ctx.roundRect(cx - headR * 0.84, bodyTop, headR * 1.68, h * 0.35, 18);
-          ctx.fill();
+      function populateAllCharacterSVGs() {
+        document.getElementById("previewJana").innerHTML = createCharacterSVG("jana", "happy");
+        document.getElementById("previewCasi").innerHTML = createCharacterSVG("casi", "cheeky");
+        document.getElementById("previewGabi").innerHTML = createCharacterSVG("gabi", "happy");
 
-          // Strickmuster-Linien
-          ctx.strokeStyle = "rgba(255, 224, 178, 0.18)";
-          ctx.lineWidth = 2;
-          for (let x = cx - headR * 0.55; x <= cx + headR * 0.55; x += headR * 0.27) {
+        document.getElementById("hudCharJana").innerHTML = createCharacterSVG("jana", "happy");
+        document.getElementById("hudCharCasi").innerHTML = createCharacterSVG("casi", "cheeky");
+        document.getElementById("hudCharGabi").innerHTML = createCharacterSVG("gabi", "happy");
+
+        document.getElementById("cutJana").innerHTML = createCharacterSVG("jana", "happy");
+        document.getElementById("cutCasi").innerHTML = createCharacterSVG("casi", "cheeky");
+        document.getElementById("cutGabi").innerHTML = createCharacterSVG("gabi", "happy");
+
+        document.getElementById("endJana").innerHTML = createCharacterSVG("jana", "sad");
+        document.getElementById("endCasi").innerHTML = createCharacterSVG("casi", "cheeky");
+        document.getElementById("endGabi").innerHTML = createCharacterSVG("gabi", "sad");
+      }
+
+      /* =====================================================================
+         2. ANIMIERTE CHARAKTER-PARADE ÜBER & UNTER DEM SPIELFELD
+            (Harry Potter, Miss Marple, Olaf-Schneemann, Buzz Lightyear,
+             Minion-Wichtel, Mickey-Wichtel & Frechdachs Casi)
+         ===================================================================== */
+      const TOP_ACTORS = [
+        {
+          id: "harry",
+          speed: 1.55,
+          dir: 1,
+          quote: "Wingardium Plätzchenosa! ⚡"
+        },
+        {
+          id: "buzz",
+          speed: 1.75,
+          dir: -1,
+          quote: "Bis zur Bescherung & noch viel weiter! 🚀"
+        },
+        {
+          id: "mickey",
+          speed: 1.35,
+          dir: 1,
+          quote: "Ho-Ho! Frohes Fest! 🎄"
+        }
+      ];
+
+      const BOTTOM_ACTORS = [
+        {
+          id: "marple",
+          speed: 0.95,
+          dir: 1,
+          quote: "Sehr verdächtig, dieser Casi... 🔍"
+        },
+        {
+          id: "olaf",
+          speed: 1.25,
+          dir: -1,
+          quote: "Ich liebe warme Umarmungen! ☃️"
+        },
+        {
+          id: "minion",
+          speed: 1.4,
+          dir: 1,
+          quote: "Bello! Weihnachtskekse! 🍪"
+        },
+        {
+          id: "casi_sneak",
+          speed: 1.65,
+          dir: -1,
+          quote: "Hehe, meins! 😜"
+        }
+      ];
+
+      const paradeState = {
+        topCanvas: document.getElementById("topParadeCanvas"),
+        bottomCanvas: document.getElementById("bottomParadeCanvas"),
+        topCtx: null,
+        bottomCtx: null,
+        topW: 360,
+        topH: 44,
+        botW: 360,
+        botH: 44,
+        topIndex: 0,
+        botIndex: 0,
+        topX: -70,
+        botX: -70,
+        phase: 0
+      };
+
+      function resizeParadeCanvases() {
+        const topBox = document.getElementById("topParadeBox");
+        const botBox = document.getElementById("bottomParadeBox");
+        if (topBox && topBox.clientWidth > 0) {
+          paradeState.topW = topBox.clientWidth;
+          paradeState.topH = topBox.clientHeight || 44;
+          paradeState.topCtx = setupHiDPICanvas(paradeState.topCanvas, paradeState.topW, paradeState.topH);
+        }
+        if (botBox && botBox.clientWidth > 0) {
+          paradeState.botW = botBox.clientWidth;
+          paradeState.botH = botBox.clientHeight || 44;
+          paradeState.bottomCtx = setupHiDPICanvas(paradeState.bottomCanvas, paradeState.botW, paradeState.botH);
+        }
+      }
+
+      function drawSpeechTag(ctx, x, y, text, alignRight = false) {
+        ctx.save();
+        ctx.font = "700 9.5px 'Nunito', sans-serif";
+        const padX = 6;
+        const tw = ctx.measureText(text).width + padX * 2;
+        const th = 16;
+        const bx = alignRight ? x - tw - 18 : x + 18;
+        const clampedX = Math.max(4, Math.min(ctx.canvas.clientWidth - tw - 4, bx));
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(clampedX, y - th / 2, tw, th, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, clampedX + padX, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawParadeCharacter(ctx, id, x, y, dir, phase) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (id === "harry") {
+          // Harry Potter fliegt auf dem Zauberbesen mit Gryffindor-Schal & Funken
+          const hover = Math.sin(phase * 2.2) * 3;
+          ctx.translate(0, hover);
+
+          // Zauberfunken hinter dem Besen
+          for (let i = 1; i <= 4; i++) {
+            ctx.fillStyle = i % 2 === 0 ? "#fde047" : "#38bdf8";
             ctx.beginPath();
-            ctx.moveTo(x, bodyTop + 6);
-            ctx.lineTo(x, bodyTop + h * 0.32);
-            ctx.stroke();
+            ctx.arc(-dir * (16 + i * 7), Math.sin(phase * 4 + i) * 3, 2.5 - i * 0.4, 0, Math.PI * 2);
+            ctx.fill();
           }
 
-          // Hals
-          ctx.fillStyle = "#f8cbb0";
-          ctx.fillRect(cx - headR * 0.2, headY + headR * 0.65, headR * 0.4, headR * 0.35);
-
-          // 3D-Kopf
-          const skinGrad = ctx.createRadialGradient(cx - headR * 0.25, headY - headR * 0.25, headR * 0.1, cx, headY, headR);
-          skinGrad.addColorStop(0, "#ffe8d9");
-          skinGrad.addColorStop(0.7, "#f7c6aa");
-          skinGrad.addColorStop(1, "#dea080");
-          ctx.fillStyle = skinGrad;
+          ctx.scale(dir, 1);
+          // Besenstiel & Reisig
+          ctx.strokeStyle = "#92400e";
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+          ctx.moveTo(-22, 6);
+          ctx.lineTo(22, 2);
+          ctx.stroke();
+
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.moveTo(-20, 6);
+          ctx.lineTo(-30, 1);
+          ctx.lineTo(-28, 11);
+          ctx.closePath();
           ctx.fill();
 
-          // Blondes Haar um die Stirn
-          ctx.fillStyle = "#fdd835";
+          // Schwarzer Umhang & Gryffindor-Schal (rot-gold)
+          ctx.fillStyle = "#1e293b";
           ctx.beginPath();
-          ctx.arc(cx, headY - headR * 0.1, headR * 1.03, Math.PI, Math.PI * 2);
-          ctx.quadraticCurveTo(cx, headY - headR * 0.48, cx - headR * 1.02, headY - headR * 0.05);
+          ctx.moveTo(-6, -4);
+          ctx.lineTo(-18, 5);
+          ctx.lineTo(6, 5);
+          ctx.closePath();
           ctx.fill();
 
-          drawDisneyEyes(ctx, cx, headY + headR * 0.05, headR, "#00838f", mood);
-          drawSmile(ctx, cx, headY + headR * 0.48, headR, mood === "sad" ? "sad" : "happy");
+          ctx.strokeStyle = "#dc2626";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-2, -4);
+          ctx.lineTo(-16, -2);
+          ctx.stroke();
+          ctx.strokeStyle = "#facc15";
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Kopf, verwuschelte Haare, Blitz-Narbe & runde Brille
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(4, -9, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#1c1917";
+          ctx.beginPath();
+          ctx.arc(3, -11, 8, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.fill();
+
+          // Blitz-Narbe
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(6, -14);
+          ctx.lineTo(5, -12);
+          ctx.lineTo(7, -11);
+          ctx.stroke();
+
+          // Runde Brille
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(7, -8, 2.5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Zauberstab nach vorne
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(9, -3);
+          ctx.lineTo(20, -7);
+          ctx.stroke();
+        } else if (id === "buzz") {
+          // Buzz-Lightyear-artiger Space-Ranger im weiß-grünen Anzug mit Weihnachtsmütze
+          const hover = Math.cos(phase * 2.4) * 3;
+          ctx.translate(0, hover);
+          ctx.scale(dir, 1);
+
+          // Jetpack-Flügel (lila-grün)
+          ctx.fillStyle = "#9333ea";
+          ctx.beginPath();
+          ctx.moveTo(-8, -4);
+          ctx.lineTo(-22, -12);
+          ctx.lineTo(-16, 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Weiß-grüner Raumanzug
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.roundRect(-14, -4, 24, 11, 5);
+          ctx.fill();
+          ctx.fillStyle = "#22c55e";
+          ctx.fillRect(-8, -4, 10, 11);
+
+          // Kopf & Weihnachtsmütze
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(10, -7, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.moveTo(4, -11);
+          ctx.lineTo(15, -11);
+          ctx.lineTo(6, -19);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(6, -19, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (id === "mickey") {
+          // Fröhlicher Maus-Wichtel mit runden Ohren & Weihnachtsmütze
+          const hop = Math.abs(Math.sin(phase * 3)) * 5;
+          ctx.translate(0, -hop);
+          ctx.scale(dir, 1);
+
+          // Rote Wichtelhose & gelbe Schuhe
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.roundRect(-7, -2, 14, 10, 4);
+          ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.ellipse(-4, 10, 4.5, 2.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(5, 10, 4.5, 2.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Kopf & typische runde Ohren
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(0, -9, 7, 0, Math.PI * 2);
+          ctx.arc(-6, -16, 4.2, 0, Math.PI * 2);
+          ctx.arc(6, -16, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.ellipse(2, -8, 5, 4.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Weihnachtsmütze
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.moveTo(-5, -14);
+          ctx.lineTo(5, -14);
+          ctx.lineTo(-1, -22);
+          ctx.closePath();
+          ctx.fill();
+        } else if (id === "marple") {
+          // Miss Marple mit silbernem Dutt, Hütchen, Tweed-Mantel, Strickzeug & Lupe
+          const waddle = Math.sin(phase * 3.5) * 2;
+          ctx.translate(0, Math.abs(waddle) * -0.8);
+          ctx.scale(dir, 1);
+
+          // Tweed-Mantel (warmes Braun-Grau)
+          ctx.fillStyle = "#78716c";
+          ctx.beginPath();
+          ctx.moveTo(-9, 11);
+          ctx.lineTo(-6, -5);
+          ctx.lineTo(6, -5);
+          ctx.lineTo(9, 11);
+          ctx.closePath();
+          ctx.fill();
+
+          // Rosiger Kopf & silberweißes Haar
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(0, -10, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#f1f5f9";
+          ctx.beginPath();
+          ctx.arc(-2, -11, 6.8, Math.PI * 0.7, Math.PI * 1.95);
+          ctx.fill();
+
+          // Kleines englisches Hütchen mit roter Beere
+          ctx.fillStyle = "#57534e";
+          ctx.beginPath();
+          ctx.ellipse(0, -16, 8, 2.5, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(4, -17, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lupe in der Hand vorne
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(6, -1);
+          ctx.lineTo(12, -5);
+          ctx.stroke();
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath();
+          ctx.arc(14, -7, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (id === "olaf") {
+          // Olaf-artiger Schneemann mit Karottennase & Zweig-Ärmchen
+          const bounce = Math.abs(Math.sin(phase * 3.6)) * 6;
+          ctx.translate(0, -bounce);
+          ctx.scale(dir, 1);
+
+          // Schneekugeln
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(0, 6, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, -2, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, -10, 4.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Karottennase
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath();
+          ctx.moveTo(3, -10);
+          ctx.lineTo(11, -9);
+          ctx.lineTo(3, -8);
+          ctx.closePath();
+          ctx.fill();
+
+          // Winkende Zweig-Arme
+          ctx.strokeStyle = "#78350f";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-4, -2);
+          ctx.lineTo(-11, -8 + Math.sin(phase * 6) * 3);
+          ctx.moveTo(4, -2);
+          ctx.lineTo(11, -8 - Math.sin(phase * 6) * 3);
+          ctx.stroke();
+        } else if (id === "minion") {
+          // Gelber Minion-Weihnachtswichtel mit Latzhose, Schutzbrille & Weihnachtsmütze
+          const hop = Math.abs(Math.sin(phase * 4)) * 4;
+          ctx.translate(0, -hop);
+          ctx.scale(dir, 1);
+
+          // Gelber Kapsel-Körper
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.roundRect(-6, -12, 12, 20, 6);
+          ctx.fill();
+
+          // Blaue Latzhose
+          ctx.fillStyle = "#1d4ed8";
+          ctx.beginPath();
+          ctx.roundRect(-6, 0, 12, 8, [0, 0, 5, 5]);
+          ctx.fill();
+
+          // Brille
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(2, -6, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(3, -6, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rote Weihnachtsmütze
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.moveTo(-6, -11);
+          ctx.lineTo(6, -11);
+          ctx.lineTo(0, -19);
+          ctx.closePath();
+          ctx.fill();
+        } else if (id === "casi_sneak") {
+          // Frechdachs Casi huscht unten durch und klaut ein Plätzchen!
+          const sneak = Math.abs(Math.sin(phase * 4.5)) * 3;
+          ctx.translate(0, -sneak);
+          ctx.scale(dir, 1);
+
+          // Schwarzer Hoodie
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.roundRect(-7, -2, 14, 12, 4);
+          ctx.fill();
+
+          // Großer Kopf + Vollbart + schwarze Basecap
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(0, -9, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.arc(0, -8, 7.5, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx.fill();
+
+          ctx.fillStyle = "#090d16";
+          ctx.beginPath();
+          ctx.arc(0, -11, 7.8, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(0, -12, 11, 2.2);
+
+          // Gemopstes Plätzchen in der Hand
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.arc(10, 1, 3.5, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         ctx.restore();
       }
 
-      function drawDisneyEyes(ctx, cx, ey, headR, irisColor, mood) {
-        const offsetX = headR * 0.36;
-        const eyeR = headR * 0.22;
+      function runParadeLoop() {
+        paradeState.phase += 0.05;
 
-        [-1, 1].forEach((dir) => {
-          const ex = cx + dir * offsetX;
-          // Weißer Augapfel
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.ellipse(ex, ey, eyeR, eyeR * 1.15, 0, 0, Math.PI * 2);
-          ctx.fill();
+        if (gameScreen.classList.contains("active") && paradeState.topCtx && paradeState.bottomCtx) {
+          // 1. OBERE PARADE (über dem Spielfeld)
+          const tCtx = paradeState.topCtx;
+          const tw = paradeState.topW;
+          const th = paradeState.topH;
+          tCtx.clearRect(0, 0, tw, th);
 
-          // Iris
-          ctx.fillStyle = irisColor;
-          ctx.beginPath();
-          ctx.arc(ex, ey + 1, eyeR * 0.68, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Pupille
-          ctx.fillStyle = "#0d1117";
-          ctx.beginPath();
-          ctx.arc(ex, ey + 1, eyeR * 0.36, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Großes Disney-Glanzlicht
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(ex - eyeR * 0.25, ey - eyeR * 0.25, eyeR * 0.24, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Augenbraue
-          ctx.strokeStyle = "#4e342e";
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          if (mood === "cheeky") {
-            ctx.moveTo(ex - eyeR * 0.8, ey - eyeR * 1.35 - dir * 2);
-            ctx.lineTo(ex + eyeR * 0.8, ey - eyeR * 1.35 + dir * 2);
-          } else {
-            ctx.moveTo(ex - eyeR * 0.8, ey - eyeR * 1.35);
-            ctx.quadraticCurveTo(ex, ey - eyeR * 1.6, ex + eyeR * 0.8, ey - eyeR * 1.35);
+          // Funkelnde Sterne im oberen Himmel
+          tCtx.fillStyle = "rgba(253, 224, 71, 0.65)";
+          for (let s = 0; s < 8; s++) {
+            const sx = ((s * 67 + paradeState.phase * 4) % tw);
+            const sy = 6 + (s % 3) * 10;
+            tCtx.beginPath();
+            tCtx.arc(sx, sy, 1.4, 0, Math.PI * 2);
+            tCtx.fill();
           }
-          ctx.stroke();
-        });
 
-        // Rosige Wangen
-        ctx.fillStyle = "rgba(255, 105, 135, 0.28)";
-        ctx.beginPath();
-        ctx.ellipse(cx - headR * 0.52, ey + headR * 0.28, headR * 0.16, headR * 0.09, 0, 0, Math.PI * 2);
-        ctx.ellipse(cx + headR * 0.52, ey + headR * 0.28, headR * 0.16, headR * 0.09, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
+          const topActor = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
+          paradeState.topX += topActor.speed * topActor.dir;
 
-      function drawSmile(ctx, cx, my, headR, type) {
-        ctx.strokeStyle = "#b71c1c";
-        ctx.lineWidth = 2.6;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        if (type === "sad") {
-          ctx.arc(cx, my + headR * 0.15, headR * 0.24, Math.PI * 1.15, Math.PI * 1.85);
-        } else {
-          ctx.arc(cx, my - headR * 0.05, headR * 0.26, 0.15 * Math.PI, 0.85 * Math.PI);
+          if (topActor.dir === 1 && paradeState.topX > tw + 90) {
+            paradeState.topIndex++;
+            const next = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
+            paradeState.topX = next.dir === 1 ? -65 : tw + 65;
+          } else if (topActor.dir === -1 && paradeState.topX < -90) {
+            paradeState.topIndex++;
+            const next = TOP_ACTORS[paradeState.topIndex % TOP_ACTORS.length];
+            paradeState.topX = next.dir === 1 ? -65 : tw + 65;
+          }
+
+          drawParadeCharacter(tCtx, topActor.id, paradeState.topX, th * 0.62, topActor.dir, paradeState.phase);
+          drawSpeechTag(tCtx, paradeState.topX, th * 0.42, topActor.quote, topActor.dir === -1);
+
+          // 2. UNTERE PARADE (unter dem Spielfeld)
+          const bCtx = paradeState.bottomCtx;
+          const bw = paradeState.botW;
+          const bh = paradeState.botH;
+          bCtx.clearRect(0, 0, bw, bh);
+
+          const botActor = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
+          paradeState.botX += botActor.speed * botActor.dir;
+
+          if (botActor.dir === 1 && paradeState.botX > bw + 90) {
+            paradeState.botIndex++;
+            const next = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
+            paradeState.botX = next.dir === 1 ? -65 : bw + 65;
+          } else if (botActor.dir === -1 && paradeState.botX < -90) {
+            paradeState.botIndex++;
+            const next = BOTTOM_ACTORS[paradeState.botIndex % BOTTOM_ACTORS.length];
+            paradeState.botX = next.dir === 1 ? -65 : bw + 65;
+          }
+
+          drawParadeCharacter(bCtx, botActor.id, paradeState.botX, bh * 0.68, botActor.dir, paradeState.phase);
+          drawSpeechTag(bCtx, paradeState.botX, bh * 0.36, botActor.quote, botActor.dir === -1);
         }
-        ctx.stroke();
+
+        requestAnimationFrame(runParadeLoop);
       }
 
-      /* =========================================================
-         2. KONTRASTSTARKE 3D-WEIHNACHTSSYMBOLE & CASI-FALLE
-         ========================================================= */
+      /* =====================================================================
+         3. WEB AUDIO API WEIHNACHTSMUSIK & SOUNDEFFEKTE
+         ===================================================================== */
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+          this.bgmTimer = null;
+          this.noteIdx = 0;
+          this.melody = [
+            [659.25, 0.24], [659.25, 0.24], [659.25, 0.48],
+            [659.25, 0.24], [659.25, 0.24], [659.25, 0.48],
+            [659.25, 0.24], [783.99, 0.24], [523.25, 0.34], [587.33, 0.16], [659.25, 0.75],
+            [698.46, 0.24], [698.46, 0.24], [698.46, 0.34], [698.46, 0.16],
+            [698.46, 0.24], [659.25, 0.24], [659.25, 0.24], [659.25, 0.24],
+            [659.25, 0.24], [587.33, 0.24], [587.33, 0.24], [659.25, 0.24], [587.33, 0.45], [783.99, 0.55]
+          ];
+        }
+
+        unlock() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+          if (!this.muted && !this.bgmTimer) {
+            this.startMusic();
+          }
+        }
+
+        toggleMute() {
+          this.muted = !this.muted;
+          if (this.muted) {
+            this.stopMusic();
+          } else {
+            this.unlock();
+          }
+          const icon = this.muted ? "🔇" : "🔊";
+          document.getElementById("muteBtnStart").textContent = icon;
+          document.getElementById("muteBtnGame").textContent = icon;
+        }
+
+        tone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
+          if (this.muted) return;
+          if (!this.ctx) this.unlock();
+          if (!this.ctx) return;
+
+          const t0 = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(vol, t0);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur);
+        }
+
+        startMusic() {
+          if (this.muted || this.bgmTimer) return;
+          const step = () => {
+            if (this.muted) {
+              this.bgmTimer = null;
+              return;
+            }
+            const [freq, dur] = this.melody[this.noteIdx % this.melody.length];
+            this.tone(freq, dur * 0.88, "triangle", 0.032, 0);
+            this.noteIdx++;
+            this.bgmTimer = setTimeout(step, dur * 1050);
+          };
+          step();
+        }
+
+        stopMusic() {
+          if (this.bgmTimer) {
+            clearTimeout(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        }
+
+        playSwap() {
+          this.tone(420, 0.09, "sine", 0.08, 0);
+          this.tone(540, 0.11, "sine", 0.08, 0.05);
+        }
+
+        playMatch(combo = 1) {
+          const root = 523.25 + (combo - 1) * 65;
+          this.tone(root, 0.14, "sine", 0.11, 0);
+          this.tone(root * 1.25, 0.16, "triangle", 0.11, 0.07);
+          this.tone(root * 1.5, 0.24, "sine", 0.11, 0.14);
+        }
+
+        playCasiLaugh() {
+          [560, 460, 600, 480, 660, 500].forEach((f, i) => {
+            this.tone(f, 0.1, "square", 0.055, i * 0.08);
+          });
+        }
+
+        playTickWarning() {
+          this.tone(880, 0.06, "sine", 0.05, 0);
+        }
+
+        playLifeLost() {
+          this.tone(360, 0.18, "sawtooth", 0.09, 0);
+          this.tone(240, 0.28, "sawtooth", 0.09, 0.14);
+        }
+
+        playLevelWin() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.tone(f, 0.26, "triangle", 0.12, i * 0.11);
+          });
+        }
+
+        playGameOver() {
+          [440, 392, 349.23, 293.66, 261.63].forEach((f, i) => {
+            this.tone(f, 0.3, "sawtooth", 0.08, i * 0.15);
+          });
+          setTimeout(() => this.playCasiLaugh(), 800);
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      /* =====================================================================
+         4. GESTRICHEN SCHARFE 3D-WEIHNACHTSKARTEN & CASI-FALLE
+         ===================================================================== */
       const TILE_TYPES = [
-        { id: 0, name: "Zuckerstange", bgTop: "#ff5252", bgBot: "#b71c1c", border: "#ffcdd2" },
-        { id: 1, name: "Tannenbaum",   bgTop: "#00e676", bgBot: "#1b5e20", border: "#c8e6c9" },
-        { id: 2, name: "Goldglocke",   bgTop: "#ffd740", bgBot: "#ff6f00", border: "#fff9c4" },
-        { id: 3, name: "Eiskristall",  bgTop: "#40c4ff", bgBot: "#01579b", border: "#e1f5fe" },
-        { id: 4, name: "Lebkuchen",    bgTop: "#d7ccc8", bgBot: "#4e342e", border: "#ffe0b2" },
-        { id: 5, name: "Geschenk",     bgTop: "#e040fb", bgBot: "#4a148c", border: "#f3e5f5" },
-        { id: 6, name: "CASI-FALLE",   bgTop: "#263238", bgBot: "#000000", border: "#ff1744", isCasi: true }
+        { id: 0, bgTop: "#ff4d6d", bgBot: "#9b0022", border: "#ffe4e6" }, // Zuckerstange
+        { id: 1, bgTop: "#10b981", bgBot: "#064e3b", border: "#d1fae5" }, // Tannenbaum
+        { id: 2, bgTop: "#facc15", bgBot: "#92400e", border: "#fef9c3" }, // Goldglocke
+        { id: 3, bgTop: "#38bdf8", bgBot: "#1e3a8a", border: "#e0f2fe" }, // Eiskristall
+        { id: 4, bgTop: "#d97706", bgBot: "#451a03", border: "#fde68a" }, // Lebkuchenmann
+        { id: 5, bgTop: "#d946ef", bgBot: "#581c87", border: "#fae8ff" }, // Geschenk
+        { id: 6, bgTop: "#334155", bgBot: "#090d16", border: "#ff2a55", isCasi: true } // Casi -150
       ];
 
       function drawTile(ctx, x, y, size, typeId, isSelected) {
-        const pad = 3;
+        const pad = 2.5;
         const rx = x + pad;
         const ry = y + pad;
         const rw = size - pad * 2;
         const rh = size - pad * 2;
-        const r = Math.max(10, size * 0.22);
+        const r = Math.max(8, size * 0.23);
         const def = TILE_TYPES[typeId];
         if (!def) return;
 
         ctx.save();
 
-        // 3D-Karten-Sockel (Schatten)
-        ctx.fillStyle = "rgba(0,0,0,0.5)";
+        // 3D-Sockel
+        ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
         ctx.beginPath();
-        ctx.roundRect(rx, ry + 3, rw, rh, r);
+        ctx.roundRect(rx, ry + 2.5, rw, rh, r);
         ctx.fill();
 
-        // Kräftiger 3D-Farbverlauf
+        // 3D-Karten-Verlauf
         const grad = ctx.createLinearGradient(rx, ry, rx, ry + rh);
         grad.addColorStop(0, def.bgTop);
         grad.addColorStop(1, def.bgBot);
@@ -854,14 +1647,14 @@
         ctx.roundRect(rx, ry, rw, rh, r);
         ctx.fill();
 
-        // Glanzkante oben
-        ctx.fillStyle = "rgba(255,255,255,0.28)";
+        // Glanzbogen oben
+        ctx.fillStyle = "rgba(255, 255, 255, 0.26)";
         ctx.beginPath();
-        ctx.roundRect(rx + 3, ry + 2, rw - 6, rh * 0.36, r * 0.7);
+        ctx.roundRect(rx + 2.5, ry + 2, rw - 5, rh * 0.34, r * 0.7);
         ctx.fill();
 
         // Rahmen
-        ctx.lineWidth = isSelected ? 4 : 2.2;
+        ctx.lineWidth = isSelected ? 3.2 : 1.8;
         ctx.strokeStyle = isSelected ? "#ffffff" : def.border;
         ctx.beginPath();
         ctx.roundRect(rx, ry, rw, rh, r);
@@ -869,15 +1662,12 @@
 
         const cx = x + size * 0.5;
         const cy = y + size * 0.5;
-        const s = size * 0.3;
-
-        // Kontraststarkes Symbol mit dunkler Kontur
+        const s = size * 0.31;
         ctx.lineJoin = "round";
         ctx.lineCap = "round";
 
         if (typeId === 0) {
-          // Zuckerstange (Weiß-Rot gestreift)
-          ctx.strokeStyle = "#3e0000";
+          ctx.strokeStyle = "#450a0a";
           ctx.lineWidth = s * 0.58;
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.25, s * 0.42, Math.PI, 0);
@@ -893,10 +1683,9 @@
           ctx.stroke();
           ctx.setLineDash([]);
         } else if (typeId === 1) {
-          // Tannenbaum mit Stern
-          ctx.fillStyle = "#1b5e20";
+          ctx.fillStyle = "#059669";
           ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(cx, cy - s * 0.85);
           ctx.lineTo(cx + s * 0.8, cy + s * 0.55);
@@ -905,20 +1694,17 @@
           ctx.fill();
           ctx.stroke();
 
-          // Stamm
-          ctx.fillStyle = "#5d4037";
+          ctx.fillStyle = "#78350f";
           ctx.fillRect(cx - s * 0.18, cy + s * 0.55, s * 0.36, s * 0.32);
 
-          // Goldener Stern
-          ctx.fillStyle = "#ffea00";
+          ctx.fillStyle = "#fde047";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.85, s * 0.22, 0, Math.PI * 2);
           ctx.fill();
         } else if (typeId === 2) {
-          // Goldene Weihnachtsglocke
-          ctx.fillStyle = "#fff176";
-          ctx.strokeStyle = "#4e342e";
-          ctx.lineWidth = 2.8;
+          ctx.fillStyle = "#fef08a";
+          ctx.strokeStyle = "#451a03";
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.15, s * 0.55, Math.PI, 0);
           ctx.lineTo(cx + s * 0.78, cy + s * 0.52);
@@ -927,14 +1713,13 @@
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = "#d50000";
+          ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.65, s * 0.22, 0, Math.PI * 2);
           ctx.fill();
         } else if (typeId === 3) {
-          // Leuchtender Eiskristall
           ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 3.5;
+          ctx.lineWidth = 3;
           for (let a = 0; a < 3; a++) {
             const ang = (a * Math.PI) / 3;
             ctx.beginPath();
@@ -942,82 +1727,71 @@
             ctx.lineTo(cx + Math.cos(ang) * s * 0.85, cy + Math.sin(ang) * s * 0.85);
             ctx.stroke();
           }
-          ctx.fillStyle = "#e1f5fe";
+          ctx.fillStyle = "#bae6fd";
           ctx.beginPath();
           ctx.arc(cx, cy, s * 0.25, 0, Math.PI * 2);
           ctx.fill();
         } else if (typeId === 4) {
-          // Lebkuchenmann
-          ctx.fillStyle = "#a1662f";
+          ctx.fillStyle = "#b45309";
           ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 2.2;
-          // Arme
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.roundRect(cx - s * 0.85, cy - s * 0.12, s * 1.7, s * 0.34, 8);
+          ctx.roundRect(cx - s * 0.85, cy - s * 0.12, s * 1.7, s * 0.34, 7);
           ctx.fill();
           ctx.stroke();
-          // Körper
           ctx.beginPath();
-          ctx.roundRect(cx - s * 0.35, cy - s * 0.25, s * 0.7, s * 0.98, 10);
+          ctx.roundRect(cx - s * 0.35, cy - s * 0.25, s * 0.7, s * 0.98, 9);
           ctx.fill();
           ctx.stroke();
-          // Kopf
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.52, s * 0.38, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-          // Zuckerguss-Knöpfe
+
           ctx.fillStyle = "#ff1744";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.05, s * 0.1, 0, Math.PI * 2);
           ctx.arc(cx, cy + s * 0.35, s * 0.1, 0, Math.PI * 2);
           ctx.fill();
         } else if (typeId === 5) {
-          // Geschenkbox mit Goldschleife
           ctx.fillStyle = "#ffffff";
-          ctx.strokeStyle = "#311b92";
-          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "#4a044e";
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.roundRect(cx - s * 0.68, cy - s * 0.52, s * 1.36, s * 1.22, 6);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = "#ffd600";
+          ctx.fillStyle = "#facc15";
           ctx.fillRect(cx - s * 0.16, cy - s * 0.52, s * 0.32, s * 1.22);
           ctx.fillRect(cx - s * 0.68, cy - s * 0.05, s * 1.36, s * 0.3);
         } else if (typeId === 6) {
-          // FRECHDACHS CASI KARTE (-150 PUNKTE)
-          // Mini-Casi Kopf
-          ctx.fillStyle = "#f0b48c";
+          ctx.fillStyle = "#fed7aa";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.08, s * 0.58, 0, Math.PI * 2);
           ctx.fill();
 
-          // Bart
-          ctx.fillStyle = "#cfd8dc";
+          ctx.fillStyle = "#cbd5e1";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.02, s * 0.58, 0.1 * Math.PI, 0.9 * Math.PI);
           ctx.fill();
 
-          // Schwarze Basecap
-          ctx.fillStyle = "#111";
+          ctx.fillStyle = "#090d16";
           ctx.beginPath();
           ctx.arc(cx, cy - s * 0.2, s * 0.6, Math.PI, Math.PI * 2);
           ctx.fill();
 
-          // Freches Grinsen
-          ctx.fillStyle = "#fff";
+          ctx.fillStyle = "#ffffff";
           ctx.beginPath();
           ctx.arc(cx, cy + s * 0.12, s * 0.25, 0, Math.PI);
           ctx.fill();
 
-          // Warn-Badge "-150"
-          ctx.fillStyle = "#ff1744";
+          ctx.fillStyle = "#dc2626";
           ctx.beginPath();
-          ctx.roundRect(cx - s * 0.78, cy + s * 0.42, s * 1.56, s * 0.48, 6);
+          ctx.roundRect(cx - s * 0.8, cy + s * 0.42, s * 1.6, s * 0.48, 5);
           ctx.fill();
           ctx.fillStyle = "#ffffff";
-          ctx.font = `900 ${Math.max(10, Math.floor(size * 0.19))}px sans-serif`;
+          ctx.font = `900 ${Math.max(9, Math.floor(size * 0.19))}px 'Nunito', sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("-150", cx, cy + s * 0.67);
@@ -1026,18 +1800,35 @@
         ctx.restore();
       }
 
-      /* =========================================================
-         3. SPIELLOGIK, LEVEL, ZWISCHENSEQUENZEN & HIGHSCORES
-         ========================================================= */
+      /* =====================================================================
+         5. SPIELLOGIK, 10-SEKUNDEN-COUNTDOWN PRO ZUG & HIGHSCORES
+         ===================================================================== */
       const ROWS = 7;
       const COLS = 7;
-      const STORAGE_KEY = "weihnachts_chaos_highscores_v1";
+      const TURN_TIME_LIMIT = 10.0;
+      const STORAGE_KEY = "weihnachts_chaos_highscores_v5";
 
       const CUTSCENES = [
-        "Jana hat einen Blech voll Zimtsterne gerettet! Frechdachs Casi hat sich stattdessen an einer scharfen Chilischote verschluckt und hüpft im Schnee herum!",
-        "Gabi zaubert mit ihrem Strickpullover warme Kakao-Power! Casi wollte einen Schneeball werfen, ist aber selbst in eine Schneewehe geplumpst!",
-        "Jana und Gabi schmücken den großen Weihnachtsbaum! Casi versucht heimlich die Schoko-Nikoläuse zu stibitzen, bleibt aber mit der Basecap im Lametta hängen!",
-        "Unglaublich! Selbst Casis freche Streiche können das Weihnachts-Team nicht stoppen – weiter geht's!"
+        {
+          title: "🎉 Level 1 geschafft – Zimtstern-Rettung!",
+          prop: "🍪",
+          text: "Jana und Gabi jubeln! Frechdachs Casi wollte heimlich die Zimtsterne stibitzen, ist aber auf einer Zuckerguss-Spur ausgerutscht!"
+        },
+        {
+          title: "❄️ Level 2 geschafft – Schneeball-Volltreffer!",
+          prop: "❄️",
+          text: "Gabi zaubert mit ihrem Strickpullover warme Kakao-Power! Casi duckt sich zu spät und bekommt einen Mini-Schneeball direkt auf die Basecap!"
+        },
+        {
+          title: "🎄 Level 3 geschafft – Lametta-Chaos!",
+          prop: "🎄",
+          text: "Jana hat alle Plätzchen in Sicherheit gebracht! Casi hat sich beim Naschen komplett in goldenem Lametta eingewickelt!"
+        },
+        {
+          title: "⭐ Level geschafft – Weihnachts-Champions!",
+          prop: "⭐",
+          text: "Sensationell! Selbst Casis freche Tricks können euch nicht aufhalten. Auf ins nächste Level!"
+        }
       ];
 
       const state = {
@@ -1051,31 +1842,72 @@
         selected: null,
         locked: false,
         shuffleUsed: false,
-        cellSize: 48
+        cellSize: 42,
+        turnTimeLeft: TURN_TIME_LIMIT,
+        timerRunning: false,
+        lastTick: 0,
+        lastWarnSec: 4
       };
 
       const startScreen = document.getElementById("startScreen");
       const gameScreen = document.getElementById("gameScreen");
       const boardCanvas = document.getElementById("boardCanvas");
-      const boardCtx = boardCanvas.getContext("2d");
+      let boardCtx = boardCanvas.getContext("2d");
 
-      /* Schneeflocken erzeugen */
-      function initSnow() {
-        const layer = document.getElementById("snowLayer");
-        layer.innerHTML = "";
-        for (let i = 0; i < 24; i++) {
-          const flake = document.createElement("div");
-          flake.className = "snowflake";
-          flake.textContent = "❄";
-          flake.style.left = Math.random() * 100 + "%";
-          flake.style.fontSize = (10 + Math.random() * 12) + "px";
-          flake.style.animationDuration = (4 + Math.random() * 6) + "s";
-          flake.style.animationDelay = (-Math.random() * 6) + "s";
-          layer.appendChild(flake);
-        }
+      function setupHiDPICanvas(canvas, cssW, cssH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        return ctx;
       }
 
-      /* Highscores (Top 10, zu Beginn leer) */
+      /* Schneefall im Hintergrund */
+      function initSnowBackground() {
+        const snowCanvas = document.getElementById("snowCanvas");
+        const app = document.getElementById("app");
+        let w = app.clientWidth || 360;
+        let h = app.clientHeight || 740;
+        let ctx = setupHiDPICanvas(snowCanvas, w, h);
+
+        const flakes = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.5 + Math.random() * 2.6,
+          vy: 0.5 + Math.random() * 1.0,
+          vx: (Math.random() - 0.5) * 0.4
+        }));
+
+        window.addEventListener("resize", () => {
+          w = app.clientWidth || 360;
+          h = app.clientHeight || 740;
+          ctx = setupHiDPICanvas(snowCanvas, w, h);
+        });
+
+        function renderSnow() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+          flakes.forEach((f) => {
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+            if (f.x > w) f.x = 0;
+            if (f.x < 0) f.x = w;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(renderSnow);
+        }
+        renderSnow();
+      }
+
+      /* Highscores (Top 10, zu Beginn leer, max. 4 Buchstaben) */
       function loadHighscores() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1088,9 +1920,12 @@
       }
 
       function saveHighscore(name, score) {
-        const clean = (name || "GAST").toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, "").slice(0, 4) || "GAST";
+        const clean = (name || "GAST")
+          .toUpperCase()
+          .replace(/[^A-ZÄÖÜ0-9]/g, "")
+          .slice(0, 4) || "GAST";
         const list = loadHighscores();
-        list.push({ name: clean, score: score });
+        list.push({ name: clean, score: Math.max(0, Math.floor(score)) });
         list.sort((a, b) => b.score - a.score);
         const top10 = list.slice(0, 10);
         try {
@@ -1104,27 +1939,98 @@
         const list = loadHighscores();
         ul.innerHTML = "";
         if (list.length === 0) {
-          ul.innerHTML = `<div class="highscore-empty">Noch keine Einträge – sei der Erste!</div>`;
+          ul.innerHTML = `<div class="highscore-empty">Noch keine Einträge – spiele jetzt &amp; hol dir Platz 1!</div>`;
           return;
         }
         list.forEach((entry, idx) => {
           const li = document.createElement("li");
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}.`;
-          li.innerHTML = `<span><strong>${medal} ${entry.name}</strong></span><span style="color:#ffe082;font-weight:800;">${entry.score} Pkt</span>`;
+          li.innerHTML = `<span><strong>${medal} ${entry.name}</strong></span><span style="color:#fde047;font-weight:800;">${entry.score.toLocaleString("de-DE")} Pkt</span>`;
           ul.appendChild(li);
         });
       }
 
-      /* Spielfeldgröße dynamisch an Smartphone-Display anpassen */
+      /* 10-Sekunden Zug-Timer Logik */
+      function resetTurnTimer() {
+        state.turnTimeLeft = TURN_TIME_LIMIT;
+        state.lastWarnSec = 4;
+        state.lastTick = performance.now();
+        updateTimerUI();
+      }
+
+      function updateTimerUI() {
+        const strip = document.getElementById("timerStrip");
+        const text = document.getElementById("timerText");
+        const fill = document.getElementById("timerFill");
+
+        const clamped = Math.max(0, state.turnTimeLeft);
+        text.textContent = `⏱ ${clamped.toFixed(1)}s`;
+        fill.style.width = `${(clamped / TURN_TIME_LIMIT) * 100}%`;
+
+        if (clamped <= 3.0) {
+          strip.classList.add("urgent");
+          const secCeil = Math.ceil(clamped);
+          if (secCeil < state.lastWarnSec && secCeil > 0) {
+            state.lastWarnSec = secCeil;
+            sound.playTickWarning();
+          }
+        } else {
+          strip.classList.remove("urgent");
+        }
+      }
+
+      function handleTurnTimeout() {
+        state.timerRunning = false;
+        state.selected = null;
+        state.lives--;
+        sound.playLifeLost();
+        updateHUD();
+
+        const rect = boardCanvas.getBoundingClientRect();
+        showFloatingText("⏰ Zeit abgelaufen! -1 ❤️", rect.left + rect.width * 0.2, rect.top + rect.height * 0.45, "#f87171");
+
+        if (state.lives <= 0) {
+          openGameOver();
+          return;
+        }
+
+        sound.playCasiLaugh();
+        setHelperMessage("casi", `Casi: „Haha, zu langsam! 10 Sekunden um – 1 Leben weg! Noch ${state.lives} ❤️ übrig!“`);
+        drawBoard();
+        resetTurnTimer();
+        state.timerRunning = true;
+      }
+
+      function runGameTimerLoop(now) {
+        if (state.timerRunning && !state.locked && gameScreen.classList.contains("active")) {
+          const dt = (now - state.lastTick) / 1000;
+          state.lastTick = now;
+          state.turnTimeLeft -= dt;
+
+          if (state.turnTimeLeft <= 0) {
+            state.turnTimeLeft = 0;
+            updateTimerUI();
+            handleTurnTimeout();
+          } else {
+            updateTimerUI();
+          }
+        } else {
+          state.lastTick = now;
+        }
+        requestAnimationFrame(runGameTimerLoop);
+      }
+
+      /* Exakte Restplatz-Berechnung für das 7x7 Spielfeld + Parade-Leisten */
       function resizeBoard() {
+        resizeParadeCanvases();
         const container = document.getElementById("boardContainer");
+        if (!container) return;
         const rect = container.getBoundingClientRect();
-        const availW = Math.max(220, rect.width - 8);
-        const availH = Math.max(220, rect.height - 8);
+        const availW = Math.max(200, Math.floor(rect.width - 4));
+        const availH = Math.max(200, Math.floor(rect.height - 4));
         const size = Math.floor(Math.min(availW / COLS, availH / ROWS));
         state.cellSize = size;
-        boardCanvas.width = size * COLS;
-        boardCanvas.height = size * ROWS;
+        boardCtx = setupHiDPICanvas(boardCanvas, size * COLS, size * ROWS);
         drawBoard();
       }
 
@@ -1148,14 +2054,13 @@
           }
           state.board.push(row);
         }
-        // 2 Frechdachs-Casi-Fallen platzieren
         spawnCasiTiles(2);
       }
 
       function spawnCasiTiles(count) {
         let placed = 0;
         let tries = 0;
-        while (placed < count && tries < 40) {
+        while (placed < count && tries < 50) {
           tries++;
           const r = Math.floor(Math.random() * ROWS);
           const c = Math.floor(Math.random() * COLS);
@@ -1167,7 +2072,9 @@
       }
 
       function drawBoard() {
-        boardCtx.clearRect(0, 0, boardCanvas.width, boardCanvas.height);
+        const w = state.cellSize * COLS;
+        const h = state.cellSize * ROWS;
+        boardCtx.clearRect(0, 0, w, h);
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             const isSel = state.selected && state.selected.r === r && state.selected.c === c;
@@ -1188,8 +2095,9 @@
       }
 
       function setHelperMessage(who, msg) {
-        const avatar = document.getElementById("hudAvatar");
-        drawDisneyCharacter(avatar, who, who === "casi" ? "cheeky" : "happy");
+        document.getElementById("hudCharJana").classList.toggle("speaking", who === "jana");
+        document.getElementById("hudCharCasi").classList.toggle("speaking", who === "casi");
+        document.getElementById("hudCharGabi").classList.toggle("speaking", who === "gabi");
         document.getElementById("hudSpeech").textContent = msg;
       }
 
@@ -1206,11 +2114,12 @@
       }
 
       function triggerCasiPenalty(r, c, clientX, clientY) {
+        sound.playCasiLaugh();
         state.score = Math.max(0, state.score - 150);
         state.levelScore = Math.max(0, state.levelScore - 150);
         state.board[r][c] = randomNormalTile();
-        showFloatingText("-150 Casi!", clientX - 30, clientY - 10, "#ff5252");
-        setHelperMessage("casi", "Casi: „Haha! Erwischt! Danke für die 150 Punkte!“");
+        showFloatingText("-150 Casi!", clientX - 30, clientY - 12, "#ff4d6d");
+        setHelperMessage("casi", "Casi: „Haha! Erwischt! Danke für die 150 Minuspunkte!“");
         updateHUD();
         drawBoard();
       }
@@ -1220,7 +2129,6 @@
         const matched = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
         let found = false;
 
-        // Horizontal
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS - 2; c++) {
             const t = state.board[r][c];
@@ -1231,7 +2139,6 @@
           }
         }
 
-        // Vertikal
         for (let c = 0; c < COLS; c++) {
           for (let r = 0; r < ROWS - 2; r++) {
             const t = state.board[r][c];
@@ -1245,7 +2152,7 @@
         return found ? matched : null;
       }
 
-      function resolveMatches(clientX, clientY) {
+      function resolveMatches(clientX, clientY, combo = 1) {
         const matched = findMatches();
         if (!matched) {
           state.locked = false;
@@ -1253,18 +2160,19 @@
           return;
         }
 
+        sound.playMatch(combo);
+
         let count = 0;
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             if (matched[r][c]) {
               count++;
               state.board[r][c] = -1;
-              // Liegt eine Casi-Falle direkt daneben, wird sie vertrieben!
-              [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
+              [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
                 const nr = r + dr, nc = c + dc;
                 if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && state.board[nr][nc] === 6) {
                   state.board[nr][nc] = randomNormalTile();
-                  setHelperMessage("gabi", "Gabi: „Super! Casi wurde mit einer Kombo verjagt!“");
+                  setHelperMessage("gabi", "Gabi: „Super! Du hast Casi mit einer Kombo verjagt!“");
                 }
               });
             }
@@ -1277,10 +2185,9 @@
         updateHUD();
 
         if (clientX && clientY) {
-          showFloatingText(`+${gained}`, clientX - 20, clientY - 15, "#ffe082");
+          showFloatingText(`+${gained}`, clientX - 20, clientY - 15, "#fde047");
         }
 
-        // Steine nach unten fallen lassen
         setTimeout(() => {
           for (let c = 0; c < COLS; c++) {
             let writeRow = ROWS - 1;
@@ -1291,7 +2198,6 @@
               }
             }
             for (let r = writeRow; r >= 0; r--) {
-              // Ab und zu schleicht sich Casi wieder ein (max. 2 auf dem Feld)
               const currentCasi = state.board.flat().filter((v) => v === 6).length;
               if (currentCasi < 2 && Math.random() < 0.08) {
                 state.board[r][c] = 6;
@@ -1301,15 +2207,14 @@
             }
           }
           drawBoard();
-          setTimeout(() => resolveMatches(), 220);
-        }, 200);
+          setTimeout(() => resolveMatches(null, null, combo + 1), 210);
+        }, 190);
       }
 
       function trySwap(r1, c1, r2, c2, clientX, clientY) {
         if (state.locked) return;
         if (r2 < 0 || r2 >= ROWS || c2 < 0 || c2 >= COLS) return;
 
-        // Prüfen ob Casi-Falle berührt/verschoben wurde
         if (state.board[r1][c1] === 6) {
           triggerCasiPenalty(r1, c1, clientX, clientY);
           state.selected = null;
@@ -1322,6 +2227,7 @@
         }
 
         state.locked = true;
+        sound.playSwap();
         const temp = state.board[r1][c1];
         state.board[r1][c1] = state.board[r2][c2];
         state.board[r2][c2] = temp;
@@ -1329,65 +2235,67 @@
 
         const matched = findMatches();
         if (!matched) {
-          // Zurücktauschen
           setTimeout(() => {
             state.board[r2][c2] = state.board[r1][c1];
             state.board[r1][c1] = temp;
             state.selected = null;
             state.locked = false;
             drawBoard();
-          }, 200);
+          }, 190);
         } else {
           state.selected = null;
           state.moves--;
+          resetTurnTimer();
           updateHUD();
-          setHelperMessage("jana", "Jana: „Klasse Kombination! Weiter so!“");
-          setTimeout(() => resolveMatches(clientX, clientY), 160);
+          setHelperMessage("jana", "Jana: „Klasse Zug! Neue 10 Sekunden laufen!“");
+          setTimeout(() => resolveMatches(clientX, clientY, 1), 150);
         }
       }
 
       function checkEndOfTurn() {
         if (state.levelScore >= state.targetScore) {
-          // Level gewonnen -> Lustige Zwischensequenz
+          state.timerRunning = false;
           openCutscene();
           return;
         }
         if (state.moves <= 0) {
-          // Leben verloren
+          state.timerRunning = false;
           state.lives--;
+          sound.playLifeLost();
           updateHUD();
           if (state.lives <= 0) {
             openGameOver();
           } else {
-            setHelperMessage("gabi", `Gabi: „Oh nein, ein Leben weg! Noch ${state.lives} übrig – neuer Versuch!“`);
+            setHelperMessage("gabi", `Gabi: „Züge aufgebraucht! Noch ${state.lives} Leben übrig – neuer Versuch!“`);
             state.moves = 16 + state.level * 2;
             state.levelScore = 0;
             createBoard();
             updateHUD();
             drawBoard();
+            resetTurnTimer();
+            state.timerRunning = true;
           }
         }
       }
 
       function openCutscene() {
+        sound.playLevelWin();
         const modal = document.getElementById("cutsceneModal");
-        document.getElementById("cutsceneTitle").textContent = `🎉 Level ${state.level} geschafft!`;
-        const text = CUTSCENES[(state.level - 1) % CUTSCENES.length];
-        document.getElementById("cutsceneText").textContent = text;
+        const sceneIdx = state.level - 1;
+        const scene = CUTSCENES[sceneIdx % CUTSCENES.length];
+        document.getElementById("cutsceneTitle").textContent = scene.title;
+        document.getElementById("cutsceneProp").textContent = scene.prop;
+        document.getElementById("cutsceneText").textContent = scene.text;
         document.getElementById("nextLevelBtn").textContent = `Weiter zu Level ${state.level + 1} ▶`;
-
-        drawDisneyCharacter(document.getElementById("cutJana"), "jana", "happy");
-        drawDisneyCharacter(document.getElementById("cutCasi"), "casi", "cheeky");
-        drawDisneyCharacter(document.getElementById("cutGabi"), "gabi", "happy");
-
         modal.classList.add("active");
       }
 
       function openGameOver() {
+        state.timerRunning = false;
+        sound.playGameOver();
         const modal = document.getElementById("gameOverModal");
-        document.getElementById("finalScoreDisplay").textContent = state.score;
+        document.getElementById("finalScoreDisplay").textContent = state.score.toLocaleString("de-DE");
         document.getElementById("playerNameInput").value = "";
-        drawDisneyCharacter(document.getElementById("endCasiCanvas"), "casi", "cheeky");
         modal.classList.add("active");
       }
 
@@ -1403,11 +2311,18 @@
         document.getElementById("shuffleBtn").textContent = "🔄 Mischen (1x)";
         createBoard();
         updateHUD();
-        resizeBoard();
-        setHelperMessage("jana", `Jana: „Level ${lvl}: Sammle ${state.targetScore} Punkte und meide Casi!“`);
+        requestAnimationFrame(() => {
+          resizeBoard();
+          paradeState.topX = -65;
+          paradeState.botX = -65;
+        });
+        setHelperMessage("jana", `Jana: „Level ${lvl}: Sammle ${state.targetScore} Punkte (10s pro Zug)!“`);
+        resetTurnTimer();
+        state.timerRunning = true;
       }
 
       function startNewGame() {
+        sound.unlock();
         state.score = 0;
         state.lives = 3;
         startScreen.classList.remove("active");
@@ -1428,11 +2343,11 @@
       }
 
       boardCanvas.addEventListener("pointerdown", (e) => {
+        sound.unlock();
         if (state.locked) return;
         const pos = getCellFromEvent(e);
         if (pos.r < 0 || pos.r >= ROWS || pos.c < 0 || pos.c >= COLS) return;
 
-        // Direktes Antippen auf Casi gibt sofort Minuspunkte!
         if (state.board[pos.r][pos.c] === 6) {
           triggerCasiPenalty(pos.r, pos.c, pos.clientX, pos.clientY);
           state.selected = null;
@@ -1458,10 +2373,9 @@
 
       boardCanvas.addEventListener("pointermove", (e) => {
         if (!touchStart || state.locked) return;
-        const rect = boardCanvas.getBoundingClientRect();
         const dx = e.clientX - touchStart.clientX;
         const dy = e.clientY - touchStart.clientY;
-        const threshold = state.cellSize * 0.35;
+        const threshold = state.cellSize * 0.34;
 
         if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
           let tr = touchStart.r;
@@ -1483,15 +2397,21 @@
 
       /* Button-Events */
       document.getElementById("startBtn").addEventListener("click", startNewGame);
+      document.getElementById("muteBtnStart").addEventListener("click", () => sound.toggleMute());
+      document.getElementById("muteBtnGame").addEventListener("click", () => sound.toggleMute());
 
       document.getElementById("nextLevelBtn").addEventListener("click", () => {
         document.getElementById("cutsceneModal").classList.remove("active");
         startLevel(state.level + 1);
       });
 
+      const nameInput = document.getElementById("playerNameInput");
+      nameInput.addEventListener("input", () => {
+        nameInput.value = nameInput.value.toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, "").slice(0, 4);
+      });
+
       document.getElementById("saveScoreBtn").addEventListener("click", () => {
-        const nameVal = document.getElementById("playerNameInput").value;
-        saveHighscore(nameVal, state.score);
+        saveHighscore(nameInput.value, state.score);
         document.getElementById("gameOverModal").classList.remove("active");
         gameScreen.classList.remove("active");
         startScreen.classList.add("active");
@@ -1502,12 +2422,14 @@
         state.shuffleUsed = true;
         document.getElementById("shuffleBtn").disabled = true;
         document.getElementById("shuffleBtn").textContent = "🔄 Verbraucht";
+        sound.playSwap();
         createBoard();
         drawBoard();
-        setHelperMessage("gabi", "Gabi: „Ich habe alle Plätzchen neu gemischt!“");
+        setHelperMessage("gabi", "Gabi: „Alle Plätzchen neu gemischt!“");
       });
 
       document.getElementById("quitBtn").addEventListener("click", () => {
+        state.timerRunning = false;
         gameScreen.classList.remove("active");
         startScreen.classList.add("active");
       });
@@ -1519,11 +2441,11 @@
       });
 
       /* Initialisierung beim Laden */
-      initSnow();
+      populateAllCharacterSVGs();
+      initSnowBackground();
       renderHighscores();
-      drawDisneyCharacter(document.getElementById("previewJana"), "jana", "happy");
-      drawDisneyCharacter(document.getElementById("previewCasi"), "casi", "cheeky");
-      drawDisneyCharacter(document.getElementById("previewGabi"), "gabi", "happy");
+      requestAnimationFrame(runGameTimerLoop);
+      requestAnimationFrame(runParadeLoop);
     })();
   </script>
 </body>
